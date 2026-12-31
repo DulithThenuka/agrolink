@@ -40,7 +40,7 @@ const STATUS_CONFIG = {
   'Active': {
     label: 'Active',
     icon: CheckCircle2,
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    badgeClass: 'bg-botanical-50 text-botanical-600 border-botanical-200',
     indicatorClass: 'bg-emerald-500'
   },
   'In Progress': {
@@ -626,17 +626,17 @@ export const ContractFarming = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 print:p-0 print:m-0">
       {/* ─── 1. PAGE HEADER ────────────────────────────────────────── */}
-      <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-200">
+      <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-hairline">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-emerald-100 text-emerald-800">
+            <span className="p-2 rounded-xl bg-emerald-100 text-botanical-700">
               <Leaf className="w-5 h-5" />
             </span>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 font-display">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-botanical font-display">
               Contract Farming
             </h1>
           </div>
-          <p className="text-sm text-slate-600 max-w-2xl">
+          <p className="text-sm text-ink-muted max-w-2xl">
             Manage crop supply agreements, delivery commitments, and farming milestones in one place.
           </p>
         </div>
@@ -645,10 +645,10 @@ export const ContractFarming = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={handlePrintSummary}
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition shadow-xs cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-canvas border border-slate-300 rounded-xl transition shadow-xs cursor-pointer"
             title="Print or save PDF summary"
           >
-            <Printer className="w-4 h-4 text-slate-500" />
+            <Printer className="w-4 h-4 text-ink-muted" />
             <span>Print Summary</span>
           </button>
 
@@ -656,7 +656,7 @@ export const ContractFarming = () => {
             <button
               id="create-contract-btn"
               onClick={() => setIsCreateModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-botanical hover:bg-botanical active:bg-botanical rounded-xl shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Create Contract</span>
@@ -674,7 +674,7 @@ export const ContractFarming = () => {
           className={`p-4 rounded-xl border flex items-center justify-between text-xs sm:text-sm font-medium ${
             feedbackMsg.type === 'error'
               ? 'bg-rose-50 border-rose-200 text-rose-800'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              : 'bg-botanical-50 border-botanical-200 text-emerald-900'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -687,7 +687,7 @@ export const ContractFarming = () => {
           </div>
           <button
             onClick={() => setFeedbackMsg(null)}
-            className="p-1 hover:bg-black/5 rounded-md text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-black/5 rounded-md text-ink-muted cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -696,62 +696,62 @@ export const ContractFarming = () => {
 
       {/* ─── 2. CONTRACT SUMMARY ───────────────────────────────────── */}
       <section aria-labelledby="summary-heading" className="space-y-3">
-        <h2 id="summary-heading" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+        <h2 id="summary-heading" className="text-xs font-bold uppercase tracking-wider text-ink-muted">
           Contract Portfolio Summary
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-1">
-            <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <div className="p-4 bg-white rounded-2xl border border-hairline shadow-xs space-y-1">
+            <span className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5 text-emerald-600" /> Total Contracts
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-bold text-slate-900 font-display">{summaryMetrics.total}</span>
-              <span className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-md">
+              <span className="text-2xl font-bold text-botanical font-display">{summaryMetrics.total}</span>
+              <span className="text-[11px] text-botanical-600 font-semibold bg-botanical-50 px-2 py-0.5 rounded-md">
                 {summaryMetrics.active} Active
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 pt-1">Across partner growers &amp; retail buyers</p>
+            <p className="text-[11px] text-ink-muted pt-1">Across partner growers &amp; retail buyers</p>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-1">
-            <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <div className="p-4 bg-white rounded-2xl border border-hairline shadow-xs space-y-1">
+            <span className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5 text-teal-600" /> Committed Harvest Volume
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-bold text-slate-900 font-display">{summaryMetrics.totalVolumeMt} MT</span>
+              <span className="text-2xl font-bold text-botanical font-display">{summaryMetrics.totalVolumeMt} MT</span>
               <span className="text-[11px] text-teal-700 font-semibold bg-teal-50 px-2 py-0.5 rounded-md">
                 Contracted
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 pt-1">Guaranteed scheduled delivery quota</p>
+            <p className="text-[11px] text-ink-muted pt-1">Guaranteed scheduled delivery quota</p>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-1">
-            <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <div className="p-4 bg-white rounded-2xl border border-hairline shadow-xs space-y-1">
+            <span className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> Protected Escrow Value
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-bold text-slate-900 font-display">
+              <span className="text-2xl font-bold text-botanical font-display">
                 Rs. {(summaryMetrics.totalEscrowVal / 1000000).toFixed(2)}M
               </span>
               <span className="text-[11px] text-blue-700 font-semibold bg-blue-50 px-2 py-0.5 rounded-md">
                 100% Guaranteed
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 pt-1">Zero buyer default payment escrow</p>
+            <p className="text-[11px] text-ink-muted pt-1">Zero buyer default payment escrow</p>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-1">
-            <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <div className="p-4 bg-white rounded-2xl border border-hairline shadow-xs space-y-1">
+            <span className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-amber-600" /> Pending Milestones
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-bold text-slate-900 font-display">{summaryMetrics.pending}</span>
+              <span className="text-2xl font-bold text-botanical font-display">{summaryMetrics.pending}</span>
               <span className="text-[11px] text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded-md">
                 Review Required
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 pt-1">Approvals &amp; pre-harvest checks</p>
+            <p className="text-[11px] text-ink-muted pt-1">Approvals &amp; pre-harvest checks</p>
           </div>
         </div>
       </section>
@@ -760,10 +760,10 @@ export const ContractFarming = () => {
       <section aria-labelledby="active-contracts-heading" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 id="active-contracts-heading" className="text-lg font-bold text-slate-900 font-display">
+            <h2 id="active-contracts-heading" className="text-lg font-bold text-botanical font-display">
               Active Contracts
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               Browse current supply agreements, verify parties, pricing, and delivery dates.
             </p>
           </div>
@@ -771,7 +771,7 @@ export const ContractFarming = () => {
           {/* Search & Status Filters */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={searchTerm}
@@ -782,7 +782,7 @@ export const ContractFarming = () => {
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs"
+                  className="absolute right-2.5 top-2 text-ink-subtle hover:text-ink-muted text-xs"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -805,11 +805,11 @@ export const ContractFarming = () => {
 
         {/* Contract Cards Grid */}
         {filteredContracts.length === 0 ? (
-          <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-500 space-y-2">
+          <div className="p-8 text-center bg-white rounded-2xl border border-hairline text-ink-muted space-y-2">
             <p className="text-sm font-medium">No contracts match your search filter.</p>
             <button
               onClick={() => { setSearchTerm(''); setStatusFilter('ALL'); }}
-              className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 underline"
+              className="text-xs font-semibold text-emerald-600 hover:text-botanical-600 underline"
             >
               Clear filters
             </button>
@@ -824,17 +824,17 @@ export const ContractFarming = () => {
                   className={`relative p-5 rounded-2xl bg-white border transition-all duration-200 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md ${
                     isSelected
                       ? 'border-emerald-600 ring-2 ring-emerald-500/20 bg-emerald-50/10'
-                      : 'border-slate-200 hover:border-slate-300'
+                      : 'border-hairline hover:border-slate-300'
                   }`}
                 >
                   {/* Card Header: Crop Title & Status */}
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-mono font-semibold text-slate-400">
+                        <span className="text-[11px] font-mono font-semibold text-ink-subtle">
                           {contract.id}
                         </span>
-                        <h3 className="text-base font-bold text-slate-900 leading-snug">
+                        <h3 className="text-base font-bold text-botanical leading-snug">
                           {contract.crop}
                         </h3>
                       </div>
@@ -846,16 +846,16 @@ export const ContractFarming = () => {
                     {/* Parties: Farmer & Buyer */}
                     <div className="space-y-1 pt-1 text-xs">
                       <div className="flex items-center gap-1.5 text-slate-700">
-                        <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span className="text-slate-500">Farmer:</span>
-                        <span className="font-semibold text-slate-900 truncate" title={contract.farmer}>
+                        <User className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
+                        <span className="text-ink-muted">Farmer:</span>
+                        <span className="font-semibold text-botanical truncate" title={contract.farmer}>
                           {contract.farmer}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 text-slate-700">
-                        <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span className="text-slate-500">Buyer:</span>
-                        <span className="font-semibold text-slate-900 truncate" title={contract.buyer}>
+                        <Building2 className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
+                        <span className="text-ink-muted">Buyer:</span>
+                        <span className="font-semibold text-botanical truncate" title={contract.buyer}>
                           {contract.buyer}
                         </span>
                       </div>
@@ -863,42 +863,42 @@ export const ContractFarming = () => {
                   </div>
 
                   {/* Core Metrics: Quantity, Price, Delivery Date */}
-                  <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                  <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-canvas border border-hairline text-xs">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Quantity</span>
-                      <span className="text-sm font-extrabold text-slate-900">
+                      <span className="text-[10px] uppercase font-bold text-ink-subtle block">Quantity</span>
+                      <span className="text-sm font-extrabold text-botanical">
                         {contract.quantity} {contract.unit}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Agreed Price</span>
-                      <span className="text-sm font-extrabold text-emerald-700">
+                      <span className="text-[10px] uppercase font-bold text-ink-subtle block">Agreed Price</span>
+                      <span className="text-sm font-extrabold text-botanical-600">
                         {contract.priceFormatted}
                       </span>
                     </div>
 
                     <div className="col-span-2 pt-1 border-t border-slate-200/60 flex items-center justify-between">
-                      <span className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" /> Delivery:
+                      <span className="text-[11px] font-medium text-ink-muted flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-ink-subtle" /> Delivery:
                       </span>
-                      <span className="text-xs font-bold text-slate-800">
+                      <span className="text-xs font-bold text-ink">
                         {contract.deliveryDate}
                       </span>
                     </div>
                   </div>
 
                   {/* Primary Action: View Contract */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400 font-medium">
+                  <div className="pt-2 border-t border-hairline flex items-center justify-between">
+                    <span className="text-[11px] text-ink-subtle font-medium">
                       Milestones: {contract.completedMilestonesCount}/{contract.totalMilestonesCount}
                     </span>
                     <button
                       onClick={() => handleSelectContract(contract.id)}
                       className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                         isSelected
-                          ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'bg-slate-100 text-slate-800 hover:bg-emerald-50 hover:text-emerald-800'
+                          ? 'bg-botanical text-white shadow-xs'
+                          : 'bg-slate-100 text-ink hover:bg-botanical-50 hover:text-botanical-700'
                       }`}
                     >
                       <span>{isSelected ? 'Viewing Contract' : 'View Contract'}</span>
@@ -916,14 +916,14 @@ export const ContractFarming = () => {
       <section aria-labelledby="milestones-heading" className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 id="milestones-heading" className="text-lg font-bold text-slate-900 font-display">
+            <h2 id="milestones-heading" className="text-lg font-bold text-botanical font-display">
               Upcoming Milestones
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               Immediate inspection dates, harvest windows, and fulfillment deadlines.
             </p>
           </div>
-          <span className="text-xs font-semibold text-slate-500">
+          <span className="text-xs font-semibold text-ink-muted">
             {upcomingMilestonesList.length} Upcoming Tasks
           </span>
         </div>
@@ -933,31 +933,31 @@ export const ContractFarming = () => {
             <div
               key={`${item.contractId}-${idx}`}
               onClick={() => handleSelectContract(item.contractId)}
-              className="p-3.5 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 transition-colors cursor-pointer space-y-2 shadow-xs"
+              className="p-3.5 bg-white rounded-xl border border-hairline hover:border-emerald-300 transition-colors cursor-pointer space-y-2 shadow-xs"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold text-slate-400">
+                <span className="text-[10px] font-mono font-bold text-ink-subtle">
                   {item.contractId}
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-semibold text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded">
                   {item.crop}
                 </span>
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-slate-900 line-clamp-1">
+                <h4 className="text-xs font-bold text-botanical line-clamp-1">
                   {item.milestoneTitle}
                 </h4>
-                <p className="text-[11px] text-slate-500 truncate">
+                <p className="text-[11px] text-ink-muted truncate">
                   Buyer: {item.buyer}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
-                <span className="text-slate-500 flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-slate-400" /> Due:
+              <div className="flex items-center justify-between pt-1 border-t border-hairline text-[11px]">
+                <span className="text-ink-muted flex items-center gap-1">
+                  <Calendar className="w-3 h-3 text-ink-subtle" /> Due:
                 </span>
-                <span className="font-bold text-slate-800">
+                <span className="font-bold text-ink">
                   {item.dueDate}
                 </span>
               </div>
@@ -971,20 +971,20 @@ export const ContractFarming = () => {
         <section
           ref={detailsRef}
           aria-labelledby="details-heading"
-          className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-6"
+          className="p-6 bg-white rounded-2xl border border-hairline shadow-sm space-y-6"
         >
           {/* Details Header & Reference */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-hairline">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md">
+                <span className="text-xs font-mono font-bold text-botanical-700 bg-emerald-100 px-2.5 py-0.5 rounded-md">
                   Ref: {selectedContract.id}
                 </span>
-                <h2 id="details-heading" className="text-xl font-bold text-slate-900 font-display">
+                <h2 id="details-heading" className="text-xl font-bold text-botanical font-display">
                   {selectedContract.crop}
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Full bilateral agreement specifications, delivery commitments, and quality benchmarks.
               </p>
             </div>
@@ -1015,7 +1015,7 @@ export const ContractFarming = () => {
               {selectedContract.status === 'Pending Approval' && isFarmerRole && (
                 <button
                   onClick={() => setIsSignModalOpen(true)}
-                  className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer"
+                  className="px-3.5 py-1.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer"
                 >
                   Review &amp; Sign
                 </button>
@@ -1023,7 +1023,7 @@ export const ContractFarming = () => {
               {selectedContract.status === 'In Progress' && isFarmerRole && (
                 <button
                   onClick={() => setIsUpdateModalOpen(true)}
-                  className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer"
+                  className="px-3.5 py-1.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer"
                 >
                   Submit Update
                 </button>
@@ -1031,7 +1031,7 @@ export const ContractFarming = () => {
               {selectedContract.status === 'In Progress' && isBuyerRole && (
                 <button
                   onClick={() => setIsConfirmModalOpen(true)}
-                  className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer"
+                  className="px-3.5 py-1.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer"
                 >
                   Verify Delivery
                 </button>
@@ -1041,98 +1041,98 @@ export const ContractFarming = () => {
 
           {/* Contract Metadata Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Contract Reference</span>
-              <p className="text-slate-900 font-bold font-mono text-sm">{selectedContract.id}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Contract Reference</span>
+              <p className="text-botanical font-bold font-mono text-sm">{selectedContract.id}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Crop Specification</span>
-              <p className="text-slate-900 font-bold text-sm">{selectedContract.cropName}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Crop Specification</span>
+              <p className="text-botanical font-bold text-sm">{selectedContract.cropName}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Contracted Quantity &amp; Unit</span>
-              <p className="text-slate-900 font-bold text-sm">
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Contracted Quantity &amp; Unit</span>
+              <p className="text-botanical font-bold text-sm">
                 {selectedContract.quantity} {selectedContract.unit} ({selectedContract.quantityKg.toLocaleString()} kg)
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Agreed Price &amp; Total Value</span>
-              <p className="text-emerald-700 font-bold text-sm">
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Agreed Price &amp; Total Value</span>
+              <p className="text-botanical-600 font-bold text-sm">
                 {selectedContract.priceFormatted} (Rs. {(selectedContract.quantityKg * selectedContract.pricePerKg).toLocaleString()})
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Contracted Farmer</span>
-              <p className="text-slate-900 font-semibold">{selectedContract.farmer}</p>
-              <p className="text-[11px] text-slate-500 truncate">{selectedContract.farmerEmail}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Contracted Farmer</span>
+              <p className="text-botanical font-semibold">{selectedContract.farmer}</p>
+              <p className="text-[11px] text-ink-muted truncate">{selectedContract.farmerEmail}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Procurement Buyer</span>
-              <p className="text-slate-900 font-semibold">{selectedContract.buyer}</p>
-              <p className="text-[11px] text-slate-500">{selectedContract.buyerCategory}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Procurement Buyer</span>
+              <p className="text-botanical font-semibold">{selectedContract.buyer}</p>
+              <p className="text-[11px] text-ink-muted">{selectedContract.buyerCategory}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Contract Start Date</span>
-              <p className="text-slate-900 font-semibold">{selectedContract.startDate}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Contract Start Date</span>
+              <p className="text-botanical font-semibold">{selectedContract.startDate}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-slate-400 font-medium">Delivery Due Date</span>
-              <p className="text-slate-900 font-semibold">{selectedContract.deliveryDate}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-ink-subtle font-medium">Delivery Due Date</span>
+              <p className="text-botanical font-semibold">{selectedContract.deliveryDate}</p>
             </div>
           </div>
 
           {/* Detailed Terms: Location, Quality Requirements, Payment Terms */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-2">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-bold text-slate-800">
+            <div className="p-4 rounded-xl bg-canvas border border-slate-200/70 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-bold text-ink">
                 <MapPin className="w-4 h-4 text-emerald-600" />
                 <span>Delivery Hub &amp; Location</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-ink-muted leading-relaxed">
                 {selectedContract.location}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-bold text-slate-800">
+            <div className="p-4 rounded-xl bg-canvas border border-slate-200/70 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-bold text-ink">
                 <Scale className="w-4 h-4 text-teal-600" />
                 <span>Quality Requirements</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-ink-muted leading-relaxed">
                 {selectedContract.qualityRequirements}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-bold text-slate-800">
+            <div className="p-4 rounded-xl bg-canvas border border-slate-200/70 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-bold text-ink">
                 <ShieldCheck className="w-4 h-4 text-blue-600" />
                 <span>Payment &amp; Escrow Terms</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-ink-muted leading-relaxed">
                 {selectedContract.paymentTerms}
               </p>
             </div>
           </div>
 
           {/* ─── 6. TIMELINE / PROGRESS ─────────────────────────────────── */}
-          <div className="pt-6 border-t border-slate-200 space-y-4">
+          <div className="pt-6 border-t border-hairline space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900 font-display">
+                <h3 className="text-base font-bold text-botanical font-display">
                   Farming &amp; Delivery Milestone Timeline
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-muted">
                   Step-by-step verified stage progression from initial signing to payment settlement.
                 </p>
               </div>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              <span className="text-xs font-bold text-botanical-600 bg-botanical-50 px-3 py-1 rounded-full border border-botanical-200">
                 {selectedContract.completedMilestonesCount} of {selectedContract.totalMilestonesCount} Completed
               </span>
             </div>
@@ -1150,10 +1150,10 @@ export const ContractFarming = () => {
                     <div
                       className={`absolute -left-6 top-1.5 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
                         isDone
-                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          ? 'bg-botanical border-emerald-600 text-white'
                           : isCurrent
                           ? 'bg-white border-emerald-600 text-emerald-600 ring-4 ring-emerald-100'
-                          : 'bg-white border-slate-300 text-slate-400'
+                          : 'bg-white border-slate-300 text-ink-subtle'
                       }`}
                     >
                       {isDone ? (
@@ -1166,32 +1166,32 @@ export const ContractFarming = () => {
                     {/* Milestone Card */}
                     <div className={`p-4 rounded-xl border text-xs space-y-1 transition-all ${
                       isCurrent
-                        ? 'bg-emerald-50/40 border-emerald-200 shadow-xs'
+                        ? 'bg-emerald-50/40 border-botanical-200 shadow-xs'
                         : isDone
-                        ? 'bg-white border-slate-200'
-                        : 'bg-slate-50/60 border-slate-200/60 text-slate-500'
+                        ? 'bg-white border-hairline'
+                        : 'bg-slate-50/60 border-slate-200/60 text-ink-muted'
                     }`}>
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900 text-sm">
+                          <span className="font-bold text-botanical text-sm">
                             {idx + 1}. {milestone.title}
                           </span>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                             isDone
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-emerald-100 text-botanical-700'
                               : isCurrent
                               ? 'bg-amber-100 text-amber-800'
-                              : 'bg-slate-200 text-slate-600'
+                              : 'bg-slate-200 text-ink-muted'
                           }`}>
                             {milestone.status}
                           </span>
                         </div>
-                        <span className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
+                        <span className="text-[11px] font-medium text-ink-muted flex items-center gap-1">
                           <Calendar className="w-3 h-3" /> Target Date: {milestone.due}
                         </span>
                       </div>
 
-                      <p className="text-slate-600 leading-relaxed pt-0.5">
+                      <p className="text-ink-muted leading-relaxed pt-0.5">
                         {milestone.note}
                       </p>
                     </div>
@@ -1202,10 +1202,10 @@ export const ContractFarming = () => {
           </div>
 
           {/* ─── 7. ROLE-BASED ACTIONS ─────────────────────────────────── */}
-          <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-            <div className="text-xs text-slate-500">
+          <div className="pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+            <div className="text-xs text-ink-muted">
               Active User Role:{' '}
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-ink">
                 {user?.role || 'Authorized Member'}
               </span>
             </div>
@@ -1217,7 +1217,7 @@ export const ContractFarming = () => {
                   {selectedContract.status === 'Pending Approval' && (
                     <button
                       onClick={() => setIsSignModalOpen(true)}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" /> Accept &amp; Digitally Sign Agreement
                     </button>
@@ -1244,7 +1244,7 @@ export const ContractFarming = () => {
                   {(selectedContract.status === 'Active' || selectedContract.status === 'In Progress') && (
                     <button
                       onClick={() => setIsConfirmModalOpen(true)}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <BadgeCheck className="w-3.5 h-3.5" /> Confirm Delivery &amp; Release Escrow
                     </button>
@@ -1255,9 +1255,9 @@ export const ContractFarming = () => {
               {/* General Actions */}
               <button
                 onClick={handlePrintSummary}
-                className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 bg-white hover:bg-canvas text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
               >
-                <Printer className="w-3.5 h-3.5 text-slate-500" /> Export / Print
+                <Printer className="w-3.5 h-3.5 text-ink-muted" /> Export / Print
               </button>
             </div>
           </div>
@@ -1272,20 +1272,20 @@ export const ContractFarming = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-6"
+              className="w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-hairline max-h-[90vh] overflow-y-auto space-y-6"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-4 border-b border-hairline">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 font-display">
+                  <h3 className="text-lg font-bold text-botanical font-display">
                     Create Crop Supply Contract
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     Publish guaranteed procurement commitments backed by AgroLink Escrow.
                   </p>
                 </div>
                 <button
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600"
+                  className="p-1 rounded-lg hover:bg-slate-100 text-ink-subtle hover:text-ink-muted"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1391,26 +1391,26 @@ export const ContractFarming = () => {
                   />
                 </div>
 
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-900 space-y-1">
+                <div className="p-3 bg-botanical-50 border border-botanical-200 rounded-xl text-[11px] text-emerald-900 space-y-1">
                   <span className="font-bold flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" /> AgroLink Escrow Protection
+                    <ShieldCheck className="w-3.5 h-3.5 text-botanical-600" /> AgroLink Escrow Protection
                   </span>
                   <p>
                     Contract funds are vaulted upon bilateral signature and released per milestone verification.
                   </p>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-hairline">
                   <button
                     type="button"
                     onClick={() => setIsCreateModalOpen(false)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs cursor-pointer"
+                    className="px-5 py-2 bg-botanical hover:bg-botanical text-white font-bold rounded-xl shadow-xs cursor-pointer"
                   >
                     Create &amp; Issue Contract
                   </button>
@@ -1429,37 +1429,37 @@ export const ContractFarming = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5"
+              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-hairline space-y-5"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-3 border-b border-hairline">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 font-display">
+                  <h3 className="text-lg font-bold text-botanical font-display">
                     Accept &amp; Digitally Sign Agreement
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     Bilateral Supply Commitment: {selectedContract.id}
                   </p>
                 </div>
                 <button
                   onClick={() => setIsSignModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-400"
+                  className="p-1 rounded-lg hover:bg-slate-100 text-ink-subtle"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
+              <div className="p-3 bg-canvas rounded-xl border border-hairline text-xs space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Crop &amp; Quota:</span>
-                  <span className="font-bold text-slate-800">{selectedContract.cropName} ({selectedContract.quantity} {selectedContract.unit})</span>
+                  <span className="text-ink-muted">Crop &amp; Quota:</span>
+                  <span className="font-bold text-ink">{selectedContract.cropName} ({selectedContract.quantity} {selectedContract.unit})</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Agreed Price:</span>
-                  <span className="font-bold text-emerald-700">{selectedContract.priceFormatted}</span>
+                  <span className="text-ink-muted">Agreed Price:</span>
+                  <span className="font-bold text-botanical-600">{selectedContract.priceFormatted}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Delivery Due:</span>
-                  <span className="font-bold text-slate-800">{selectedContract.deliveryDate}</span>
+                  <span className="text-ink-muted">Delivery Due:</span>
+                  <span className="font-bold text-ink">{selectedContract.deliveryDate}</span>
                 </div>
               </div>
 
@@ -1483,22 +1483,22 @@ export const ContractFarming = () => {
                     onChange={(e) => setSignConsent(e.target.checked)}
                     className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
                   />
-                  <span className="text-[11px] text-slate-600 leading-normal">
+                  <span className="text-[11px] text-ink-muted leading-normal">
                     I confirm that I have reviewed the required quantity, quality standards, and delivery date, and agree to supply the produce backed by AgroLink Escrow guarantee.
                   </span>
                 </label>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-hairline">
                   <button
                     type="button"
                     onClick={() => setIsSignModalOpen(false)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs cursor-pointer"
+                    className="px-5 py-2 bg-botanical hover:bg-botanical text-white font-bold rounded-xl shadow-xs cursor-pointer"
                   >
                     Confirm &amp; Sign
                   </button>
@@ -1517,20 +1517,20 @@ export const ContractFarming = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5"
+              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-hairline space-y-5"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-3 border-b border-hairline">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 font-display">
+                  <h3 className="text-lg font-bold text-botanical font-display">
                     Submit Farming Progress Update
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     Log harvest advancement or batch dispatch for {selectedContract.id}
                   </p>
                 </div>
                 <button
                   onClick={() => setIsUpdateModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-400"
+                  className="p-1 rounded-lg hover:bg-slate-100 text-ink-subtle"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1564,17 +1564,17 @@ export const ContractFarming = () => {
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-hairline">
                   <button
                     type="button"
                     onClick={() => setIsUpdateModalOpen(false)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs cursor-pointer"
+                    className="px-5 py-2 bg-botanical hover:bg-botanical text-white font-bold rounded-xl shadow-xs cursor-pointer"
                   >
                     Submit Update
                   </button>
@@ -1593,26 +1593,26 @@ export const ContractFarming = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5"
+              className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-hairline space-y-5"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-3 border-b border-hairline">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 font-display">
+                  <h3 className="text-lg font-bold text-botanical font-display">
                     Confirm Produce Delivery &amp; Quality
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-muted">
                     Verify batch reception and authorize final escrow release.
                   </p>
                 </div>
                 <button
                   onClick={() => setIsConfirmModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-400"
+                  className="p-1 rounded-lg hover:bg-slate-100 text-ink-subtle"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl text-xs space-y-2 text-slate-800">
+              <div className="p-4 bg-emerald-50/70 border border-botanical-200 rounded-2xl text-xs space-y-2 text-ink">
                 <div className="flex justify-between font-semibold">
                   <span>Contract Ref:</span>
                   <span className="font-mono">{selectedContract.id}</span>
@@ -1625,27 +1625,27 @@ export const ContractFarming = () => {
                   <span>Farmer:</span>
                   <span>{selectedContract.farmer}</span>
                 </div>
-                <div className="flex justify-between font-bold text-emerald-800 pt-1 border-t border-emerald-200">
+                <div className="flex justify-between font-bold text-botanical-700 pt-1 border-t border-botanical-200">
                   <span>Escrow Balance To Release:</span>
                   <span>Rs. {(selectedContract.quantityKg * selectedContract.pricePerKg).toLocaleString()}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-ink-muted">
                 By confirming, you certify that the received produce meets the agreed Grade A quality specifications and weighbridge quantities. The escrow vault will disburse the final payment immediately to the grower's bank account.
               </p>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-hairline">
                 <button
                   type="button"
                   onClick={() => setIsConfirmModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer text-xs"
+                  className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleBuyerConfirmDelivery}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-xs cursor-pointer text-xs flex items-center gap-1.5"
+                  className="px-5 py-2 bg-botanical hover:bg-botanical text-white font-bold rounded-xl shadow-xs cursor-pointer text-xs flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5" /> Confirm &amp; Release Escrow
                 </button>

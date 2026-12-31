@@ -34,6 +34,7 @@ import { ordersAPI, cropsAPI, suppliersAPI, rentalsAPI } from '../services/api';
 import { BuyerProfileModal } from '../components/BuyerProfileModal';
 import { WeatherIntelligenceModal } from '../components/WeatherIntelligenceModal';
 import { IoTFarmControlModal } from '../components/IoTFarmControlModal';
+import { ProfitArbitrageCard } from '../components/ProfitArbitrageCard';
 
 export const FarmerDashboard = () => {
   const { user } = useAuth();
@@ -303,6 +304,9 @@ export const FarmerDashboard = () => {
           </button>
         </div>
       )}
+
+      {/* ── PROFIT ARBITRAGE CALCULATOR (Sell Now vs. Hold 48h) ── */}
+      <ProfitArbitrageCard />
 
       {/* ── FARM STATUS SUMMARY ROW ── */}
       <section aria-labelledby="farm-metrics-heading">

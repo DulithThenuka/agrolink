@@ -198,30 +198,30 @@ export const PricePrediction = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* ─── 1. PAGE HEADER ────────────────────────────────────────── */}
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-slate-200">
+      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-hairline">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-100 text-emerald-800">
+            <span className="p-1.5 rounded-lg bg-emerald-100 text-botanical-700">
               <BarChart3 className="w-5 h-5" />
             </span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 font-display">
+            <h1 className="text-2xl font-bold tracking-tight text-botanical font-display">
               Market Price Intelligence
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+          <p className="text-xs sm:text-sm text-ink-muted max-w-2xl">
             Track crop prices and understand supported market trends to make better farming and purchasing decisions.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
+        <div className="flex items-center gap-2 text-xs text-ink-muted font-medium">
+          <Clock className="w-3.5 h-3.5 text-ink-subtle" />
           <span>Updated Today • Dambulla Dedicated Centre Bulletin</span>
         </div>
       </header>
 
       {/* ─── 2. CROP / MARKET SELECTION ────────────────────────────── */}
-      <section aria-labelledby="selectors-heading" className="p-4 sm:p-5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <h2 id="selectors-heading" className="text-xs font-bold uppercase tracking-wider text-slate-400">
+      <section aria-labelledby="selectors-heading" className="p-4 sm:p-5 bg-white rounded-2xl border border-hairline shadow-xs space-y-4">
+        <h2 id="selectors-heading" className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
           Filter Market Intelligence
         </h2>
 
@@ -234,7 +234,7 @@ export const PricePrediction = () => {
             <select
               value={selectedCrop}
               onChange={(e) => setSelectedCrop(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-slate-800 cursor-pointer"
+              className="w-full px-3 py-2 text-xs font-semibold bg-canvas border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-ink cursor-pointer"
             >
               {SUPPORTED_CROPS.map(c => (
                 <option key={c.id} value={c.id}>
@@ -252,7 +252,7 @@ export const PricePrediction = () => {
             <select
               value={selectedMarket}
               onChange={(e) => setSelectedMarket(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-slate-800 cursor-pointer"
+              className="w-full px-3 py-2 text-xs font-semibold bg-canvas border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-ink cursor-pointer"
             >
               {SUPPORTED_MARKETS.map(m => (
                 <option key={m.id} value={m.id}>
@@ -270,7 +270,7 @@ export const PricePrediction = () => {
             <select
               value={selectedGrade}
               onChange={(e) => setSelectedGrade(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-slate-800 cursor-pointer"
+              className="w-full px-3 py-2 text-xs font-semibold bg-canvas border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-ink cursor-pointer"
             >
               {SUPPORTED_GRADES.map(g => (
                 <option key={g.id} value={g.id}>
@@ -300,48 +300,48 @@ export const PricePrediction = () => {
 
       {/* ─── 3. CURRENT PRICE SUMMARY ──────────────────────────────── */}
       {loading ? (
-        <div className="p-6 bg-white rounded-2xl border border-slate-200 animate-pulse space-y-4">
+        <div className="p-6 bg-white rounded-2xl border border-hairline animate-pulse space-y-4">
           <div className="h-4 bg-slate-200 rounded w-1/4" />
           <div className="h-10 bg-slate-200 rounded w-1/3" />
           <div className="h-4 bg-slate-200 rounded w-1/2" />
         </div>
       ) : currentPrice !== null ? (
         <section aria-labelledby="current-price-heading" className="p-6 bg-white rounded-2xl border-2 border-emerald-600/30 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-hairline">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-botanical-700 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 Current Benchmark Price
               </span>
-              <h2 id="current-price-heading" className="text-base font-bold text-slate-900">
+              <h2 id="current-price-heading" className="text-base font-bold text-botanical">
                 {selectedCrop} • {selectedGrade}
               </h2>
             </div>
 
             <div className="text-left sm:text-right text-xs">
-              <span className="text-slate-400 block font-medium">Wholesale Market Hub</span>
-              <span className="font-bold text-slate-800">📍 {selectedMarket}</span>
+              <span className="text-ink-subtle block font-medium">Wholesale Market Hub</span>
+              <span className="font-bold text-ink">📍 {selectedMarket}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             {/* Focal Price Display */}
             <div className="space-y-1">
-              <span className="text-xs text-slate-500 font-medium">Current Price</span>
+              <span className="text-xs text-ink-muted font-medium">Current Price</span>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-4xl font-extrabold text-slate-900 font-display">
+                <span className="text-4xl font-extrabold text-botanical font-display">
                   Rs. {currentPrice.toFixed(2)}
                 </span>
-                <span className="text-sm font-bold text-slate-600">/ kg</span>
+                <span className="text-sm font-bold text-ink-muted">/ kg</span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-ink-subtle">
                 Unit: 1 Kilogram (kg) wholesale standard
               </p>
             </div>
 
             {/* 7-Day Change Comparison */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="p-4 rounded-xl bg-canvas border border-slate-200/70 space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 7-Day Price Trend
               </span>
               <div className="flex items-center gap-1.5">
@@ -350,15 +350,15 @@ export const PricePrediction = () => {
                 ) : changePercentage < 0 ? (
                   <TrendingDown className="w-5 h-5 text-rose-600" />
                 ) : (
-                  <Minus className="w-5 h-5 text-slate-500" />
+                  <Minus className="w-5 h-5 text-ink-muted" />
                 )}
                 <span className={`text-xl font-bold font-display ${
-                  changePercentage > 0 ? 'text-emerald-700' : changePercentage < 0 ? 'text-rose-700' : 'text-slate-700'
+                  changePercentage > 0 ? 'text-botanical-600' : changePercentage < 0 ? 'text-rose-700' : 'text-slate-700'
                 }`}>
                   {changePercentage > 0 ? `+${changePercentage.toFixed(1)}%` : `${changePercentage.toFixed(1)}%`}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-muted">
                 {changePercentage > 0
                   ? `+Rs. ${(currentPrice * (changePercentage / 100)).toFixed(2)} / kg vs. past week`
                   : changePercentage < 0
@@ -368,26 +368,26 @@ export const PricePrediction = () => {
             </div>
 
             {/* Quality Grade Comparison Chips */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5 text-xs">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+            <div className="p-4 rounded-xl bg-canvas border border-slate-200/70 space-y-1.5 text-xs">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                 Grade Benchmarks ({selectedMarket})
               </span>
               <div className="space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Grade A (Supermarket):</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-ink-muted">Grade A (Supermarket):</span>
+                  <span className="font-bold text-botanical">
                     Rs. {predictionData.gradeAPriceLkr ? Number(predictionData.gradeAPriceLkr).toFixed(2) : (currentPrice * 1.22).toFixed(2)}/kg
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Grade B (Wholesale):</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-ink-muted">Grade B (Wholesale):</span>
+                  <span className="font-bold text-botanical">
                     Rs. {predictionData.gradeBPriceLkr ? Number(predictionData.gradeBPriceLkr).toFixed(2) : currentPrice.toFixed(2)}/kg
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Grade C (Processing):</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-ink-muted">Grade C (Processing):</span>
+                  <span className="font-bold text-botanical">
                     Rs. {predictionData.gradeCPriceLkr ? Number(predictionData.gradeCPriceLkr).toFixed(2) : (currentPrice * 0.82).toFixed(2)}/kg
                   </span>
                 </div>
@@ -396,20 +396,20 @@ export const PricePrediction = () => {
           </div>
         </section>
       ) : (
-        <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-500">
-          <Info className="w-6 h-6 mx-auto mb-2 text-slate-400" />
+        <div className="p-8 text-center bg-white rounded-2xl border border-hairline text-ink-muted">
+          <Info className="w-6 h-6 mx-auto mb-2 text-ink-subtle" />
           <p className="text-sm font-medium">No market price data is currently available for this crop.</p>
         </div>
       )}
 
       {/* ─── 4. PRICE TREND CHART ──────────────────────────────────── */}
-      <section aria-labelledby="chart-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+      <section aria-labelledby="chart-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-hairline shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-hairline">
           <div>
-            <h2 id="chart-heading" className="text-base font-bold text-slate-900 font-display">
+            <h2 id="chart-heading" className="text-base font-bold text-botanical font-display">
               13-Day Price Trend &amp; Trajectory
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               Answers whether prices are moving up, down, or remaining stable over the 13-day window.
             </p>
           </div>
@@ -417,11 +417,11 @@ export const PricePrediction = () => {
           <div className="flex items-center gap-4 text-xs">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-1 bg-blue-600 rounded" />
-              <span className="text-slate-600 font-medium">Historical (Past 6 Days)</span>
+              <span className="text-ink-muted font-medium">Historical (Past 6 Days)</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-3 border-b-2 border-dashed border-emerald-600" />
-              <span className="text-emerald-800 font-semibold">Forecast (Next 7 Days)</span>
+              <span className="text-botanical-700 font-semibold">Forecast (Next 7 Days)</span>
             </div>
           </div>
         </div>
@@ -564,24 +564,24 @@ export const PricePrediction = () => {
         </div>
 
         {/* Hover Readout Tooltip Bar */}
-        <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-          <div className="text-slate-600 font-medium">
+        <div className="p-3 bg-canvas rounded-xl border border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+          <div className="text-ink-muted font-medium">
             {hoveredIndex !== null && chartData[hoveredIndex] ? (
               <span>
                 <strong>{chartData[hoveredIndex].dayLabel} ({chartData[hoveredIndex].dateText}):</strong>{' '}
-                <span className="text-emerald-700 font-bold">Rs. {chartData[hoveredIndex].price.toFixed(2)} / kg</span>{' '}
+                <span className="text-botanical-600 font-bold">Rs. {chartData[hoveredIndex].price.toFixed(2)} / kg</span>{' '}
                 ({chartData[hoveredIndex].isHistorical ? 'Actual recorded price' : 'Projected price benchmark'})
               </span>
             ) : (
-              <span className="text-slate-400">
+              <span className="text-ink-subtle">
                 Hover over any day point on the chart to inspect recorded or predicted prices.
               </span>
             )}
           </div>
 
-          <div className="text-[11px] text-slate-500 font-medium">
+          <div className="text-[11px] text-ink-muted font-medium">
             Trajectory:{' '}
-            <strong className={changePercentage >= 0 ? 'text-emerald-700' : 'text-rose-700'}>
+            <strong className={changePercentage >= 0 ? 'text-botanical-600' : 'text-rose-700'}>
               {changePercentage >= 0 ? 'Upward Trend (+)' : 'Downward Trend (-)'}
             </strong>
           </div>
@@ -590,14 +590,14 @@ export const PricePrediction = () => {
 
       {/* ─── 5. PREDICTION / OUTLOOK ─────────────────────────────────── */}
       {predictionData?.recommendation && (
-        <section aria-labelledby="outlook-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3">
-          <h2 id="outlook-heading" className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <section aria-labelledby="outlook-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-hairline shadow-xs space-y-3">
+          <h2 id="outlook-heading" className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
             Price Outlook &amp; Market Recommendation
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-botanical-700 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Target Fair Price (Next 7 Days)
               </span>
               <p className="text-2xl font-bold text-emerald-950 font-display">
@@ -610,14 +610,14 @@ export const PricePrediction = () => {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+            <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                 Action Window &amp; Guidance
               </span>
-              <p className="text-sm font-bold text-slate-900">
+              <p className="text-sm font-bold text-botanical">
                 {predictionData.recommendation}
               </p>
-              <p className="text-xs text-slate-600 font-semibold">
+              <p className="text-xs text-ink-muted font-semibold">
                 {predictionData.bestActionWindow}
               </p>
             </div>
@@ -627,13 +627,13 @@ export const PricePrediction = () => {
 
       {/* ─── 6. KEY EXPLANATORY FACTORS ─────────────────────────────── */}
       {predictionData?.factorBreakdown && predictionData.factorBreakdown.length > 0 && (
-        <section aria-labelledby="factors-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <section aria-labelledby="factors-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-hairline shadow-xs space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-hairline">
             <div>
-              <h2 id="factors-heading" className="text-base font-bold text-slate-900 font-display">
+              <h2 id="factors-heading" className="text-base font-bold text-botanical font-display">
                 Key Factors Affecting Price
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 Supply, weather, and regional arrivals impacting current and near-term market rates.
               </p>
             </div>
@@ -643,18 +643,18 @@ export const PricePrediction = () => {
             {predictionData.factorBreakdown.map((f, idx) => (
               <div
                 key={idx}
-                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1 flex flex-col justify-between"
+                className="p-3.5 rounded-xl bg-canvas border border-hairline space-y-1 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-bold text-slate-900 text-xs">{f.factorName}</span>
+                    <span className="font-bold text-botanical text-xs">{f.factorName}</span>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      f.positive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                      f.positive ? 'bg-emerald-100 text-botanical-700' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {f.positive ? 'Upward Factor' : 'Downward Factor'}
                     </span>
                   </div>
-                  <p className="text-slate-600 text-[11px] pt-1 leading-relaxed">
+                  <p className="text-ink-muted text-[11px] pt-1 leading-relaxed">
                     {f.impactText}
                   </p>
                 </div>
@@ -666,17 +666,17 @@ export const PricePrediction = () => {
 
       {/* ─── 7. REGIONAL MARKET COMPARISON ──────────────────────────── */}
       {marketComparisons.length > 0 && (
-        <section aria-labelledby="comparison-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <section aria-labelledby="comparison-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-hairline shadow-xs space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-hairline">
             <div>
-              <h2 id="comparison-heading" className="text-base font-bold text-slate-900 font-display">
+              <h2 id="comparison-heading" className="text-base font-bold text-botanical font-display">
                 Regional Market Comparison
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 Current {selectedCrop} wholesale prices across major Sri Lankan economic centres.
               </p>
             </div>
-            <span className="text-xs text-slate-400 font-medium">Wholesale kg benchmark</span>
+            <span className="text-xs text-ink-subtle font-medium">Wholesale kg benchmark</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
@@ -687,18 +687,18 @@ export const PricePrediction = () => {
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   m.isSelected
                     ? 'bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-500/20'
-                    : 'bg-slate-50 border-slate-200/80 hover:bg-slate-100'
+                    : 'bg-canvas border-hairline hover:bg-slate-100'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 text-xs">{m.name.split(' ')[0]}</span>
+                  <span className="font-bold text-ink text-xs">{m.name.split(' ')[0]}</span>
                   {m.isSelected && (
-                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    <span className="w-2 h-2 rounded-full bg-botanical" />
                   )}
                 </div>
-                <p className="text-[10px] text-slate-400 truncate">{m.region}</p>
-                <p className="text-base font-extrabold text-slate-900 font-display mt-2">
-                  Rs. {m.price} <span className="text-[10px] font-normal text-slate-500">/kg</span>
+                <p className="text-[10px] text-ink-subtle truncate">{m.region}</p>
+                <p className="text-base font-extrabold text-botanical font-display mt-2">
+                  Rs. {m.price} <span className="text-[10px] font-normal text-ink-muted">/kg</span>
                 </p>
               </button>
             ))}
@@ -707,34 +707,34 @@ export const PricePrediction = () => {
       )}
 
       {/* ─── 8. HISTORICAL & FORECAST DATA TABLE ─────────────────────── */}
-      <section aria-labelledby="table-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-          <h2 id="table-heading" className="text-xs font-bold uppercase tracking-wider text-slate-400">
+      <section aria-labelledby="table-heading" className="p-5 sm:p-6 bg-white rounded-2xl border border-hairline shadow-xs space-y-3">
+        <div className="flex items-center justify-between pb-2 border-b border-hairline">
+          <h2 id="table-heading" className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
             Detailed Price Records (13-Day Log)
           </h2>
-          <span className="text-xs text-slate-400">Unit: LKR / kg</span>
+          <span className="text-xs text-ink-subtle">Unit: LKR / kg</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-400 font-medium">
+              <tr className="border-b border-hairline text-ink-subtle font-medium">
                 <th className="py-2.5 px-3">Timeline</th>
                 <th className="py-2.5 px-3">Calendar Date</th>
                 <th className="py-2.5 px-3">Record Type</th>
                 <th className="py-2.5 px-3 text-right">Wholesale Rate</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-hairline">
               {chartData.map((row) => (
                 <tr
                   key={row.index}
                   className={`hover:bg-slate-50/80 ${row.isToday ? 'bg-emerald-50/50 font-bold' : ''}`}
                 >
-                  <td className="py-2.5 px-3 font-semibold text-slate-800">
-                    {row.dayLabel} {row.isToday && <span className="text-emerald-700 text-[10px]">(Today)</span>}
+                  <td className="py-2.5 px-3 font-semibold text-ink">
+                    {row.dayLabel} {row.isToday && <span className="text-botanical-600 text-[10px]">(Today)</span>}
                   </td>
-                  <td className="py-2.5 px-3 text-slate-600 font-mono">
+                  <td className="py-2.5 px-3 text-ink-muted font-mono">
                     {row.dateText}
                   </td>
                   <td className="py-2.5 px-3">
@@ -743,12 +743,12 @@ export const PricePrediction = () => {
                         ? 'bg-slate-900 text-white'
                         : row.isHistorical
                         ? 'bg-blue-100 text-blue-800'
-                        : 'bg-emerald-100 text-emerald-800'
+                        : 'bg-emerald-100 text-botanical-700'
                     }`}>
                       {row.isToday ? 'Current Benchmark' : row.isHistorical ? 'Actual Recorded' : 'AI Forecast'}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-right font-extrabold text-slate-900 font-display">
+                  <td className="py-2.5 px-3 text-right font-extrabold text-botanical font-display">
                     Rs. {row.price.toFixed(2)}
                   </td>
                 </tr>
@@ -759,13 +759,13 @@ export const PricePrediction = () => {
       </section>
 
       {/* ─── 9. SECONDARY ACTIONS (FARMER & BUYER) ──────────────────── */}
-      <section aria-label="Trade Actions" className="p-5 bg-slate-100 rounded-2xl border border-slate-200 space-y-3">
+      <section aria-label="Trade Actions" className="p-5 bg-slate-100 rounded-2xl border border-hairline space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
               Related Agricultural Actions
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               Apply these price benchmarks across AgroLink marketplaces and contract tools.
             </p>
           </div>
@@ -774,28 +774,28 @@ export const PricePrediction = () => {
             {/* Farmer actions */}
             <Link
               to="/crops/add"
-              className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition"
+              className="px-3.5 py-2 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition"
             >
               List Produce at Target Price
             </Link>
 
             <Link
               to="/demand-forecasting"
-              className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl transition"
+              className="px-3.5 py-2 bg-white hover:bg-canvas text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl transition"
             >
               View Demand Forecast
             </Link>
 
             <Link
               to="/crops"
-              className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl transition"
+              className="px-3.5 py-2 bg-white hover:bg-canvas text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl transition"
             >
               Browse Crop Catalog
             </Link>
 
             <Link
               to="/contracts"
-              className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl transition"
+              className="px-3.5 py-2 bg-white hover:bg-canvas text-slate-700 border border-slate-300 font-semibold text-xs rounded-xl transition"
             >
               Contract Farming
             </Link>

@@ -618,21 +618,21 @@ export const ExpertModule = () => {
   const answeredCount = consultations.filter((c) => c.status === 'ANSWERED').length;
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans text-slate-800">
+    <div className="min-h-screen bg-canvas py-8 px-4 sm:px-6 lg:px-8 font-sans text-ink">
       <div className="max-w-7xl mx-auto space-y-6">
 
         {/* ======================================================== */}
         {/* HEADER & HUB OVERVIEW */}
         {/* ======================================================== */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+        <div className="bg-white rounded-2xl border border-hairline shadow-sm p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                   National Extension & Advisory Network
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-hairline">
                   Department of Agriculture Verified
                 </span>
                 {isExpertUser && (
@@ -642,10 +642,10 @@ export const ExpertModule = () => {
                   </span>
                 )}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-botanical tracking-tight">
                 Agricultural Experts & Advisory Hub
               </h1>
-              <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+              <p className="text-ink-muted text-sm sm:text-base max-w-3xl leading-relaxed">
                 Connect directly with certified agronomists, plant pathologists, soil chemists, and veterinary extension
                 officers for diagnostic support, field recommendations, and Agrarian Service Center programs.
               </p>
@@ -658,7 +658,7 @@ export const ExpertModule = () => {
                   setActiveTab('ask');
                   setActionNotice(null);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white font-medium text-sm transition-colors shadow-sm"
               >
                 <MessageSquare className="w-4 h-4" />
                 Ask an Expert
@@ -666,12 +666,12 @@ export const ExpertModule = () => {
 
               <button
                 onClick={() => setActiveTab('consultations')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm border border-slate-300 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-canvas text-slate-700 font-medium text-sm border border-slate-300 transition-colors shadow-sm"
               >
-                <Clock className="w-4 h-4 text-slate-500" />
+                <Clock className="w-4 h-4 text-ink-muted" />
                 My Inquiries
                 {consultations.length > 0 && (
-                  <span className="ml-1 px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-800">
+                  <span className="ml-1 px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-ink">
                     {consultations.length}
                   </span>
                 )}
@@ -681,7 +681,7 @@ export const ExpertModule = () => {
                 onClick={fetchData}
                 disabled={loading}
                 title="Refresh advisory data"
-                className="p-2.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-slate-200 transition-colors"
+                className="p-2.5 rounded-xl text-ink-muted hover:text-ink hover:bg-slate-100 border border-hairline transition-colors"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
@@ -694,7 +694,7 @@ export const ExpertModule = () => {
               className={`mt-4 p-4 rounded-xl text-sm flex items-center justify-between border ${
                 actionNotice.type === 'error'
                   ? 'bg-rose-50 border-rose-200 text-rose-800'
-                  : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                  : 'bg-botanical-50 border-botanical-200 text-botanical-700'
               }`}
             >
               <div className="flex items-center gap-2">
@@ -707,7 +707,7 @@ export const ExpertModule = () => {
               </div>
               <button
                 onClick={() => setActionNotice(null)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-ink-subtle hover:text-ink-muted p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -715,41 +715,41 @@ export const ExpertModule = () => {
           )}
 
           {/* Overview Metric Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-hairline">
             <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/60">
-              <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <div className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
                 <UserCheck className="w-4 h-4 text-emerald-600" />
                 Certified Specialists
               </div>
-              <div className="mt-1 text-xl font-bold text-slate-900">{experts.length}</div>
-              <div className="text-xs text-slate-500">Government & Research leads</div>
+              <div className="mt-1 text-xl font-bold text-botanical">{experts.length}</div>
+              <div className="text-xs text-ink-muted">Government & Research leads</div>
             </div>
 
             <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/60">
-              <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <div className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-blue-600" />
                 Service Centers
               </div>
-              <div className="mt-1 text-xl font-bold text-slate-900">{AGRARIAN_CENTERS.length}</div>
-              <div className="text-xs text-slate-500">Govijana Seva Kendraya</div>
+              <div className="mt-1 text-xl font-bold text-botanical">{AGRARIAN_CENTERS.length}</div>
+              <div className="text-xs text-ink-muted">Govijana Seva Kendraya</div>
             </div>
 
             <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/60">
-              <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <div className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
                 <FlaskConical className="w-4 h-4 text-amber-600" />
                 Diagnostic Labs
               </div>
-              <div className="mt-1 text-xl font-bold text-slate-900">{LAB_SERVICES_DIRECTORY.length}</div>
-              <div className="text-xs text-slate-500">Soil, tissue & residue testing</div>
+              <div className="mt-1 text-xl font-bold text-botanical">{LAB_SERVICES_DIRECTORY.length}</div>
+              <div className="text-xs text-ink-muted">Soil, tissue & residue testing</div>
             </div>
 
             <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/60">
-              <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <div className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 My Inquiries
               </div>
-              <div className="mt-1 text-xl font-bold text-slate-900">{consultations.length}</div>
-              <div className="text-xs text-slate-500">
+              <div className="mt-1 text-xl font-bold text-botanical">{consultations.length}</div>
+              <div className="text-xs text-ink-muted">
                 {pendingCount} pending, {answeredCount} answered
               </div>
             </div>
@@ -759,20 +759,20 @@ export const ExpertModule = () => {
         {/* ======================================================== */}
         {/* NAVIGATION TABS */}
         {/* ======================================================== */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 text-sm font-medium">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-hairline text-sm font-medium">
           <button
             onClick={() => setActiveTab('directory')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
               activeTab === 'directory'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-botanical text-white shadow-sm font-semibold'
+                : 'text-ink-muted hover:text-botanical hover:bg-white'
             }`}
           >
             <UserCheck className="w-4 h-4" />
             Specialist Directory
             <span
               className={`px-2 py-0.5 rounded-full text-xs ${
-                activeTab === 'directory' ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700'
+                activeTab === 'directory' ? 'bg-botanical text-white' : 'bg-slate-200 text-slate-700'
               }`}
             >
               {filteredExperts.length}
@@ -783,8 +783,8 @@ export const ExpertModule = () => {
             onClick={() => setActiveTab('ask')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
               activeTab === 'ask'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-botanical text-white shadow-sm font-semibold'
+                : 'text-ink-muted hover:text-botanical hover:bg-white'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
@@ -795,8 +795,8 @@ export const ExpertModule = () => {
             onClick={() => setActiveTab('consultations')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
               activeTab === 'consultations'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-botanical text-white shadow-sm font-semibold'
+                : 'text-ink-muted hover:text-botanical hover:bg-white'
             }`}
           >
             <Clock className="w-4 h-4" />
@@ -804,7 +804,7 @@ export const ExpertModule = () => {
             {consultations.length > 0 && (
               <span
                 className={`px-2 py-0.5 rounded-full text-xs ${
-                  activeTab === 'consultations' ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700'
+                  activeTab === 'consultations' ? 'bg-botanical text-white' : 'bg-slate-200 text-slate-700'
                 }`}
               >
                 {consultations.length}
@@ -836,8 +836,8 @@ export const ExpertModule = () => {
             onClick={() => setActiveTab('labs')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
               activeTab === 'labs'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-botanical text-white shadow-sm font-semibold'
+                : 'text-ink-muted hover:text-botanical hover:bg-white'
             }`}
           >
             <FlaskConical className="w-4 h-4" />
@@ -848,8 +848,8 @@ export const ExpertModule = () => {
             onClick={() => setActiveTab('centers')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
               activeTab === 'centers'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-botanical text-white shadow-sm font-semibold'
+                : 'text-ink-muted hover:text-botanical hover:bg-white'
             }`}
           >
             <Building2 className="w-4 h-4" />
@@ -860,8 +860,8 @@ export const ExpertModule = () => {
             onClick={() => setActiveTab('tele-consult')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
               activeTab === 'tele-consult'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                ? 'bg-botanical text-white shadow-sm font-semibold'
+                : 'text-ink-muted hover:text-botanical hover:bg-white'
             }`}
           >
             <Video className="w-4 h-4" />
@@ -875,22 +875,22 @@ export const ExpertModule = () => {
         {activeTab === 'directory' && (
           <div className="space-y-6">
             {/* Search and Filter Toolbar */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl border border-hairline p-4 sm:p-5 shadow-sm space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
                 {/* Search Bar */}
                 <div className="md:col-span-6 relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by specialist name, title, crop disease, or keywords..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted text-xs"
                     >
                       Clear
                     </button>
@@ -900,11 +900,11 @@ export const ExpertModule = () => {
                 {/* District Filter */}
                 <div className="md:col-span-3">
                   <div className="relative">
-                    <MapPin className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <MapPin className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle" />
                     <select
                       value={selectedDistrictFilter}
                       onChange={(e) => setSelectedDistrictFilter(e.target.value)}
-                      className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 appearance-none"
+                      className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-hairline text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 appearance-none"
                     >
                       <option value="ALL">All Districts</option>
                       <option value="Kandy">Kandy</option>
@@ -914,7 +914,7 @@ export const ExpertModule = () => {
                       <option value="Badulla">Badulla</option>
                       <option value="Matale">Matale</option>
                     </select>
-                    <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle pointer-events-none" />
                   </div>
                 </div>
 
@@ -926,7 +926,7 @@ export const ExpertModule = () => {
                       setSelectedSpecialtyFilter('All');
                       setSelectedDistrictFilter('ALL');
                     }}
-                    className="text-xs text-slate-500 hover:text-emerald-700 font-medium py-2 px-3 rounded-lg hover:bg-slate-100 transition-colors"
+                    className="text-xs text-ink-muted hover:text-botanical-600 font-medium py-2 px-3 rounded-lg hover:bg-slate-100 transition-colors"
                   >
                     Reset All Filters
                   </button>
@@ -934,8 +934,8 @@ export const ExpertModule = () => {
               </div>
 
               {/* Specialty Filter Pills */}
-              <div className="flex items-center gap-2 overflow-x-auto pt-2 border-t border-slate-100">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider shrink-0 mr-1">
+              <div className="flex items-center gap-2 overflow-x-auto pt-2 border-t border-hairline">
+                <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider shrink-0 mr-1">
                   Specialty:
                 </span>
                 {['All', 'Agronomist', 'Agricultural Officer', 'Soil Specialist', 'Veterinarian', 'Post-Harvest Specialist'].map(
@@ -946,7 +946,7 @@ export const ExpertModule = () => {
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                         selectedSpecialtyFilter === spec
                           ? 'bg-slate-900 text-white'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          : 'bg-slate-100 text-ink-muted hover:bg-slate-200'
                       }`}
                     >
                       {spec}
@@ -958,15 +958,15 @@ export const ExpertModule = () => {
 
             {/* Results Grid */}
             {loading ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+              <div className="bg-white rounded-2xl border border-hairline p-12 text-center">
                 <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mx-auto mb-3" />
-                <p className="text-slate-600 text-sm font-medium">Loading verified agricultural specialists...</p>
+                <p className="text-ink-muted text-sm font-medium">Loading verified agricultural specialists...</p>
               </div>
             ) : filteredExperts.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+              <div className="bg-white rounded-2xl border border-hairline p-12 text-center space-y-3">
                 <Search className="w-10 h-10 text-slate-300 mx-auto" />
-                <h3 className="text-base font-semibold text-slate-800">No specialists found</h3>
-                <p className="text-slate-500 text-sm max-w-md mx-auto">
+                <h3 className="text-base font-semibold text-ink">No specialists found</h3>
+                <p className="text-ink-muted text-sm max-w-md mx-auto">
                   No registered agricultural experts match your active search and district filters.
                 </p>
                 <button
@@ -985,7 +985,7 @@ export const ExpertModule = () => {
                 {filteredExperts.map((exp) => (
                   <div
                     key={exp.id}
-                    className="bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-300 transition-all shadow-sm hover:shadow-md flex flex-col justify-between overflow-hidden"
+                    className="bg-white rounded-2xl border border-hairline hover:border-emerald-300 transition-all shadow-sm hover:shadow-md flex flex-col justify-between overflow-hidden"
                   >
                     <div className="p-5 space-y-4">
                       {/* Top Row: Avatar & Status */}
@@ -993,15 +993,15 @@ export const ExpertModule = () => {
                         <img
                           src={exp.avatarUrl}
                           alt={exp.name}
-                          className="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100"
+                          className="w-14 h-14 rounded-xl object-cover border border-hairline shrink-0 bg-slate-100"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <h3 className="text-base font-bold text-slate-900 truncate">{exp.name}</h3>
+                            <h3 className="text-base font-bold text-botanical truncate">{exp.name}</h3>
                             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" title="Verified Officer" />
                           </div>
-                          <p className="text-xs font-medium text-emerald-700 truncate">{exp.title}</p>
-                          <div className="flex items-center gap-1 mt-1 text-xs text-slate-500">
+                          <p className="text-xs font-medium text-botanical-600 truncate">{exp.title}</p>
+                          <div className="flex items-center gap-1 mt-1 text-xs text-ink-muted">
                             <Building2 className="w-3.5 h-3.5 shrink-0" />
                             <span className="truncate">{exp.institution}</span>
                           </div>
@@ -1009,16 +1009,16 @@ export const ExpertModule = () => {
                       </div>
 
                       {/* District & Reg Number */}
-                      <div className="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-slate-50 border border-slate-100">
-                        <span className="flex items-center gap-1 text-slate-600 font-medium">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-canvas border border-hairline">
+                        <span className="flex items-center gap-1 text-ink-muted font-medium">
+                          <MapPin className="w-3.5 h-3.5 text-ink-subtle" />
                           {exp.district} District
                         </span>
-                        <span className="text-slate-500 font-mono text-[11px]">{exp.regNumber}</span>
+                        <span className="text-ink-muted font-mono text-[11px]">{exp.regNumber}</span>
                       </div>
 
                       {/* Bio snippet */}
-                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
                         {exp.bio}
                       </p>
 
@@ -1034,7 +1034,7 @@ export const ExpertModule = () => {
                             </span>
                           ))}
                           {exp.skills.length > 3 && (
-                            <span className="px-1.5 py-0.5 text-[11px] text-slate-400">
+                            <span className="px-1.5 py-0.5 text-[11px] text-ink-subtle">
                               +{exp.skills.length - 3} more
                             </span>
                           )}
@@ -1042,13 +1042,13 @@ export const ExpertModule = () => {
                       )}
 
                       {/* Metrics: Rating & Consultations */}
-                      <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100 text-slate-500">
+                      <div className="flex items-center justify-between text-xs pt-2 border-t border-hairline text-ink-muted">
                         <div className="flex items-center gap-1">
                           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          <span className="font-semibold text-slate-800">{exp.rating}</span>
+                          <span className="font-semibold text-ink">{exp.rating}</span>
                           <span>({exp.consultationsCount} reviews)</span>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-emerald-700 font-medium text-[11px]">
+                        <span className="inline-flex items-center gap-1 text-botanical-600 font-medium text-[11px]">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                           {exp.availabilityStatus}
                         </span>
@@ -1056,16 +1056,16 @@ export const ExpertModule = () => {
                     </div>
 
                     {/* Card Actions */}
-                    <div className="p-4 bg-slate-50/70 border-t border-slate-100 flex items-center gap-2">
+                    <div className="p-4 bg-slate-50/70 border-t border-hairline flex items-center gap-2">
                       <button
                         onClick={() => setSelectedExpertModal(exp)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+                        className="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-hairline text-slate-700 text-xs font-semibold transition-colors"
                       >
                         View Profile
                       </button>
                       <button
                         onClick={() => handleInitiateConsultWithExpert(exp)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                        className="flex-1 py-2 px-3 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         Ask Question
@@ -1084,22 +1084,22 @@ export const ExpertModule = () => {
         {activeTab === 'ask' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Form Column */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm space-y-6">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                <span className="text-xs font-semibold uppercase tracking-wider text-botanical-600 bg-botanical-50 px-2.5 py-1 rounded-md border border-botanical-200">
                   New Advisory Inquiry
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
+                <h2 className="text-xl sm:text-2xl font-bold text-botanical mt-2">
                   Submit an Inquiry to Extension Specialists
                 </h2>
-                <p className="text-slate-600 text-sm mt-1">
+                <p className="text-ink-muted text-sm mt-1">
                   Describe your crop symptoms, pest damage, soil behavior, or harvest quality queries. Official
                   extension officers triage and answer cases according to regional agricultural protocols.
                 </p>
               </div>
 
               {/* Quick Preset Diagnostic Chips */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+              <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-2.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                   Common Diagnostic Templates (Click to prefill)
@@ -1110,7 +1110,7 @@ export const ExpertModule = () => {
                       key={idx}
                       type="button"
                       onClick={() => handleSelectPreset(chip)}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-500 text-xs font-medium text-slate-700 hover:text-emerald-700 transition-colors shadow-2xs text-left"
+                      className="px-3 py-1.5 rounded-lg bg-white border border-hairline hover:border-emerald-500 text-xs font-medium text-slate-700 hover:text-botanical-600 transition-colors shadow-2xs text-left"
                     >
                       {chip.label}
                     </button>
@@ -1128,7 +1128,7 @@ export const ExpertModule = () => {
                     <select
                       value={consultationRoleContext}
                       onChange={(e) => setConsultationRoleContext(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     >
                       <option value="Farmer / Producer">Farmer / Field Cultivator</option>
                       <option value="Buyer / Quality Inspector">Commercial Buyer / Quality Inspector</option>
@@ -1144,7 +1144,7 @@ export const ExpertModule = () => {
                     <select
                       value={selectedSpecialty}
                       onChange={(e) => setSelectedSpecialty(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     >
                       <option value="Agronomist">Agronomy & Crop Pathology (Pest/Fungal)</option>
                       <option value="Agricultural Officer">Extension Officer (Cultivation & Schemes)</option>
@@ -1164,7 +1164,7 @@ export const ExpertModule = () => {
                     <select
                       value={urgencyLevel}
                       onChange={(e) => setUrgencyLevel(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     >
                       <option value="Normal">Normal (Standard 24-48h)</option>
                       <option value="High">High (Active pest/infection spread)</option>
@@ -1181,7 +1181,7 @@ export const ExpertModule = () => {
                       value={cropVariety}
                       onChange={(e) => setCropVariety(e.target.value)}
                       placeholder="e.g. Greenhouse Tomato, Bg 360 Paddy, Carrots"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     />
                   </div>
 
@@ -1194,7 +1194,7 @@ export const ExpertModule = () => {
                       value={farmLocation}
                       onChange={(e) => setFarmLocation(e.target.value)}
                       placeholder="e.g. Welimada, Badulla"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     />
                   </div>
                 </div>
@@ -1210,7 +1210,7 @@ export const ExpertModule = () => {
                     value={questionText}
                     onChange={(e) => setQuestionText(e.target.value)}
                     placeholder="Describe visible leaf spots, wilting patterns, pest presence, soil condition, or post-harvest quality issues in detail..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 leading-relaxed"
                   />
                 </div>
 
@@ -1224,9 +1224,9 @@ export const ExpertModule = () => {
                     value={fieldNotes}
                     onChange={(e) => setFieldNotes(e.target.value)}
                     placeholder="e.g. Poly-tunnel; Drip fertigated; Soil pH 6.3; Rainfall during past 3 days"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-ink-muted mt-1">
                     Providing specific growing context helps officers determine accurate diagnoses and chemical dilution rates.
                   </p>
                 </div>
@@ -1238,7 +1238,7 @@ export const ExpertModule = () => {
                   </label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
-                      <ImageIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <ImageIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle" />
                       <input
                         type="url"
                         value={imageUrl}
@@ -1247,14 +1247,14 @@ export const ExpertModule = () => {
                           setImagePreviewError(false);
                         }}
                         placeholder="https://example.com/images/crop-sample.jpg"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                       />
                     </div>
                     {imageUrl && (
                       <button
                         type="button"
                         onClick={() => setImageUrl('')}
-                        className="px-3 py-2 rounded-xl text-xs text-slate-500 hover:text-slate-700 border border-slate-200"
+                        className="px-3 py-2 rounded-xl text-xs text-ink-muted hover:text-slate-700 border border-hairline"
                       >
                         Remove
                       </button>
@@ -1263,16 +1263,16 @@ export const ExpertModule = () => {
 
                   {/* Image Preview Box */}
                   {imageUrl && !imagePreviewError && (
-                    <div className="mt-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-3">
+                    <div className="mt-3 p-2.5 rounded-xl border border-hairline bg-canvas flex items-center gap-3">
                       <img
                         src={imageUrl}
                         alt="Sample Preview"
                         onError={() => setImagePreviewError(true)}
-                        className="w-16 h-16 rounded-lg object-cover border border-slate-200 bg-white"
+                        className="w-16 h-16 rounded-lg object-cover border border-hairline bg-white"
                       />
-                      <div className="text-xs text-slate-600">
-                        <p className="font-semibold text-slate-800">Diagnostic image attached</p>
-                        <p className="text-[11px] text-slate-500 truncate max-w-sm">{imageUrl}</p>
+                      <div className="text-xs text-ink-muted">
+                        <p className="font-semibold text-ink">Diagnostic image attached</p>
+                        <p className="text-[11px] text-ink-muted truncate max-w-sm">{imageUrl}</p>
                       </div>
                     </div>
                   )}
@@ -1284,11 +1284,11 @@ export const ExpertModule = () => {
                 </div>
 
                 {/* Submit Row */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                <div className="pt-4 border-t border-hairline flex items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={resetInquiryForm}
-                    className="text-xs text-slate-500 hover:text-slate-800 font-medium py-2 px-3"
+                    className="text-xs text-ink-muted hover:text-ink font-medium py-2 px-3"
                   >
                     Clear Form
                   </button>
@@ -1296,7 +1296,7 @@ export const ExpertModule = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-60"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-botanical hover:bg-botanical text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -1316,12 +1316,12 @@ export const ExpertModule = () => {
 
             {/* Sidebar Guidelines */}
             <div className="lg:col-span-4 space-y-5">
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-                <div className="flex items-center gap-2 text-emerald-800 font-semibold text-sm">
+              <div className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
+                <div className="flex items-center gap-2 text-botanical-700 font-semibold text-sm">
                   <ShieldCheck className="w-5 h-5 text-emerald-600" />
                   Official Advisory Protocol
                 </div>
-                <ul className="text-xs text-slate-600 space-y-3 leading-relaxed">
+                <ul className="text-xs text-ink-muted space-y-3 leading-relaxed">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span>
@@ -1366,17 +1366,17 @@ export const ExpertModule = () => {
         {/* ======================================================== */}
         {activeTab === 'consultations' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-slate-900">My Consultation History & Advisory Cases</h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <h2 className="text-xl font-bold text-botanical">My Consultation History & Advisory Cases</h2>
+                <p className="text-xs sm:text-sm text-ink-muted mt-1">
                   Track pending diagnostic inquiries and review official advisory recommendations from agricultural officers.
                 </p>
               </div>
 
               <button
                 onClick={() => setActiveTab('ask')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shrink-0 shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold transition-colors shrink-0 shadow-sm"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 Ask New Question
@@ -1384,25 +1384,25 @@ export const ExpertModule = () => {
             </div>
 
             {loading ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+              <div className="bg-white rounded-2xl border border-hairline p-12 text-center">
                 <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mx-auto mb-3" />
-                <p className="text-slate-600 text-sm font-medium">Loading your consultation records...</p>
+                <p className="text-ink-muted text-sm font-medium">Loading your consultation records...</p>
               </div>
             ) : consultations.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+              <div className="bg-white rounded-2xl border border-hairline p-12 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-ink-subtle">
                   <Clock className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-slate-800">No consultation inquiries yet</h3>
-                  <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mt-1">
+                  <h3 className="text-base font-semibold text-ink">No consultation inquiries yet</h3>
+                  <p className="text-ink-muted text-xs sm:text-sm max-w-md mx-auto mt-1">
                     You have not submitted any advisory questions. Connect with our certified agronomists for help with
                     crop protection and soil health.
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveTab('ask')}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold transition-colors"
                 >
                   Submit Your First Question
                 </button>
@@ -1412,7 +1412,7 @@ export const ExpertModule = () => {
                 {consultations.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-slate-300 transition-all space-y-4"
+                    className="bg-white rounded-2xl border border-hairline p-5 sm:p-6 shadow-sm hover:border-slate-300 transition-all space-y-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div className="space-y-1">
@@ -1420,7 +1420,7 @@ export const ExpertModule = () => {
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               item.status === 'ANSWERED'
-                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                ? 'bg-botanical-50 text-botanical-700 border border-botanical-200'
                                 : 'bg-amber-50 text-amber-800 border border-amber-200'
                             }`}
                           >
@@ -1437,16 +1437,16 @@ export const ExpertModule = () => {
                             )}
                           </span>
 
-                          <span className="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
+                          <span className="text-xs font-medium text-ink-muted bg-slate-100 px-2.5 py-0.5 rounded-full border border-hairline">
                             Domain: {item.expertSpecialty || 'General Agronomy'}
                           </span>
 
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-ink-subtle">
                             {item.createdAt || 'Recent'}
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-slate-900 pt-1">
+                        <h3 className="text-base font-bold text-botanical pt-1">
                           {item.question}
                         </h3>
                       </div>
@@ -1455,27 +1455,27 @@ export const ExpertModule = () => {
                         onClick={() => setSelectedConsultationModal(item)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0 transition-colors"
                       >
-                        <FileText className="w-3.5 h-3.5 text-slate-500" />
+                        <FileText className="w-3.5 h-3.5 text-ink-muted" />
                         View Full Details
                       </button>
                     </div>
 
                     {/* Farm Context pill */}
                     {item.farmData && (
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 font-mono">
+                      <div className="p-3 rounded-xl bg-canvas border border-hairline text-xs text-ink-muted font-mono">
                         {item.farmData}
                       </div>
                     )}
 
                     {/* Attached Image Snippet if any */}
                     {item.imageUrl && (
-                      <div className="flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200/60 w-fit">
+                      <div className="flex items-center gap-3 p-2 rounded-lg bg-canvas border border-slate-200/60 w-fit">
                         <img
                           src={item.imageUrl}
                           alt="Diagnostic sample"
-                          className="w-12 h-12 rounded object-cover border border-slate-200"
+                          className="w-12 h-12 rounded object-cover border border-hairline"
                         />
-                        <span className="text-xs text-slate-600 font-medium">Diagnostic photo attached</span>
+                        <span className="text-xs text-ink-muted font-medium">Diagnostic photo attached</span>
                       </div>
                     )}
 
@@ -1484,7 +1484,7 @@ export const ExpertModule = () => {
                       <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
                         <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
                           <span className="flex items-center gap-1.5">
-                            <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                            <ShieldCheck className="w-4 h-4 text-botanical-600" />
                             Official Extension Recommendation
                             {item.expertName && ` — ${item.expertName}`}
                           </span>
@@ -1506,31 +1506,31 @@ export const ExpertModule = () => {
         {/* ======================================================== */}
         {activeTab === 'expert-queue' && isExpertUser && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
                     Extension Officer Workbench
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-ink-muted">
                     Logged in as: {user?.name || user?.email || 'Agricultural Specialist'}
                   </span>
                 </div>
-                <h2 className="text-xl font-bold text-slate-900 mt-1">
+                <h2 className="text-xl font-bold text-botanical mt-1">
                   Advisory Triage & Inquirer Inquiries
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-ink-muted mt-1">
                   Review submitted field cases from farmers and commercial buyers, assess symptoms, and provide
                   certified agronomic and pest management recommendations.
                 </p>
               </div>
 
               {/* Status Filter Tabs */}
-              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold">
+              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-hairline text-xs font-semibold">
                 <button
                   onClick={() => setQueueFilter('ALL')}
                   className={`px-3 py-1.5 rounded-lg transition-colors ${
-                    queueFilter === 'ALL' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    queueFilter === 'ALL' ? 'bg-white text-botanical shadow-2xs' : 'text-ink-muted hover:text-botanical'
                   }`}
                 >
                   All Cases ({consultations.length})
@@ -1549,8 +1549,8 @@ export const ExpertModule = () => {
                   onClick={() => setQueueFilter('ANSWERED')}
                   className={`px-3 py-1.5 rounded-lg transition-colors ${
                     queueFilter === 'ANSWERED'
-                      ? 'bg-emerald-600 text-white shadow-2xs'
-                      : 'text-emerald-800 hover:text-emerald-900'
+                      ? 'bg-botanical text-white shadow-2xs'
+                      : 'text-botanical-700 hover:text-emerald-900'
                   }`}
                 >
                   Answered ({answeredCount})
@@ -1560,10 +1560,10 @@ export const ExpertModule = () => {
 
             {/* Queue List */}
             {filteredQueue.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
+              <div className="bg-white rounded-2xl border border-hairline p-12 text-center space-y-2">
                 <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-                <h3 className="text-base font-semibold text-slate-800">No cases in this queue</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="text-base font-semibold text-ink">No cases in this queue</h3>
+                <p className="text-xs text-ink-muted">
                   There are currently no cases matching filter "{queueFilter}".
                 </p>
               </div>
@@ -1572,7 +1572,7 @@ export const ExpertModule = () => {
                 {filteredQueue.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4"
+                    className="bg-white rounded-2xl border border-hairline p-6 shadow-sm space-y-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div>
@@ -1580,52 +1580,52 @@ export const ExpertModule = () => {
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                               item.status === 'ANSWERED'
-                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                ? 'bg-botanical-50 text-botanical-700 border border-botanical-200'
                                 : 'bg-amber-50 text-amber-800 border border-amber-200'
                             }`}
                           >
                             {item.status}
                           </span>
-                          <span className="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                          <span className="text-xs font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md">
                             Specialty: {item.expertSpecialty || 'General'}
                           </span>
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-ink-subtle">
                             Inquirer: <strong>{item.farmerName || item.farmerEmail || 'Producer'}</strong>
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-slate-900 mt-2">
+                        <h3 className="text-base font-bold text-botanical mt-2">
                           {item.question}
                         </h3>
                       </div>
 
-                      <span className="text-xs text-slate-400 shrink-0">
+                      <span className="text-xs text-ink-subtle shrink-0">
                         {item.createdAt || 'Recent'}
                       </span>
                     </div>
 
                     {/* Field Data */}
                     {item.farmData && (
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs font-mono text-slate-700">
+                      <div className="p-3 rounded-xl bg-canvas border border-slate-200/70 text-xs font-mono text-slate-700">
                         {item.farmData}
                       </div>
                     )}
 
                     {/* Attached Photo */}
                     {item.imageUrl && (
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 w-fit">
+                      <div className="flex items-center gap-3 p-3 rounded-xl bg-canvas border border-hairline w-fit">
                         <img
                           src={item.imageUrl}
                           alt="Diagnostic sample"
-                          className="w-20 h-20 rounded-lg object-cover border border-slate-200"
+                          className="w-20 h-20 rounded-lg object-cover border border-hairline"
                         />
                         <div className="text-xs">
-                          <p className="font-semibold text-slate-800">Submitted Field Sample</p>
+                          <p className="font-semibold text-ink">Submitted Field Sample</p>
                           <a
                             href={item.imageUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-emerald-700 hover:underline inline-flex items-center gap-1 mt-1"
+                            className="text-botanical-600 hover:underline inline-flex items-center gap-1 mt-1"
                           >
                             View Full Resolution <ExternalLink className="w-3 h-3" />
                           </a>
@@ -1635,7 +1635,7 @@ export const ExpertModule = () => {
 
                     {/* Answered State */}
                     {item.status === 'ANSWERED' ? (
-                      <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1">
+                      <div className="p-4 rounded-xl bg-emerald-50/70 border border-botanical-200 text-xs space-y-1">
                         <div className="font-semibold text-emerald-900">
                           Official Reply recorded by {item.expertName || 'Extension Specialist'}:
                         </div>
@@ -1643,21 +1643,21 @@ export const ExpertModule = () => {
                       </div>
                     ) : (
                       /* Replying Box */
-                      <div className="pt-3 border-t border-slate-100 space-y-3">
+                      <div className="pt-3 border-t border-hairline space-y-3">
                         {replyingToId === item.id ? (
-                          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                            <div className="text-xs font-semibold text-slate-800 flex items-center justify-between">
+                          <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-3">
+                            <div className="text-xs font-semibold text-ink flex items-center justify-between">
                               <span>Compose Expert Advisory Response</span>
                               <button
                                 onClick={() => setReplyingToId(null)}
-                                className="text-slate-400 hover:text-slate-600"
+                                className="text-ink-subtle hover:text-ink-muted"
                               >
                                 Cancel
                               </button>
                             </div>
 
                             <div>
-                              <label className="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
+                              <label className="block text-[11px] font-semibold text-ink-muted uppercase mb-1">
                                 Clinical Assessment / Pathogen Diagnosis
                               </label>
                               <input
@@ -1665,12 +1665,12 @@ export const ExpertModule = () => {
                                 value={expertDiagnosis}
                                 onChange={(e) => setExpertDiagnosis(e.target.value)}
                                 placeholder="e.g. Early Blight (Alternaria solani) accelerated by high canopy humidity"
-                                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                                className="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                               />
                             </div>
 
                             <div>
-                              <label className="block text-[11px] font-semibold text-slate-600 uppercase mb-1">
+                              <label className="block text-[11px] font-semibold text-ink-muted uppercase mb-1">
                                 Action Plan, Dilution & Safety Guidelines
                               </label>
                               <textarea
@@ -1678,21 +1678,21 @@ export const ExpertModule = () => {
                                 value={expertReplyText}
                                 onChange={(e) => setExpertReplyText(e.target.value)}
                                 placeholder="Specify exact cultural practices (e.g. pruning, irrigation adjustment), recommended active ingredient, dosage per 16L knapsack sprayer, and pre-harvest interval (PHI)..."
-                                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500 leading-relaxed"
+                                className="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500 leading-relaxed"
                               />
                             </div>
 
                             <div className="flex justify-end gap-2">
                               <button
                                 onClick={() => setReplyingToId(null)}
-                                className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 hover:bg-slate-100"
+                                className="px-3 py-1.5 rounded-lg border border-hairline text-xs text-ink-muted hover:bg-slate-100"
                               >
                                 Cancel
                               </button>
                               <button
                                 onClick={() => handlePostReply(item.id)}
                                 disabled={submitting || !expertReplyText.trim()}
-                                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold disabled:opacity-50 transition-colors shadow-2xs"
+                                className="px-4 py-1.5 rounded-lg bg-botanical hover:bg-botanical text-white text-xs font-semibold disabled:opacity-50 transition-colors shadow-2xs"
                               >
                                 {submitting ? 'Submitting...' : 'Dispatch Recommendation'}
                               </button>
@@ -1727,15 +1727,15 @@ export const ExpertModule = () => {
         {/* ======================================================== */}
         {activeTab === 'labs' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
                   National Laboratories & Testing Services
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
+                <h2 className="text-xl sm:text-2xl font-bold text-botanical mt-2">
                   Agricultural Laboratory Testing Directory
                 </h2>
-                <p className="text-slate-600 text-xs sm:text-sm mt-1 max-w-3xl">
+                <p className="text-ink-muted text-xs sm:text-sm mt-1 max-w-3xl">
                   Accredited diagnostic testing for soil nutrient status, leaf fungal pathogens, pesticide residue
                   (MRL), and livestock milk quality. Physical samples can be dropped at any Agrarian Service Center.
                 </p>
@@ -1747,39 +1747,39 @@ export const ExpertModule = () => {
               {LAB_SERVICES_DIRECTORY.map((srv) => (
                 <div
                   key={srv.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4 hover:border-slate-300 transition-colors"
+                  className="bg-white rounded-2xl border border-hairline p-6 shadow-sm flex flex-col justify-between space-y-4 hover:border-slate-300 transition-colors"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-base font-bold text-slate-900">{srv.name}</h3>
-                      <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-semibold shrink-0 border border-emerald-200">
+                      <h3 className="text-base font-bold text-botanical">{srv.name}</h3>
+                      <span className="px-2.5 py-1 rounded-md bg-botanical-50 text-botanical-700 text-xs font-semibold shrink-0 border border-botanical-200">
                         {srv.fee}
                       </span>
                     </div>
 
-                    <div className="text-xs text-slate-600 flex items-center gap-1 font-medium">
-                      <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                    <div className="text-xs text-ink-muted flex items-center gap-1 font-medium">
+                      <Building2 className="w-3.5 h-3.5 text-ink-subtle" />
                       {srv.lab}
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-2">
+                    <div className="p-3 rounded-xl bg-canvas border border-hairline text-xs space-y-2">
                       <div>
                         <span className="font-semibold text-slate-700">Testing Scope: </span>
-                        <span className="text-slate-600">{srv.parameters}</span>
+                        <span className="text-ink-muted">{srv.parameters}</span>
                       </div>
                       <div>
                         <span className="font-semibold text-slate-700">Sample Collection Requirement: </span>
-                        <span className="text-slate-600">{srv.sampleReq}</span>
+                        <span className="text-ink-muted">{srv.sampleReq}</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <div className="pt-3 border-t border-hairline flex items-center justify-between text-xs text-ink-muted">
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-slate-400" />
+                      <Clock className="w-3.5 h-3.5 text-ink-subtle" />
                       Turnaround: <strong>{srv.turnaround}</strong>
                     </span>
-                    <span className="text-slate-600 font-medium">
+                    <span className="text-ink-muted font-medium">
                       Inquiries: {srv.contact}
                     </span>
                   </div>
@@ -1788,11 +1788,11 @@ export const ExpertModule = () => {
             </div>
 
             {/* Active Sample Tracking Section */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">Regional Laboratory Sample Pipeline</h3>
-                  <p className="text-xs text-slate-500">Track diagnostic samples processed through Agrarian drop-off points</p>
+                  <h3 className="text-base font-bold text-botanical">Regional Laboratory Sample Pipeline</h3>
+                  <p className="text-xs text-ink-muted">Track diagnostic samples processed through Agrarian drop-off points</p>
                 </div>
               </div>
 
@@ -1800,7 +1800,7 @@ export const ExpertModule = () => {
                 {labTests.map((sample) => (
                   <div
                     key={sample.id}
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    className="p-4 rounded-xl border border-hairline bg-slate-50/60 flex flex-col md:flex-row md:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -1808,15 +1808,15 @@ export const ExpertModule = () => {
                         <span
                           className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                             sample.status === 'REPORT_ISSUED'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-emerald-100 text-botanical-700'
                               : 'bg-blue-100 text-blue-800'
                           }`}
                         >
                           {sample.status === 'REPORT_ISSUED' ? 'Report Issued' : 'Analysis In Progress'}
                         </span>
                       </div>
-                      <p className="text-sm font-bold text-slate-800">{sample.testType}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-sm font-bold text-ink">{sample.testType}</p>
+                      <p className="text-xs text-ink-muted">
                         {sample.crop} • {sample.farmer} • Submitted: {sample.orderDate}
                       </p>
                     </div>
@@ -1825,13 +1825,13 @@ export const ExpertModule = () => {
                       {sample.reportSummary ? (
                         <button
                           onClick={() => setSelectedLabReportModal(sample)}
-                          className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5"
+                          className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-hairline text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5"
                         >
                           <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
                           View Lab Report
                         </button>
                       ) : (
-                        <span className="text-xs text-slate-500 italic">
+                        <span className="text-xs text-ink-muted italic">
                           Results expected {sample.completedDate}
                         </span>
                       )}
@@ -1848,15 +1848,15 @@ export const ExpertModule = () => {
         {/* ======================================================== */}
         {activeTab === 'centers' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                <span className="text-xs font-semibold uppercase tracking-wider text-botanical-600 bg-botanical-50 px-2.5 py-1 rounded-md border border-botanical-200">
                   Govijana Seva Kendraya Directory
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
+                <h2 className="text-xl sm:text-2xl font-bold text-botanical mt-2">
                   Agrarian Service Centers & Field Offices
                 </h2>
-                <p className="text-slate-600 text-xs sm:text-sm mt-1 max-w-3xl">
+                <p className="text-ink-muted text-xs sm:text-sm mt-1 max-w-3xl">
                   Local agrarian service centers provide physical soil test drop-offs, subsidized compost allocations,
                   GAP auditing, and on-site consultations with regional agricultural extension directors.
                 </p>
@@ -1864,15 +1864,15 @@ export const ExpertModule = () => {
             </div>
 
             {/* Filter Toolbar */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+            <div className="bg-white rounded-2xl border border-hairline p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
               <div className="relative flex-1 w-full">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle" />
                 <input
                   type="text"
                   value={centerSearchQuery}
                   onChange={(e) => setCenterSearchQuery(e.target.value)}
                   placeholder="Search by center name, officer, or address..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 />
               </div>
 
@@ -1880,7 +1880,7 @@ export const ExpertModule = () => {
                 <select
                   value={centerDistrictFilter}
                   onChange={(e) => setCenterDistrictFilter(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 >
                   <option value="ALL">All Districts</option>
                   <option value="Badulla">Badulla</option>
@@ -1897,45 +1897,45 @@ export const ExpertModule = () => {
               {filteredCenters.map((center) => (
                 <div
                   key={center.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 hover:border-slate-300 transition-colors"
+                  className="bg-white rounded-2xl border border-hairline p-6 shadow-sm space-y-4 hover:border-slate-300 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-hairline">
                         {center.district} District
                       </span>
-                      <h3 className="text-base font-bold text-slate-900 mt-2">{center.name}</h3>
-                      <p className="text-xs text-slate-500 flex items-center gap-1 mt-1">
-                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <h3 className="text-base font-bold text-botanical mt-2">{center.name}</h3>
+                      <p className="text-xs text-ink-muted flex items-center gap-1 mt-1">
+                        <MapPin className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                         {center.address}
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-2">
+                  <div className="p-3.5 rounded-xl bg-canvas border border-hairline text-xs space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 font-medium">Officer-in-Charge:</span>
-                      <span className="font-semibold text-slate-800">{center.officerInCharge}</span>
+                      <span className="text-ink-muted font-medium">Officer-in-Charge:</span>
+                      <span className="font-semibold text-ink">{center.officerInCharge}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 font-medium">Direct Telephone:</span>
-                      <span className="font-mono text-emerald-700 font-semibold">{center.phone}</span>
+                      <span className="text-ink-muted font-medium">Direct Telephone:</span>
+                      <span className="font-mono text-botanical-600 font-semibold">{center.phone}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 font-medium">Clinic Hours:</span>
+                      <span className="text-ink-muted font-medium">Clinic Hours:</span>
                       <span className="text-slate-700">{center.clinicHours}</span>
                     </div>
                   </div>
 
                   <div>
-                    <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1.5">
                       Available Center Services:
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {center.services.map((svc, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-100"
+                          className="px-2.5 py-1 rounded-md bg-botanical-50 text-botanical-700 text-xs font-medium border border-emerald-100"
                         >
                           {svc}
                         </span>
@@ -1953,14 +1953,14 @@ export const ExpertModule = () => {
         {/* ======================================================== */}
         {activeTab === 'tele-consult' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
                 Interactive Video Consultation Simulator
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-botanical mt-2">
                 Tele-Advisory Audio/Video Inspection Room
               </h2>
-              <p className="text-slate-600 text-xs sm:text-sm mt-1 max-w-3xl">
+              <p className="text-ink-muted text-xs sm:text-sm mt-1 max-w-3xl">
                 Test your camera, microphone, and connection quality ahead of scheduled virtual clinic hours with
                 Department of Agriculture officers. This ensures seamless visual inspection of plant disease symptoms.
               </p>
@@ -1978,7 +1978,7 @@ export const ExpertModule = () => {
                     </span>
                   </div>
 
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-ink-subtle font-mono">
                     Encryption: TLS 1.3 / Audio 48kHz
                   </span>
                 </div>
@@ -1986,7 +1986,7 @@ export const ExpertModule = () => {
                 {/* Center Video Area */}
                 <div className="my-auto text-center space-y-4 py-8 z-10">
                   {isCamOff ? (
-                    <div className="w-20 h-20 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto text-slate-500">
+                    <div className="w-20 h-20 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto text-ink-muted">
                       <VideoOff className="w-8 h-8" />
                     </div>
                   ) : (
@@ -1997,7 +1997,7 @@ export const ExpertModule = () => {
                         className="w-28 h-28 rounded-2xl object-cover border-2 border-emerald-500/40 mx-auto shadow-lg"
                       />
                       {isSimCallActive && (
-                        <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-[10px] font-bold text-white uppercase">
+                        <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-botanical text-[10px] font-bold text-white uppercase">
                           Officer
                         </span>
                       )}
@@ -2007,7 +2007,7 @@ export const ExpertModule = () => {
                   <div>
                     <h3 className="text-base font-bold text-white">{simOfficer.name}</h3>
                     <p className="text-xs text-emerald-400">{simOfficer.title}</p>
-                    <p className="text-xs text-slate-400 mt-1">{simOfficer.institution}</p>
+                    <p className="text-xs text-ink-subtle mt-1">{simOfficer.institution}</p>
                   </div>
 
                   {isSimCallActive && (
@@ -2045,7 +2045,7 @@ export const ExpertModule = () => {
                     className={`px-5 py-3 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 ${
                       isSimCallActive
                         ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                        : 'bg-botanical hover:bg-botanical text-white shadow-sm'
                     }`}
                   >
                     {isSimCallActive ? (
@@ -2063,9 +2063,9 @@ export const ExpertModule = () => {
 
               {/* Sidebar Guide */}
               <div className="lg:col-span-4 space-y-4">
-                <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-                  <h4 className="text-sm font-bold text-slate-900">Virtual Clinic Checklist</h4>
-                  <ul className="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+                <div className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-3">
+                  <h4 className="text-sm font-bold text-botanical">Virtual Clinic Checklist</h4>
+                  <ul className="text-xs text-ink-muted space-y-2.5 leading-relaxed">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
@@ -2087,8 +2087,8 @@ export const ExpertModule = () => {
                   </ul>
                 </div>
 
-                <div className="bg-slate-100 rounded-2xl p-5 border border-slate-200 text-xs text-slate-600 space-y-2">
-                  <div className="font-semibold text-slate-800">Select Specialist for Preview:</div>
+                <div className="bg-slate-100 rounded-2xl p-5 border border-hairline text-xs text-ink-muted space-y-2">
+                  <div className="font-semibold text-ink">Select Specialist for Preview:</div>
                   <div className="space-y-1.5">
                     {VERIFIED_EXPERTS.slice(0, 3).map((exp) => (
                       <button
@@ -2096,14 +2096,14 @@ export const ExpertModule = () => {
                         onClick={() => setSimOfficer(exp)}
                         className={`w-full p-2 rounded-xl text-left flex items-center gap-2.5 transition-colors ${
                           simOfficer.id === exp.id
-                            ? 'bg-white font-semibold text-emerald-800 border border-emerald-300 shadow-2xs'
+                            ? 'bg-white font-semibold text-botanical-700 border border-emerald-300 shadow-2xs'
                             : 'hover:bg-slate-200/70 text-slate-700'
                         }`}
                       >
                         <img src={exp.avatarUrl} alt={exp.name} className="w-7 h-7 rounded-lg object-cover" />
                         <div className="truncate">
                           <p className="text-xs truncate">{exp.name}</p>
-                          <p className="text-[10px] text-slate-500 truncate">{exp.specialty}</p>
+                          <p className="text-[10px] text-ink-muted truncate">{exp.specialty}</p>
                         </div>
                       </button>
                     ))}
@@ -2124,7 +2124,7 @@ export const ExpertModule = () => {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-6"
+                className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-hairline max-h-[90vh] overflow-y-auto space-y-6"
               >
                 {/* Modal Header */}
                 <div className="flex items-start justify-between gap-4">
@@ -2132,52 +2132,52 @@ export const ExpertModule = () => {
                     <img
                       src={selectedExpertModal.avatarUrl}
                       alt={selectedExpertModal.name}
-                      className="w-16 h-16 rounded-2xl object-cover border border-slate-200 bg-slate-100 shrink-0"
+                      className="w-16 h-16 rounded-2xl object-cover border border-hairline bg-slate-100 shrink-0"
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-xl font-bold text-slate-900">{selectedExpertModal.name}</h3>
+                        <h3 className="text-xl font-bold text-botanical">{selectedExpertModal.name}</h3>
                         <ShieldCheck className="w-5 h-5 text-emerald-600" />
                       </div>
-                      <p className="text-sm font-semibold text-emerald-700">{selectedExpertModal.title}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">{selectedExpertModal.institution}</p>
+                      <p className="text-sm font-semibold text-botanical-600">{selectedExpertModal.title}</p>
+                      <p className="text-xs text-ink-muted mt-0.5">{selectedExpertModal.institution}</p>
                     </div>
                   </div>
 
                   <button
                     onClick={() => setSelectedExpertModal(null)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                    className="p-1.5 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100 transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Key Credentials Strip */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-canvas border border-hairline text-xs">
                   <div>
-                    <span className="text-slate-500 block">Registration:</span>
-                    <span className="font-mono font-semibold text-slate-800">{selectedExpertModal.regNumber}</span>
+                    <span className="text-ink-muted block">Registration:</span>
+                    <span className="font-mono font-semibold text-ink">{selectedExpertModal.regNumber}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block">District Focus:</span>
-                    <span className="font-semibold text-slate-800">{selectedExpertModal.district} District</span>
+                    <span className="text-ink-muted block">District Focus:</span>
+                    <span className="font-semibold text-ink">{selectedExpertModal.district} District</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block">Advisory Rating:</span>
-                    <span className="font-semibold text-slate-800">
+                    <span className="text-ink-muted block">Advisory Rating:</span>
+                    <span className="font-semibold text-ink">
                       ★ {selectedExpertModal.rating} ({selectedExpertModal.consultationsCount} cases)
                     </span>
                   </div>
                 </div>
 
                 {/* Biography */}
-                <div className="space-y-1.5 text-xs text-slate-600 leading-relaxed">
-                  <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+                <div className="space-y-1.5 text-xs text-ink-muted leading-relaxed">
+                  <h4 className="font-bold text-ink uppercase tracking-wider text-[11px]">
                     Background & Qualifications
                   </h4>
                   <p>{selectedExpertModal.bio}</p>
                   {selectedExpertModal.education && (
-                    <p className="text-slate-500 pt-1">
+                    <p className="text-ink-muted pt-1">
                       <strong>Academic Credentials:</strong> {selectedExpertModal.education}
                     </p>
                   )}
@@ -2186,14 +2186,14 @@ export const ExpertModule = () => {
                 {/* Core Advisory Specializations */}
                 {selectedExpertModal.skills && (
                   <div className="space-y-1.5">
-                    <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+                    <h4 className="font-bold text-ink uppercase tracking-wider text-[11px]">
                       Core Advisory Competencies
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedExpertModal.skills.map((skill, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200"
+                          className="px-3 py-1 rounded-lg bg-botanical-50 text-botanical-700 text-xs font-medium border border-botanical-200"
                         >
                           {skill}
                         </span>
@@ -2203,24 +2203,24 @@ export const ExpertModule = () => {
                 )}
 
                 {/* Availability info */}
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-canvas border border-hairline text-xs text-ink-muted flex items-center justify-between">
                   <span>
                     <strong>Official Hours:</strong> {selectedExpertModal.contactDays}
                   </span>
-                  <span className="text-emerald-700 font-semibold">{selectedExpertModal.availabilityStatus}</span>
+                  <span className="text-botanical-600 font-semibold">{selectedExpertModal.availabilityStatus}</span>
                 </div>
 
                 {/* Modal Footer Actions */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <div className="pt-4 border-t border-hairline flex items-center justify-end gap-3">
                   <button
                     onClick={() => setSelectedExpertModal(null)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="px-4 py-2 rounded-xl border border-hairline text-xs font-semibold text-ink-muted hover:bg-canvas"
                   >
                     Close
                   </button>
                   <button
                     onClick={() => handleInitiateConsultWithExpert(selectedExpertModal)}
-                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm"
+                    className="px-5 py-2 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     Submit Inquiry to {selectedExpertModal.name.split(' ')[0]}
@@ -2241,7 +2241,7 @@ export const ExpertModule = () => {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-6"
+                className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-hairline max-h-[90vh] overflow-y-auto space-y-6"
               >
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">
@@ -2250,7 +2250,7 @@ export const ExpertModule = () => {
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                           selectedConsultationModal.status === 'ANSWERED'
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            ? 'bg-botanical-50 text-botanical-700 border border-botanical-200'
                             : 'bg-amber-50 text-amber-800 border border-amber-200'
                         }`}
                       >
@@ -2258,33 +2258,33 @@ export const ExpertModule = () => {
                           ? 'Official Advisory Completed'
                           : 'Pending Extension Triage'}
                       </span>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-ink-subtle">
                         Case ID: #{selectedConsultationModal.id}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900 mt-1">
+                    <h3 className="text-lg font-bold text-botanical mt-1">
                       {selectedConsultationModal.question}
                     </h3>
                   </div>
 
                   <button
                     onClick={() => setSelectedConsultationModal(null)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                    className="p-1.5 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Submitter & Field Context */}
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
-                  <div className="flex justify-between text-slate-600">
+                <div className="p-4 rounded-xl bg-canvas border border-hairline text-xs space-y-2">
+                  <div className="flex justify-between text-ink-muted">
                     <span>
                       Inquirer: <strong>{selectedConsultationModal.farmerName || 'Producer'}</strong>
                     </span>
                     <span>Date: {selectedConsultationModal.createdAt || 'Recent'}</span>
                   </div>
                   {selectedConsultationModal.farmData && (
-                    <div className="font-mono text-slate-700 pt-1 border-t border-slate-200">
+                    <div className="font-mono text-slate-700 pt-1 border-t border-hairline">
                       {selectedConsultationModal.farmData}
                     </div>
                   )}
@@ -2299,14 +2299,14 @@ export const ExpertModule = () => {
                     <img
                       src={selectedConsultationModal.imageUrl}
                       alt="Sample"
-                      className="w-full h-56 rounded-xl object-cover border border-slate-200"
+                      className="w-full h-56 rounded-xl object-cover border border-hairline"
                     />
                   </div>
                 )}
 
                 {/* Official Expert Recommendation */}
                 {selectedConsultationModal.status === 'ANSWERED' && selectedConsultationModal.reply ? (
-                  <div className="p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div className="p-5 rounded-2xl bg-emerald-50/80 border border-botanical-200 space-y-3">
                     <div className="flex items-center justify-between text-xs font-bold text-emerald-900">
                       <span className="flex items-center gap-1.5">
                         <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -2315,11 +2315,11 @@ export const ExpertModule = () => {
                       <span>{selectedConsultationModal.expertName || 'Extension Specialist'}</span>
                     </div>
 
-                    <p className="text-xs text-slate-800 whitespace-pre-line leading-relaxed">
+                    <p className="text-xs text-ink whitespace-pre-line leading-relaxed">
                       {selectedConsultationModal.reply}
                     </p>
 
-                    <div className="pt-2 border-t border-emerald-200/60 text-[11px] text-emerald-800">
+                    <div className="pt-2 border-t border-emerald-200/60 text-[11px] text-botanical-700">
                       Adhere strictly to personal protective equipment (PPE) guidelines and recommended pre-harvest intervals.
                     </div>
                   </div>
@@ -2333,12 +2333,12 @@ export const ExpertModule = () => {
                 )}
 
                 {/* Modal Actions */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-4 border-t border-hairline flex items-center justify-between">
                   <button
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-hairline text-xs font-semibold text-ink-muted hover:bg-canvas transition-colors"
                   >
-                    <Printer className="w-3.5 h-3.5 text-slate-500" />
+                    <Printer className="w-3.5 h-3.5 text-ink-muted" />
                     Print Summary
                   </button>
 
@@ -2364,21 +2364,21 @@ export const ExpertModule = () => {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5"
+                className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-hairline space-y-5"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-mono text-xs font-bold text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded border border-botanical-200">
                       {selectedLabReportModal.id}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900 mt-2">
+                    <h3 className="text-base font-bold text-botanical mt-2">
                       {selectedLabReportModal.testType}
                     </h3>
-                    <p className="text-xs text-slate-500">{selectedLabReportModal.labName}</p>
+                    <p className="text-xs text-ink-muted">{selectedLabReportModal.labName}</p>
                   </div>
                   <button
                     onClick={() => setSelectedLabReportModal(null)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                    className="p-1 rounded-lg text-ink-subtle hover:text-ink-muted"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -2386,30 +2386,30 @@ export const ExpertModule = () => {
 
                 {selectedLabReportModal.reportSummary && (
                   <div className="space-y-3">
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                    <div className="p-4 rounded-xl bg-canvas border border-hairline text-xs space-y-2">
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-medium">Soil pH Reaction:</span>
-                        <span className="font-semibold text-slate-800">{selectedLabReportModal.reportSummary.soilPh}</span>
+                        <span className="text-ink-muted font-medium">Soil pH Reaction:</span>
+                        <span className="font-semibold text-ink">{selectedLabReportModal.reportSummary.soilPh}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-medium">Organic Matter:</span>
-                        <span className="font-semibold text-slate-800">{selectedLabReportModal.reportSummary.organicMatter}</span>
+                        <span className="text-ink-muted font-medium">Organic Matter:</span>
+                        <span className="font-semibold text-ink">{selectedLabReportModal.reportSummary.organicMatter}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-medium">Available Nitrogen (N):</span>
-                        <span className="font-semibold text-slate-800">{selectedLabReportModal.reportSummary.nitrogen}</span>
+                        <span className="text-ink-muted font-medium">Available Nitrogen (N):</span>
+                        <span className="font-semibold text-ink">{selectedLabReportModal.reportSummary.nitrogen}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-medium">Available Phosphorus (P):</span>
-                        <span className="font-semibold text-slate-800">{selectedLabReportModal.reportSummary.phosphorus}</span>
+                        <span className="text-ink-muted font-medium">Available Phosphorus (P):</span>
+                        <span className="font-semibold text-ink">{selectedLabReportModal.reportSummary.phosphorus}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-medium">Exchangeable Potassium (K):</span>
-                        <span className="font-semibold text-slate-800">{selectedLabReportModal.reportSummary.potassium}</span>
+                        <span className="text-ink-muted font-medium">Exchangeable Potassium (K):</span>
+                        <span className="font-semibold text-ink">{selectedLabReportModal.reportSummary.potassium}</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+                    <div className="p-3.5 rounded-xl bg-botanical-50 border border-botanical-200 text-xs text-emerald-900 space-y-1">
                       <span className="font-bold flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                         Official Agronomic Recommendation:
@@ -2421,7 +2421,7 @@ export const ExpertModule = () => {
                   </div>
                 )}
 
-                <div className="pt-3 border-t border-slate-100 flex justify-end">
+                <div className="pt-3 border-t border-hairline flex justify-end">
                   <button
                     onClick={() => setSelectedLabReportModal(null)}
                     className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold"

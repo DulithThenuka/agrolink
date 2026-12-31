@@ -1,0 +1,16 @@
+{
+  "name": "AgroLink — Sri Lankan Agricultural Intelligence & Direct Trade",
+  "short_name": "AgroLink",
+  "description": "AI crop risk diagnostics, DEC wholesale benchmarks, verified machinery rental, and escrow-protected direct produce exchange across Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#14291E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

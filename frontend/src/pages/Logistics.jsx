@@ -118,20 +118,20 @@ const getStatusBadge = (status) => {
       };
     case 'IN_TRANSIT':
       return {
-        bg: 'bg-emerald-50 text-emerald-800 border-emerald-300',
+        bg: 'bg-botanical-50 text-botanical-700 border-emerald-300',
         dot: 'bg-emerald-500 animate-pulse',
         label: 'In Transit'
       };
     case 'DELIVERED':
       return {
         bg: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-        dot: 'bg-emerald-600',
+        dot: 'bg-botanical',
         label: 'Delivered'
       };
     case 'CONFIRMED':
     case 'PAID':
       return {
-        bg: 'bg-slate-100 text-slate-800 border-slate-300',
+        bg: 'bg-slate-100 text-ink border-slate-300',
         dot: 'bg-slate-500',
         label: 'Completed & Paid'
       };
@@ -143,7 +143,7 @@ const getStatusBadge = (status) => {
       };
     default:
       return {
-        bg: 'bg-slate-50 text-slate-700 border-slate-200',
+        bg: 'bg-canvas text-slate-700 border-hairline',
         dot: 'bg-slate-400',
         label: status || 'Pending'
       };
@@ -689,28 +689,28 @@ export const Logistics = () => {
   }, [activeShipments, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
+    <div className="min-h-screen bg-canvas text-botanical pb-16">
       
       {/* ─── OPERATIONAL HEADER ─── */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+      <header className="bg-white border-b border-hairline sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             
             {/* Title & Role Context */}
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
+              <div className="w-11 h-11 rounded-xl bg-botanical text-white flex items-center justify-center shadow-sm">
                 <Truck className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+                  <h1 className="text-xl font-bold text-botanical tracking-tight">
                     Logistics &amp; Transport Services
                   </h1>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200">
                     {userRole === 'DRIVER' ? 'Transport Provider Console' : userRole === 'FARMER' ? 'Shipper Portal' : 'Recipient Tracking'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-ink-muted font-medium">
                   Reliable agricultural freight, farmgate-to-market dispatch, and transparent shipment tracking.
                 </p>
               </div>
@@ -721,7 +721,7 @@ export const Logistics = () => {
               {(userRole === 'FARMER' || userRole === 'ADMIN') && (
                 <button
                   onClick={() => setShowRequestModal(true)}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2 bg-botanical hover:bg-botanical text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center gap-2 cursor-pointer"
                 >
                   <Package className="w-4 h-4" />
                   <span>Request Transport</span>
@@ -731,7 +731,7 @@ export const Logistics = () => {
               <button
                 onClick={loadData}
                 disabled={loading}
-                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition text-xs font-medium flex items-center gap-1.5 cursor-pointer border border-slate-200"
+                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition text-xs font-medium flex items-center gap-1.5 cursor-pointer border border-hairline"
                 title="Refresh Status"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-emerald-600' : ''}`} />
@@ -742,14 +742,14 @@ export const Logistics = () => {
           </div>
 
           {/* Navigation Sub-Tabs */}
-          <div className="flex items-center gap-2 mt-4 pt-3 border-t border-slate-100 overflow-x-auto text-xs font-semibold">
+          <div className="flex items-center gap-2 mt-4 pt-3 border-t border-hairline overflow-x-auto text-xs font-semibold">
             {userRole === 'DRIVER' && (
               <button
                 onClick={() => setActiveTab('available')}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-2 ${
                   activeTab === 'available'
-                    ? 'bg-emerald-800 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-botanical text-white shadow-xs'
+                    : 'bg-slate-100 text-ink-muted hover:bg-slate-200'
                 }`}
               >
                 <Boxes className="w-3.5 h-3.5" />
@@ -761,8 +761,8 @@ export const Logistics = () => {
               onClick={() => setActiveTab('active')}
               className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-2 ${
                 activeTab === 'active'
-                  ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-botanical text-white shadow-xs'
+                  : 'bg-slate-100 text-ink-muted hover:bg-slate-200'
               }`}
             >
               <Truck className="w-3.5 h-3.5" />
@@ -774,8 +774,8 @@ export const Logistics = () => {
                 onClick={() => setActiveTab('pending')}
                 className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-2 ${
                   activeTab === 'pending'
-                    ? 'bg-emerald-800 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-botanical text-white shadow-xs'
+                    : 'bg-slate-100 text-ink-muted hover:bg-slate-200'
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" />
@@ -787,8 +787,8 @@ export const Logistics = () => {
               onClick={() => setActiveTab('history')}
               className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-2 ${
                 activeTab === 'history'
-                  ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-botanical text-white shadow-xs'
+                  : 'bg-slate-100 text-ink-muted hover:bg-slate-200'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -806,7 +806,7 @@ export const Logistics = () => {
           <div
             className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-between ${
               notification.type === 'success'
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                ? 'bg-botanical-50 border-botanical-200 text-emerald-900'
                 : 'bg-red-50 border-red-200 text-red-900'
             }`}
           >
@@ -820,7 +820,7 @@ export const Logistics = () => {
             </div>
             <button
               onClick={() => setNotification(null)}
-              className="p-1 rounded-md hover:bg-slate-200/40 text-slate-500 cursor-pointer"
+              className="p-1 rounded-md hover:bg-slate-200/40 text-ink-muted cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -829,67 +829,67 @@ export const Logistics = () => {
 
         {/* ─── ACTIVE SHIPMENT SUMMARY METRICS ─── */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100">
+          <div className="bg-white p-4 rounded-xl border border-hairline shadow-xs flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-lg bg-botanical-50 text-botanical-600 flex items-center justify-center shrink-0 border border-emerald-100">
               <Truck className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Active In Fleet</p>
-              <p className="text-xl font-bold text-slate-900">{activeShipments.length}</p>
+              <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">Active In Fleet</p>
+              <p className="text-xl font-bold text-botanical">{activeShipments.length}</p>
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div className="bg-white p-4 rounded-xl border border-hairline shadow-xs flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 border border-blue-100">
               <Navigation className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">In Highway Transit</p>
-              <p className="text-xl font-bold text-slate-900">
+              <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">In Highway Transit</p>
+              <p className="text-xl font-bold text-botanical">
                 {activeShipments.filter((s) => s.status === 'IN_TRANSIT').length}
               </p>
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div className="bg-white p-4 rounded-xl border border-hairline shadow-xs flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-100">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Awaiting Pickup</p>
-              <p className="text-xl font-bold text-slate-900">
+              <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">Awaiting Pickup</p>
+              <p className="text-xl font-bold text-botanical">
                 {activeShipments.filter((s) => s.status === 'TRANSPORT_REQUESTED' || s.status === 'DRIVER_ASSIGNED').length}
               </p>
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div className="bg-white p-4 rounded-xl border border-hairline shadow-xs flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0 border border-indigo-100">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Delivered &amp; Settled</p>
-              <p className="text-xl font-bold text-slate-900">{completedDeliveries.length}</p>
+              <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">Delivered &amp; Settled</p>
+              <p className="text-xl font-bold text-botanical">{completedDeliveries.length}</p>
             </div>
           </div>
         </section>
 
         {/* ─── SEARCH & FILTER BAR ─── */}
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="bg-white p-3 rounded-xl border border-hairline shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search by crop, location, shipment #..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-canvas border border-hairline rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
             />
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-500 w-full sm:w-auto justify-end">
+          <div className="flex items-center gap-2 text-xs text-ink-muted w-full sm:w-auto justify-end">
             <span className="font-semibold">Standard Freight Payout:</span>
-            <span className="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+            <span className="font-bold text-botanical-600 bg-botanical-50 px-2.5 py-0.5 rounded-md border border-botanical-200">
               Rs. 4,800.00 / Trip
             </span>
           </div>
@@ -898,7 +898,7 @@ export const Logistics = () => {
         {/* ─── SKELETON LOADER ─── */}
         {loading ? (
           <div className="space-y-4">
-            <div className="p-8 bg-white rounded-xl border border-slate-200 animate-pulse space-y-4">
+            <div className="p-8 bg-white rounded-xl border border-hairline animate-pulse space-y-4">
               <div className="h-5 bg-slate-200 rounded-md w-1/4"></div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="h-28 bg-slate-100 rounded-lg"></div>
@@ -914,64 +914,64 @@ export const Logistics = () => {
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">Available Cargo Transport Requests</h2>
-                    <p className="text-xs text-slate-500">Orders verified by growers ready for driver dispatch</p>
+                    <h2 className="text-base font-bold text-botanical">Available Cargo Transport Requests</h2>
+                    <p className="text-xs text-ink-muted">Orders verified by growers ready for driver dispatch</p>
                   </div>
-                  <span className="text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200 px-2.5 py-0.5 rounded-full">
                     {filteredAvailable.length} Available
                   </span>
                 </div>
 
                 {filteredAvailable.length === 0 ? (
-                  <div className="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-2">
-                    <Truck className="w-8 h-8 text-slate-400 mx-auto" />
-                    <p className="text-sm font-semibold text-slate-800">No transport providers are available for this request.</p>
-                    <p className="text-xs text-slate-500">Try another time or location.</p>
+                  <div className="bg-white rounded-xl border border-hairline p-8 text-center space-y-2">
+                    <Truck className="w-8 h-8 text-ink-subtle mx-auto" />
+                    <p className="text-sm font-semibold text-ink">No transport providers are available for this request.</p>
+                    <p className="text-xs text-ink-muted">Try another time or location.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {filteredAvailable.map((req) => (
                       <div
                         key={req.id}
-                        className="bg-white rounded-xl border border-slate-200 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between space-y-4"
+                        className="bg-white rounded-xl border border-hairline shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between space-y-4"
                       >
                         <div className="space-y-3">
-                          <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+                          <div className="flex items-start justify-between border-b border-hairline pb-3">
                             <div>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded-md border border-botanical-200">
                                 Dispatch #{req.id}
                               </span>
-                              <h3 className="text-sm font-bold text-slate-900 mt-1">{req.cropName}</h3>
-                              <p className="text-xs text-slate-500 font-medium">Grower: {req.farmerName}</p>
+                              <h3 className="text-sm font-bold text-botanical mt-1">{req.cropName}</h3>
+                              <p className="text-xs text-ink-muted font-medium">Grower: {req.farmerName}</p>
                             </div>
                             <div className="text-right">
-                              <span className="text-[10px] font-semibold text-slate-400 uppercase block">Logistics Fee</span>
-                              <span className="text-base font-extrabold text-emerald-700">
+                              <span className="text-[10px] font-semibold text-ink-subtle uppercase block">Logistics Fee</span>
+                              <span className="text-base font-extrabold text-botanical-600">
                                 Rs. {Number(req.logisticsFee || 4800).toLocaleString()}
                               </span>
                             </div>
                           </div>
 
                           <div className="space-y-2 text-xs">
-                            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100 flex items-start gap-2">
+                            <div className="p-2.5 bg-canvas rounded-lg border border-hairline flex items-start gap-2">
                               <MapPin className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
                               <div className="min-w-0">
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Pickup:</span>
-                                <p className="font-semibold text-slate-800 truncate">{req.pickupLocation}</p>
+                                <span className="text-[10px] uppercase font-bold text-ink-subtle block">Pickup:</span>
+                                <p className="font-semibold text-ink truncate">{req.pickupLocation}</p>
                               </div>
                             </div>
 
-                            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100 flex items-start gap-2">
+                            <div className="p-2.5 bg-canvas rounded-lg border border-hairline flex items-start gap-2">
                               <Navigation className="w-3.5 h-3.5 text-blue-600 mt-0.5 shrink-0" />
                               <div className="min-w-0">
-                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Destination:</span>
-                                <p className="font-semibold text-slate-800 truncate">{req.deliveryLocation}</p>
+                                <span className="text-[10px] uppercase font-bold text-ink-subtle block">Destination:</span>
+                                <p className="font-semibold text-ink truncate">{req.deliveryLocation}</p>
                               </div>
                             </div>
 
-                            <div className="flex items-center justify-between p-2 bg-slate-50 rounded-lg text-slate-600 font-medium">
+                            <div className="flex items-center justify-between p-2 bg-canvas rounded-lg text-ink-muted font-medium">
                               <span className="flex items-center gap-1.5">
-                                <Package className="w-3.5 h-3.5 text-slate-500" />
+                                <Package className="w-3.5 h-3.5 text-ink-muted" />
                                 <strong>{req.quantity} kg</strong> Cargo
                               </span>
                               <span>
@@ -984,7 +984,7 @@ export const Logistics = () => {
                         <button
                           onClick={() => handleAcceptDelivery(req.id)}
                           disabled={actionLoading === req.id}
-                          className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full py-2.5 bg-botanical hover:bg-botanical text-white font-semibold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           {actionLoading === req.id ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1008,23 +1008,23 @@ export const Logistics = () => {
                 <div className="lg:col-span-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h2 className="text-base font-bold text-slate-900">Active Shipments</h2>
-                      <p className="text-xs text-slate-500">Live consignments in transit or scheduled for pickup</p>
+                      <h2 className="text-base font-bold text-botanical">Active Shipments</h2>
+                      <p className="text-xs text-ink-muted">Live consignments in transit or scheduled for pickup</p>
                     </div>
-                    <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full border border-slate-200">
+                    <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full border border-hairline">
                       {filteredActive.length} Active
                     </span>
                   </div>
 
                   {filteredActive.length === 0 ? (
-                    <div className="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-3">
-                      <Truck className="w-8 h-8 text-slate-400 mx-auto" />
-                      <p className="text-sm font-semibold text-slate-800">No active shipments.</p>
-                      <p className="text-xs text-slate-500">Request your first transport service.</p>
+                    <div className="bg-white rounded-xl border border-hairline p-8 text-center space-y-3">
+                      <Truck className="w-8 h-8 text-ink-subtle mx-auto" />
+                      <p className="text-sm font-semibold text-ink">No active shipments.</p>
+                      <p className="text-xs text-ink-muted">Request your first transport service.</p>
                       {(userRole === 'FARMER' || userRole === 'ADMIN') && (
                         <button
                           onClick={() => setShowRequestModal(true)}
-                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition"
+                          className="px-4 py-2 bg-botanical hover:bg-botanical text-white text-xs font-semibold rounded-lg shadow-xs transition"
                         >
                           Request Transport
                         </button>
@@ -1043,13 +1043,13 @@ export const Logistics = () => {
                             className={`bg-white rounded-xl border p-4 transition cursor-pointer relative ${
                               isSelected
                                 ? 'border-emerald-600 shadow-sm ring-1 ring-emerald-600/20'
-                                : 'border-slate-200 hover:border-slate-300 shadow-xs'
+                                : 'border-hairline hover:border-slate-300 shadow-xs'
                             }`}
                           >
-                            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+                            <div className="flex items-start justify-between gap-2 border-b border-hairline pb-2.5">
                               <div>
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-[10px] font-bold text-slate-500">
+                                  <span className="text-[10px] font-bold text-ink-muted">
                                     Shipment #{shipment.id}
                                   </span>
                                   <span
@@ -1059,18 +1059,18 @@ export const Logistics = () => {
                                     {badge.label}
                                   </span>
                                 </div>
-                                <h3 className="text-sm font-bold text-slate-900 mt-1">{shipment.cropName}</h3>
+                                <h3 className="text-sm font-bold text-botanical mt-1">{shipment.cropName}</h3>
                               </div>
 
                               <div className="text-right">
-                                <span className="text-[10px] text-slate-400 block uppercase font-medium">Logistics Fee</span>
-                                <span className="text-xs font-bold text-emerald-700">
+                                <span className="text-[10px] text-ink-subtle block uppercase font-medium">Logistics Fee</span>
+                                <span className="text-xs font-bold text-botanical-600">
                                   Rs. {Number(shipment.logisticsFee || 4800).toLocaleString()}
                                 </span>
                               </div>
                             </div>
 
-                            <div className="pt-2.5 space-y-1.5 text-xs text-slate-600">
+                            <div className="pt-2.5 space-y-1.5 text-xs text-ink-muted">
                               <div className="flex items-center gap-2">
                                 <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 <span className="truncate">From: <strong>{shipment.pickupLocation}</strong></span>
@@ -1081,7 +1081,7 @@ export const Logistics = () => {
                               </div>
                             </div>
 
-                            <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                            <div className="mt-3 pt-2.5 border-t border-hairline flex items-center justify-between text-[11px] text-ink-muted">
                               <span>Cargo: <strong>{shipment.quantity} kg</strong></span>
                               <span>Driver: <strong>{shipment.driverName || 'Awaiting Assignment'}</strong></span>
                             </div>
@@ -1095,18 +1095,18 @@ export const Logistics = () => {
                 {/* Right Column: Tracking, Detailed View & Actions (7 cols) */}
                 <div className="lg:col-span-7">
                   {selectedShipment ? (
-                    <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
+                    <div className="bg-white rounded-xl border border-hairline shadow-xs p-5 sm:p-6 space-y-6">
                       
                       {/* Detailed Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-4">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                            <span className="text-xs font-bold text-botanical-700 bg-botanical-50 px-2 py-0.5 rounded-md border border-botanical-200">
                               Shipment ID #{selectedShipment.id}
                             </span>
-                            <span className="text-xs text-slate-500">• Expected Delivery: 1–2 Business Days</span>
+                            <span className="text-xs text-ink-muted">• Expected Delivery: 1–2 Business Days</span>
                           </div>
-                          <h3 className="text-lg font-bold text-slate-900 mt-1">
+                          <h3 className="text-lg font-bold text-botanical mt-1">
                             {selectedShipment.cropName} ({selectedShipment.quantity} kg)
                           </h3>
                         </div>
@@ -1129,7 +1129,7 @@ export const Logistics = () => {
                           <span className="flex items-center gap-1.5">
                             <Compass className="w-3.5 h-3.5 text-emerald-600" /> Shipment Lifecycle Progression:
                           </span>
-                          <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                          <span className="text-botanical-600 font-bold bg-botanical-50 px-2 py-0.5 rounded-full border border-botanical-200">
                             {selectedShipment.statusLabel || selectedShipment.status}
                           </span>
                         </div>
@@ -1146,10 +1146,10 @@ export const Logistics = () => {
                                 key={stage.key}
                                 className={`p-2 rounded-lg border text-center transition flex flex-col justify-between space-y-1 ${
                                   isCurrent
-                                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                                    ? 'bg-botanical text-white border-emerald-600 shadow-xs'
                                     : isCompleted
-                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                    : 'bg-slate-50 text-slate-400 border-slate-200'
+                                    ? 'bg-botanical-50 text-botanical-700 border-botanical-200'
+                                    : 'bg-canvas text-ink-subtle border-hairline'
                                 }`}
                               >
                                 <span className="text-[10px] font-bold block">{idx + 1}.</span>
@@ -1168,49 +1168,49 @@ export const Logistics = () => {
                           <span className="flex items-center gap-1.5">
                             <MapPin className="w-3.5 h-3.5 text-emerald-600" /> Route &amp; Transit Waypoints:
                           </span>
-                          <span className="text-slate-500 font-medium">
+                          <span className="text-ink-muted font-medium">
                             Total Distance: <strong>{selectedShipment.distanceKm || 45} km</strong>
                           </span>
                         </div>
 
-                        <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                        <div className="p-4 bg-canvas rounded-xl border border-hairline space-y-4">
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                            <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
-                              <span className="text-[10px] font-bold uppercase text-slate-400 block">1. Origin Farmgate</span>
-                              <p className="font-semibold text-slate-900">{selectedShipment.pickupLocation}</p>
-                              <p className="text-[11px] text-slate-500">Shipper: {selectedShipment.farmerName}</p>
+                            <div className="p-3 bg-white rounded-lg border border-hairline space-y-1">
+                              <span className="text-[10px] font-bold uppercase text-ink-subtle block">1. Origin Farmgate</span>
+                              <p className="font-semibold text-botanical">{selectedShipment.pickupLocation}</p>
+                              <p className="text-[11px] text-ink-muted">Shipper: {selectedShipment.farmerName}</p>
                             </div>
 
-                            <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
-                              <span className="text-[10px] font-bold uppercase text-slate-400 block">2. Transit Route</span>
-                              <p className="font-semibold text-emerald-700">
+                            <div className="p-3 bg-white rounded-lg border border-hairline space-y-1">
+                              <span className="text-[10px] font-bold uppercase text-ink-subtle block">2. Transit Route</span>
+                              <p className="font-semibold text-botanical-600">
                                 {selectedShipment.transportVehicle || 'WP LK-4892 (Freight Truck)'}
                               </p>
-                              <p className="text-[11px] text-slate-500">
+                              <p className="text-[11px] text-ink-muted">
                                 Driver: {selectedShipment.driverName || 'Assigned to Fleet'}
                               </p>
                             </div>
 
-                            <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
-                              <span className="text-[10px] font-bold uppercase text-slate-400 block">3. Receiving Dock</span>
-                              <p className="font-semibold text-slate-900">{selectedShipment.deliveryLocation}</p>
-                              <p className="text-[11px] text-slate-500">Recipient: {selectedShipment.buyerName || 'Buyer'}</p>
+                            <div className="p-3 bg-white rounded-lg border border-hairline space-y-1">
+                              <span className="text-[10px] font-bold uppercase text-ink-subtle block">3. Receiving Dock</span>
+                              <p className="font-semibold text-botanical">{selectedShipment.deliveryLocation}</p>
+                              <p className="text-[11px] text-ink-muted">Recipient: {selectedShipment.buyerName || 'Buyer'}</p>
                             </div>
                           </div>
 
                           {/* Textual Map & Position Summary */}
-                          <div className="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between text-xs">
+                          <div className="p-3 bg-white rounded-lg border border-hairline flex items-center justify-between text-xs">
                             <div className="flex items-center gap-2">
                               <Navigation className="w-4 h-4 text-emerald-600 shrink-0" />
                               <div>
-                                <span className="font-semibold text-slate-800">Dispatch Notes: </span>
-                                <span className="text-slate-600 italic">
+                                <span className="font-semibold text-ink">Dispatch Notes: </span>
+                                <span className="text-ink-muted italic">
                                   "{selectedShipment.trackingNotes || 'Shipment registered in AgroLink logistics pool.'}"
                                 </span>
                               </div>
                             </div>
                             {selectedShipment.currentLat && (
-                              <span className="text-[11px] font-mono text-slate-500 shrink-0 hidden sm:inline">
+                              <span className="text-[11px] font-mono text-ink-muted shrink-0 hidden sm:inline">
                                 GPS: {selectedShipment.currentLat.toFixed(2)}°N, {selectedShipment.currentLng.toFixed(2)}°E
                               </span>
                             )}
@@ -1219,7 +1219,7 @@ export const Logistics = () => {
                       </div>
 
                       {/* ─── ROLE-BASED OPERATIONAL CONTROLS ─── */}
-                      <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+                      <div className="pt-2 border-t border-hairline flex flex-wrap items-center gap-2.5">
                         
                         {/* DRIVER ACTIONS */}
                         {userRole === 'DRIVER' && (
@@ -1243,7 +1243,7 @@ export const Logistics = () => {
                               <button
                                 onClick={() => handleUpdateStatus(selectedShipment.id, 'IN_TRANSIT')}
                                 disabled={actionLoading === selectedShipment.id}
-                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                                className="px-4 py-2 bg-botanical hover:bg-botanical text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                               >
                                 {actionLoading === selectedShipment.id ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1258,7 +1258,7 @@ export const Logistics = () => {
                               <button
                                 onClick={() => handleUpdateStatus(selectedShipment.id, 'DELIVERED')}
                                 disabled={actionLoading === selectedShipment.id}
-                                className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                                className="px-4 py-2 bg-botanical hover:bg-botanical text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                               >
                                 {actionLoading === selectedShipment.id ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1270,7 +1270,7 @@ export const Logistics = () => {
                             )}
 
                             {selectedShipment.status === 'DELIVERED' && (
-                              <div className="p-2.5 bg-emerald-50 rounded-lg border border-emerald-200 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+                              <div className="p-2.5 bg-botanical-50 rounded-lg border border-botanical-200 text-xs font-semibold text-botanical-700 flex items-center gap-2">
                                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                                 <span>Delivered successfully! Awaiting buyer receipt confirmation.</span>
                               </div>
@@ -1282,7 +1282,7 @@ export const Logistics = () => {
                         {userRole === 'BUYER' && selectedShipment.status === 'DELIVERED' && (
                           <button
                             onClick={() => setConfirmDeliveryOrder(selectedShipment)}
-                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                            className="px-4 py-2 bg-botanical hover:bg-botanical text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Confirm Receipt &amp; Release Escrow</span>
@@ -1291,7 +1291,7 @@ export const Logistics = () => {
 
                         {/* Informational badge when in progress */}
                         {selectedShipment.status === 'IN_TRANSIT' && userRole !== 'DRIVER' && (
-                          <span className="text-xs text-slate-500 font-medium flex items-center gap-1.5">
+                          <span className="text-xs text-ink-muted font-medium flex items-center gap-1.5">
                             <Truck className="w-3.5 h-3.5 text-emerald-600" />
                             Consignment is in transit with carrier. ETA within scheduled window.
                           </span>
@@ -1300,8 +1300,8 @@ export const Logistics = () => {
 
                     </div>
                   ) : (
-                    <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-500 space-y-2">
-                      <Truck className="w-8 h-8 text-slate-400 mx-auto" />
+                    <div className="bg-white rounded-xl border border-hairline p-12 text-center text-ink-muted space-y-2">
+                      <Truck className="w-8 h-8 text-ink-subtle mx-auto" />
                       <p className="text-sm font-semibold">Select a shipment from the left to view live tracking.</p>
                     </div>
                   )}
@@ -1315,8 +1315,8 @@ export const Logistics = () => {
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">Crop Orders Awaiting Transport Dispatch</h2>
-                    <p className="text-xs text-slate-500">
+                    <h2 className="text-base font-bold text-botanical">Crop Orders Awaiting Transport Dispatch</h2>
+                    <p className="text-xs text-ink-muted">
                       Orders placed by buyers ready to request carrier pickup
                     </p>
                   </div>
@@ -1326,33 +1326,33 @@ export const Logistics = () => {
                 </div>
 
                 {farmerPendingOrders.length === 0 ? (
-                  <div className="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-2">
-                    <CheckCircle2 className="w-8 h-8 text-slate-400 mx-auto" />
-                    <p className="text-sm font-semibold text-slate-800">All pending orders have transport requested!</p>
+                  <div className="bg-white rounded-xl border border-hairline p-8 text-center space-y-2">
+                    <CheckCircle2 className="w-8 h-8 text-ink-subtle mx-auto" />
+                    <p className="text-sm font-semibold text-ink">All pending orders have transport requested!</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {farmerPendingOrders.map((order) => (
                       <div
                         key={order.id}
-                        className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4 flex flex-col justify-between"
+                        className="bg-white rounded-xl border border-hairline p-5 shadow-xs space-y-4 flex flex-col justify-between"
                       >
                         <div className="space-y-2 text-xs">
-                          <div className="flex justify-between items-start border-b border-slate-100 pb-2">
-                            <span className="font-bold text-slate-800">Order #{order.id}</span>
-                            <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                          <div className="flex justify-between items-start border-b border-hairline pb-2">
+                            <span className="font-bold text-ink">Order #{order.id}</span>
+                            <span className="font-bold text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded-md">
                               Rs. 4,800 Transport
                             </span>
                           </div>
-                          <h3 className="text-sm font-bold text-slate-900">{order.cropName}</h3>
-                          <p className="text-slate-600">Quantity: <strong>{order.quantity} kg</strong></p>
-                          <p className="text-slate-600 truncate">Destination: <strong>{order.deliveryLocation || 'Colombo'}</strong></p>
+                          <h3 className="text-sm font-bold text-botanical">{order.cropName}</h3>
+                          <p className="text-ink-muted">Quantity: <strong>{order.quantity} kg</strong></p>
+                          <p className="text-ink-muted truncate">Destination: <strong>{order.deliveryLocation || 'Colombo'}</strong></p>
                         </div>
 
                         <button
                           onClick={() => handleFarmerRequestTransport(order.id)}
                           disabled={actionLoading === order.id}
-                          className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full py-2.5 bg-botanical hover:bg-botanical text-white font-semibold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           {actionLoading === order.id ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1373,24 +1373,24 @@ export const Logistics = () => {
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">Recent Completed Deliveries</h2>
-                    <p className="text-xs text-slate-500">Historical log of completed transport dispatches and payouts</p>
+                    <h2 className="text-base font-bold text-botanical">Recent Completed Deliveries</h2>
+                    <p className="text-xs text-ink-muted">Historical log of completed transport dispatches and payouts</p>
                   </div>
-                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 border border-hairline px-2.5 py-0.5 rounded-full">
                     {completedDeliveries.length} Completed
                   </span>
                 </div>
 
                 {completedDeliveries.length === 0 ? (
-                  <div className="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-2">
-                    <Clock className="w-8 h-8 text-slate-400 mx-auto" />
-                    <p className="text-sm font-semibold text-slate-800">No completed deliveries yet.</p>
+                  <div className="bg-white rounded-xl border border-hairline p-8 text-center space-y-2">
+                    <Clock className="w-8 h-8 text-ink-subtle mx-auto" />
+                    <p className="text-sm font-semibold text-ink">No completed deliveries yet.</p>
                   </div>
                 ) : (
-                  <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+                  <div className="bg-white rounded-xl border border-hairline shadow-xs overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
+                        <thead className="bg-canvas text-ink-muted font-semibold border-b border-hairline">
                           <tr>
                             <th className="px-4 py-3">Shipment</th>
                             <th className="px-4 py-3">Cargo / Quantity</th>
@@ -1400,27 +1400,27 @@ export const Logistics = () => {
                             <th className="px-4 py-3">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 font-medium">
+                        <tbody className="divide-y divide-hairline font-medium">
                           {completedDeliveries.map((item) => (
                             <tr key={item.id} className="hover:bg-slate-50/60 transition">
-                              <td className="px-4 py-3 font-bold text-slate-900">#{item.id}</td>
-                              <td className="px-4 py-3 text-slate-800">
+                              <td className="px-4 py-3 font-bold text-botanical">#{item.id}</td>
+                              <td className="px-4 py-3 text-ink">
                                 {item.cropName}
-                                <span className="block text-[11px] text-slate-500">{item.quantity} kg</span>
+                                <span className="block text-[11px] text-ink-muted">{item.quantity} kg</span>
                               </td>
-                              <td className="px-4 py-3 text-slate-600">
+                              <td className="px-4 py-3 text-ink-muted">
                                 <span className="block truncate max-w-xs">{item.pickupLocation}</span>
-                                <span className="block truncate max-w-xs text-slate-400">➔ {item.deliveryLocation}</span>
+                                <span className="block truncate max-w-xs text-ink-subtle">➔ {item.deliveryLocation}</span>
                               </td>
                               <td className="px-4 py-3 text-slate-700">
                                 {item.driverName || 'Ranil Logistics'}
-                                <span className="block text-[11px] text-slate-400">{item.transportVehicle || 'WP LK-4892'}</span>
+                                <span className="block text-[11px] text-ink-subtle">{item.transportVehicle || 'WP LK-4892'}</span>
                               </td>
-                              <td className="px-4 py-3 font-bold text-emerald-700">
+                              <td className="px-4 py-3 font-bold text-botanical-600">
                                 Rs. {Number(item.logisticsFee || 4800).toLocaleString()}
                               </td>
                               <td className="px-4 py-3">
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-botanical-700">
                                   <Check className="w-3 h-3" /> Delivered
                                 </span>
                               </td>
@@ -1446,16 +1446,16 @@ export const Logistics = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4"
+              className="bg-white rounded-2xl shadow-xl border border-hairline max-w-lg w-full p-6 space-y-4"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center justify-between border-b border-hairline pb-3">
                 <div className="flex items-center gap-2">
                   <Truck className="w-5 h-5 text-emerald-600" />
-                  <h3 className="text-base font-bold text-slate-900">Request Agricultural Transport</h3>
+                  <h3 className="text-base font-bold text-botanical">Request Agricultural Transport</h3>
                 </div>
                 <button
                   onClick={() => setShowRequestModal(false)}
-                  className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  className="p-1 rounded-md text-ink-subtle hover:text-ink-muted hover:bg-slate-100 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1470,7 +1470,7 @@ export const Logistics = () => {
                     placeholder="e.g. Fresh Tomatoes, Samba Rice"
                     value={requestFormData.cropName}
                     onChange={(e) => setRequestFormData({ ...requestFormData, cropName: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                    className="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                   />
                 </div>
 
@@ -1484,7 +1484,7 @@ export const Logistics = () => {
                       placeholder="e.g. 500"
                       value={requestFormData.quantity}
                       onChange={(e) => setRequestFormData({ ...requestFormData, quantity: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     />
                   </div>
 
@@ -1493,7 +1493,7 @@ export const Logistics = () => {
                     <select
                       value={requestFormData.vehicleType}
                       onChange={(e) => setRequestFormData({ ...requestFormData, vehicleType: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                      className="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                     >
                       <option value="Standard Produce Truck (WP LK-4892)">Standard Produce Truck (WP LK-4892)</option>
                       <option value="Heavy Bed Carrier (WP GA-7721)">Heavy Bed Carrier (WP GA-7721)</option>
@@ -1510,7 +1510,7 @@ export const Logistics = () => {
                     placeholder="e.g. Welimada Farmer Cooperative Hub"
                     value={requestFormData.pickupLocation}
                     onChange={(e) => setRequestFormData({ ...requestFormData, pickupLocation: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                    className="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                   />
                 </div>
 
@@ -1522,27 +1522,27 @@ export const Logistics = () => {
                     placeholder="e.g. Keells Central Logistics Hub, Colombo"
                     value={requestFormData.deliveryLocation}
                     onChange={(e) => setRequestFormData({ ...requestFormData, deliveryLocation: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                    className="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                   />
                 </div>
 
-                <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center justify-between font-semibold text-emerald-900">
+                <div className="p-3 bg-botanical-50 rounded-xl border border-botanical-200 flex items-center justify-between font-semibold text-emerald-900">
                   <span>Standard Logistics Fee:</span>
-                  <span className="text-sm font-bold text-emerald-700">Rs. 4,800.00</span>
+                  <span className="text-sm font-bold text-botanical-600">Rs. 4,800.00</span>
                 </div>
 
                 <div className="pt-2 flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowRequestModal(false)}
-                    className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition font-medium cursor-pointer"
+                    className="px-4 py-2 text-ink-muted hover:bg-slate-100 rounded-lg transition font-medium cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={actionLoading === 'submit-form'}
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                    className="px-5 py-2 bg-botanical hover:bg-botanical text-white font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                   >
                     {actionLoading === 'submit-form' ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1566,15 +1566,15 @@ export const Logistics = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-5 space-y-4 text-center"
+              className="bg-white rounded-2xl shadow-xl border border-hairline max-w-sm w-full p-5 space-y-4 text-center"
             >
               <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
                 <AlertTriangle className="w-5 h-5" />
               </div>
 
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Cancel this transport request?</h4>
-                <p className="text-xs text-slate-500 mt-1">
+                <h4 className="text-sm font-bold text-botanical">Cancel this transport request?</h4>
+                <p className="text-xs text-ink-muted mt-1">
                   Are you sure you want to cancel request #{cancelModalOrder.id}? This will remove it from the carrier dispatch pool.
                 </p>
               </div>
@@ -1582,7 +1582,7 @@ export const Logistics = () => {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => setCancelModalOrder(null)}
-                  className="w-1/2 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                  className="w-1/2 py-2 border border-hairline rounded-lg text-xs font-semibold text-slate-700 hover:bg-canvas transition cursor-pointer"
                 >
                   Keep Request
                 </button>
@@ -1606,15 +1606,15 @@ export const Logistics = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-5 space-y-4 text-center"
+              className="bg-white rounded-2xl shadow-xl border border-hairline max-w-sm w-full p-5 space-y-4 text-center"
             >
               <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
 
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Confirm Delivery Receipt?</h4>
-                <p className="text-xs text-slate-500 mt-1">
+                <h4 className="text-sm font-bold text-botanical">Confirm Delivery Receipt?</h4>
+                <p className="text-xs text-ink-muted mt-1">
                   Have you received and verified the cargo for Shipment #{confirmDeliveryOrder.id}? This will release the escrow settlement to the producer.
                 </p>
               </div>
@@ -1622,14 +1622,14 @@ export const Logistics = () => {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => setConfirmDeliveryOrder(null)}
-                  className="w-1/2 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                  className="w-1/2 py-2 border border-hairline rounded-lg text-xs font-semibold text-slate-700 hover:bg-canvas transition cursor-pointer"
                 >
                   Inspect Later
                 </button>
                 <button
                   onClick={() => handleBuyerConfirmDelivery(confirmDeliveryOrder.id)}
                   disabled={actionLoading === confirmDeliveryOrder.id}
-                  className="w-1/2 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-1/2 py-2 bg-botanical hover:bg-botanical text-white rounded-lg text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {actionLoading === confirmDeliveryOrder.id ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -233,7 +233,7 @@ export const SupplierDashboard = () => {
     const s = (status || 'PENDING_DISPATCH').toUpperCase();
     if (s === 'DELIVERED' || s === 'COMPLETED') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-botanical-50 text-botanical-700 border border-emerald-200/90 shadow-2xs">
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
           <span>Delivered</span>
         </span>
@@ -256,26 +256,26 @@ export const SupplierDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16 font-sans">
+    <div className="min-h-screen bg-canvas text-botanical pb-16 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fade-in">
         
         {/* PAGE HEADER */}
-        <header className="relative bg-gradient-to-br from-white via-emerald-50/20 to-slate-50/60 rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden">
+        <header className="relative bg-gradient-to-br from-white via-emerald-50/20 to-slate-50/60 rounded-2xl border border-hairline p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
           <div className="space-y-2 relative z-10">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50/90 text-emerald-800 border border-emerald-200/80 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50/90 text-botanical-700 border border-emerald-200/80 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <Store className="w-3.5 h-3.5 text-emerald-700" />
+                <Store className="w-3.5 h-3.5 text-botanical-600" />
                 Verified Merchant Console
               </span>
-              <span className="text-xs text-slate-500 font-semibold">• {supplierName}</span>
+              <span className="text-xs text-ink-muted font-semibold">• {supplierName}</span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-botanical">
               Supplier <span className="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-900 bg-clip-text text-transparent">Console</span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-muted font-medium max-w-2xl leading-relaxed">
               Manage input catalogs, fulfill farmgate supply orders, oversee equipment leasing, and monitor distribution revenue.
             </p>
           </div>
@@ -283,7 +283,7 @@ export const SupplierDashboard = () => {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 relative z-10">
             <button
               onClick={() => setShowAddItemModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-xs hover:shadow-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-botanical hover:bg-botanical text-white rounded-xl text-xs sm:text-sm font-semibold shadow-xs hover:shadow-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Add Product</span>
@@ -291,20 +291,20 @@ export const SupplierDashboard = () => {
             <button
               onClick={loadSupplierData}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs transition disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white border border-hairline hover:bg-canvas text-slate-700 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs transition disabled:opacity-60 cursor-pointer"
               title="Refresh merchant data"
               aria-label="Refresh merchant data"
             >
-              <RefreshCw className={`w-4 h-4 text-slate-500 ${loading ? 'animate-spin text-emerald-700' : ''}`} />
+              <RefreshCw className={`w-4 h-4 text-ink-muted ${loading ? 'animate-spin text-botanical-600' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
             <button
               onClick={() => { logout(); navigate('/login'); }}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 text-slate-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl text-xs sm:text-sm font-semibold transition border border-slate-200 shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 text-ink-muted hover:text-rose-700 hover:bg-rose-50 rounded-xl text-xs sm:text-sm font-semibold transition border border-hairline shadow-2xs cursor-pointer"
               title="Sign out of supplier account"
               aria-label="Logout"
             >
-              <LogOut className="w-4 h-4 text-slate-400 hover:text-rose-600" />
+              <LogOut className="w-4 h-4 text-ink-subtle hover:text-rose-600" />
               <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
@@ -331,10 +331,10 @@ export const SupplierDashboard = () => {
           <h2 id="kpi-heading" className="sr-only">Key Performance Indicators</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Active Products */}
-            <div className="agri-card bg-white border border-slate-200/90 hover:border-emerald-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
+            <div className="agri-card bg-white border border-hairline hover:border-emerald-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Active Catalog</span>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/60 text-emerald-700 flex items-center justify-center border border-emerald-200/70 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                <span className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">Active Catalog</span>
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/60 text-botanical-600 flex items-center justify-center border border-emerald-200/70 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <Package className="w-6 h-6" />
                 </div>
               </div>
@@ -345,8 +345,8 @@ export const SupplierDashboard = () => {
                 </div>
               ) : (
                 <div className="mt-2 space-y-1">
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{metrics.activeProducts}</div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-botanical tracking-tight">{metrics.activeProducts}</div>
+                  <div className="flex items-center gap-1.5 text-xs text-ink-muted font-medium">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span>{metrics.totalCatalogStock.toLocaleString()} units in inventory</span>
                   </div>
@@ -355,9 +355,9 @@ export const SupplierDashboard = () => {
             </div>
 
             {/* Pending Orders */}
-            <div className="agri-card bg-white border border-slate-200/90 hover:border-amber-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
+            <div className="agri-card bg-white border border-hairline hover:border-amber-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pending Orders</span>
+                <span className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">Pending Orders</span>
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100/60 text-amber-700 flex items-center justify-center border border-amber-200/70 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <Truck className="w-6 h-6" />
                 </div>
@@ -370,7 +370,7 @@ export const SupplierDashboard = () => {
               ) : (
                 <div className="mt-2 space-y-1">
                   <div className="font-display text-2xl sm:text-3xl font-extrabold text-amber-700 tracking-tight">{metrics.pendingOrdersCount}</div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                  <div className="flex items-center gap-1.5 text-xs text-ink-muted font-medium">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                     <span>Awaiting dispatch fulfillment</span>
                   </div>
@@ -379,9 +379,9 @@ export const SupplierDashboard = () => {
             </div>
 
             {/* Available Machinery */}
-            <div className="agri-card bg-white border border-slate-200/90 hover:border-purple-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
+            <div className="agri-card bg-white border border-hairline hover:border-purple-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Machinery Fleet</span>
+                <span className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">Machinery Fleet</span>
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100/60 text-purple-700 flex items-center justify-center border border-purple-200/70 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <Tractor className="w-6 h-6" />
                 </div>
@@ -393,8 +393,8 @@ export const SupplierDashboard = () => {
                 </div>
               ) : (
                 <div className="mt-2 space-y-1">
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{metrics.availableMachineryCount}</div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-botanical tracking-tight">{metrics.availableMachineryCount}</div>
+                  <div className="flex items-center gap-1.5 text-xs text-ink-muted font-medium">
                     <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
                     <span>of {metrics.machineryTotal} units ready to lease</span>
                   </div>
@@ -403,10 +403,10 @@ export const SupplierDashboard = () => {
             </div>
 
             {/* Processed Revenue */}
-            <div className="agri-card bg-white border border-slate-200/90 hover:border-emerald-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
+            <div className="agri-card bg-white border border-hairline hover:border-emerald-300 hover:shadow-md rounded-2xl p-5 transition-all duration-200 group">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Recorded Revenue</span>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-100/60 text-emerald-800 flex items-center justify-center border border-emerald-200/70 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                <span className="text-[11px] font-bold text-ink-subtle uppercase tracking-wider">Recorded Revenue</span>
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-100/60 text-botanical-700 flex items-center justify-center border border-emerald-200/70 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <TrendingUp className="w-6 h-6" />
                 </div>
               </div>
@@ -417,12 +417,12 @@ export const SupplierDashboard = () => {
                 </div>
               ) : (
                 <div className="mt-2 space-y-1">
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-800 tracking-tight">
-                    <span className="text-sm font-semibold text-slate-400 mr-1 font-sans">Rs.</span>
+                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-botanical-700 tracking-tight">
+                    <span className="text-sm font-semibold text-ink-subtle mr-1 font-sans">Rs.</span>
                     {metrics.totalRevenue.toLocaleString()}
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  <div className="flex items-center gap-1.5 text-xs text-ink-muted font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-botanical"></span>
                     <span>Total supplier order volume</span>
                   </div>
                 </div>
@@ -432,14 +432,14 @@ export const SupplierDashboard = () => {
         </section>
 
         {/* ORDERS REQUIRING ATTENTION (Immediate Working Section) */}
-        <section aria-labelledby="urgent-orders-heading" className="agri-card bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+        <section aria-labelledby="urgent-orders-heading" className="agri-card bg-white border border-hairline rounded-2xl shadow-xs overflow-hidden">
+          <div className="px-6 py-4 border-b border-hairline flex items-center justify-between bg-slate-50/60">
             <div className="flex items-center gap-2.5">
               <span className="flex h-2.5 w-2.5 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
               </span>
-              <h2 id="urgent-orders-heading" className="font-display text-base font-bold text-slate-900 tracking-tight">
+              <h2 id="urgent-orders-heading" className="font-display text-base font-bold text-botanical tracking-tight">
                 Orders Requiring Attention
               </h2>
             </div>
@@ -455,33 +455,33 @@ export const SupplierDashboard = () => {
               ))}
             </div>
           ) : urgentOrders.length === 0 ? (
-            <div className="p-8 text-center text-slate-500 space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto border border-emerald-100 shadow-2xs">
+            <div className="p-8 text-center text-ink-muted space-y-2">
+              <div className="w-12 h-12 rounded-2xl bg-botanical-50 text-botanical-600 flex items-center justify-center mx-auto border border-emerald-100 shadow-2xs">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <p className="font-display text-sm font-bold text-slate-800">All inbound orders are fulfilled!</p>
-              <p className="text-xs text-slate-500 font-medium">New incoming orders from farmers will appear here immediately.</p>
+              <p className="font-display text-sm font-bold text-ink">All inbound orders are fulfilled!</p>
+              <p className="text-xs text-ink-muted font-medium">New incoming orders from farmers will appear here immediately.</p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-hairline">
               {urgentOrders.map((o) => (
                 <div key={o.id} className="p-4 sm:px-6 hover:bg-emerald-50/20 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <span className="px-2 py-0.5 rounded bg-slate-100 font-mono text-[11px] font-bold text-slate-700 border border-slate-200/60">#{o.id}</span>
-                      <span className="font-display font-bold text-sm text-slate-900">{o.itemName}</span>
+                      <span className="font-display font-bold text-sm text-botanical">{o.itemName}</span>
                       {renderFulfillmentBadge(o.status)}
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-slate-500 font-medium flex-wrap">
+                    <div className="flex items-center gap-3 text-xs text-ink-muted font-medium flex-wrap">
                       <span>Buyer: <strong className="text-slate-700 font-semibold">{o.buyerEmail}</strong></span>
                       <span>•</span>
                       <span>Quantity: <strong className="text-slate-700 font-semibold">{o.quantity} units</strong></span>
                       <span>•</span>
-                      <span>Total: <strong className="text-emerald-800 font-bold font-display">Rs. {Number(o.totalPrice).toLocaleString()}</strong></span>
+                      <span>Total: <strong className="text-botanical-700 font-bold font-display">Rs. {Number(o.totalPrice).toLocaleString()}</strong></span>
                       {o.location && (
                         <>
                           <span>•</span>
-                          <span className="inline-flex items-center gap-1 text-slate-600">
+                          <span className="inline-flex items-center gap-1 text-ink-muted">
                             <MapPin className="w-3.5 h-3.5 text-emerald-600" />
                             {o.location}
                           </span>
@@ -493,7 +493,7 @@ export const SupplierDashboard = () => {
                   <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
                     <button
                       onClick={() => setActiveTab('orders')}
-                      className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-white text-slate-700 text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl border border-hairline hover:bg-white text-slate-700 text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
                     >
                       View in Orders
                     </button>
@@ -505,23 +505,23 @@ export const SupplierDashboard = () => {
         </section>
 
         {/* MAIN TABS (Orders, Inventory, Machinery Fleet) */}
-        <section aria-label="Management Tabs" className="agri-card bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+        <section aria-label="Management Tabs" className="agri-card bg-white border border-hairline rounded-2xl shadow-xs overflow-hidden">
           {/* Tab Headers */}
-          <div className="border-b border-slate-100 px-4 sm:px-6 pt-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50/60">
+          <div className="border-b border-hairline px-4 sm:px-6 pt-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50/60">
             <nav className="flex space-x-2 -mb-px overflow-x-auto" aria-label="Tabs">
               <button
                 onClick={() => setActiveTab('orders')}
                 className={`py-3 px-4 border-b-2 font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'orders'
-                    ? 'border-emerald-700 text-emerald-800 font-display'
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                    ? 'border-emerald-700 text-botanical-700 font-display'
+                    : 'border-transparent text-ink-muted hover:text-botanical hover:border-slate-300'
                 }`}
                 aria-current={activeTab === 'orders' ? 'page' : undefined}
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Orders</span>
                 <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                  activeTab === 'orders' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'
+                  activeTab === 'orders' ? 'bg-emerald-100 text-botanical-700' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {orders.length}
                 </span>
@@ -531,15 +531,15 @@ export const SupplierDashboard = () => {
                 onClick={() => setActiveTab('items')}
                 className={`py-3 px-4 border-b-2 font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'items'
-                    ? 'border-emerald-700 text-emerald-800 font-display'
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                    ? 'border-emerald-700 text-botanical-700 font-display'
+                    : 'border-transparent text-ink-muted hover:text-botanical hover:border-slate-300'
                 }`}
                 aria-current={activeTab === 'items' ? 'page' : undefined}
               >
                 <Package className="w-4 h-4" />
                 <span>Inventory</span>
                 <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                  activeTab === 'items' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'
+                  activeTab === 'items' ? 'bg-emerald-100 text-botanical-700' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {items.length}
                 </span>
@@ -549,15 +549,15 @@ export const SupplierDashboard = () => {
                 onClick={() => setActiveTab('machinery')}
                 className={`py-3 px-4 border-b-2 font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === 'machinery'
-                    ? 'border-emerald-700 text-emerald-800 font-display'
-                    : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                    ? 'border-emerald-700 text-botanical-700 font-display'
+                    : 'border-transparent text-ink-muted hover:text-botanical hover:border-slate-300'
                 }`}
                 aria-current={activeTab === 'machinery' ? 'page' : undefined}
               >
                 <Tractor className="w-4 h-4" />
                 <span>Machinery Fleet</span>
                 <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                  activeTab === 'machinery' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'
+                  activeTab === 'machinery' ? 'bg-emerald-100 text-botanical-700' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {rentals.length}
                 </span>
@@ -567,7 +567,7 @@ export const SupplierDashboard = () => {
             {activeTab === 'items' && (
               <button
                 onClick={() => setShowAddItemModal(true)}
-                className="mb-2 text-xs font-bold inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors shadow-2xs cursor-pointer"
+                className="mb-2 text-xs font-bold inline-flex items-center gap-1.5 px-3 py-1.5 bg-botanical-50 text-botanical-700 hover:bg-emerald-100 border border-botanical-200 rounded-xl transition-colors shadow-2xs cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>New Item</span>
@@ -585,19 +585,19 @@ export const SupplierDashboard = () => {
                   ))}
                 </div>
               ) : orders.length === 0 ? (
-                <div className="p-12 text-center text-slate-500 space-y-2">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+                <div className="p-12 text-center text-ink-muted space-y-2">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-ink-subtle">
                     <ShoppingBag className="w-6 h-6" />
                   </div>
-                  <p className="font-display text-sm font-bold text-slate-800">No incoming farmer orders yet.</p>
-                  <p className="text-xs text-slate-500 font-medium">Orders placed by farmers will automatically appear in this feed.</p>
+                  <p className="font-display text-sm font-bold text-ink">No incoming farmer orders yet.</p>
+                  <p className="text-xs text-ink-muted font-medium">Orders placed by farmers will automatically appear in this feed.</p>
                 </div>
               ) : (
                 <>
                   {/* Desktop Table */}
                   <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50/90 text-slate-600 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200">
+                      <thead className="bg-slate-50/90 text-ink-muted font-bold uppercase text-[11px] tracking-wider border-b border-hairline">
                         <tr>
                           <th className="py-3.5 px-4">Order ID</th>
                           <th className="py-3.5 px-4">Product</th>
@@ -608,30 +608,30 @@ export const SupplierDashboard = () => {
                           <th className="py-3.5 px-4">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                      <tbody className="divide-y divide-hairline font-medium text-slate-700">
                         {orders.map((o) => (
                           <tr key={o.id} className="hover:bg-emerald-50/30 transition-colors">
-                            <td className="py-3.5 px-4 font-mono text-xs font-bold text-slate-800">
+                            <td className="py-3.5 px-4 font-mono text-xs font-bold text-ink">
                               <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200/60">#{o.id}</span>
                             </td>
                             <td className="py-3.5 px-4">
-                              <div className="font-display font-bold text-slate-900 text-sm">{o.itemName}</div>
+                              <div className="font-display font-bold text-botanical text-sm">{o.itemName}</div>
                               {o.location && (
-                                <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                <div className="text-[11px] text-ink-muted flex items-center gap-1 mt-0.5">
                                   <MapPin className="w-3 h-3 text-emerald-600" />
                                   {o.location}
                                 </div>
                               )}
                             </td>
-                            <td className="py-3.5 px-4 text-xs font-medium text-slate-800">{o.buyerEmail}</td>
-                            <td className="py-3.5 px-4 text-slate-800 font-bold font-display">{o.quantity} units</td>
+                            <td className="py-3.5 px-4 text-xs font-medium text-ink">{o.buyerEmail}</td>
+                            <td className="py-3.5 px-4 text-ink font-bold font-display">{o.quantity} units</td>
                             <td className="py-3.5 px-4">
-                              <span className="font-display font-bold text-slate-900 text-sm">
-                                <span className="text-xs font-semibold text-slate-400 mr-1 font-sans">Rs.</span>
+                              <span className="font-display font-bold text-botanical text-sm">
+                                <span className="text-xs font-semibold text-ink-subtle mr-1 font-sans">Rs.</span>
                                 {Number(o.totalPrice).toLocaleString()}
                               </span>
                             </td>
-                            <td className="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap font-medium">{o.date || '—'}</td>
+                            <td className="py-3.5 px-4 text-xs text-ink-muted whitespace-nowrap font-medium">{o.date || '—'}</td>
                             <td className="py-3.5 px-4">
                               {renderFulfillmentBadge(o.status)}
                             </td>
@@ -642,25 +642,25 @@ export const SupplierDashboard = () => {
                   </div>
 
                   {/* Mobile Stacked Cards */}
-                  <div className="md:hidden divide-y divide-slate-100">
+                  <div className="md:hidden divide-y divide-hairline">
                     {orders.map((o) => (
                       <div key={o.id} className="p-4 space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">#{o.id}</span>
+                          <span className="font-mono text-xs font-bold text-ink bg-slate-100 px-2 py-0.5 rounded border border-hairline">#{o.id}</span>
                           {renderFulfillmentBadge(o.status)}
                         </div>
                         <div>
-                          <div className="font-display font-bold text-sm text-slate-900">{o.itemName}</div>
-                          <div className="font-display font-bold text-emerald-800 text-sm mt-0.5">
-                            <span className="text-xs font-semibold text-slate-400 mr-1 font-sans">Rs.</span>
+                          <div className="font-display font-bold text-sm text-botanical">{o.itemName}</div>
+                          <div className="font-display font-bold text-botanical-700 text-sm mt-0.5">
+                            <span className="text-xs font-semibold text-ink-subtle mr-1 font-sans">Rs.</span>
                             {Number(o.totalPrice).toLocaleString()}
                           </div>
                         </div>
-                        <div className="text-xs text-slate-500 space-y-1 pt-2 border-t border-slate-100 bg-slate-50/70 p-2.5 rounded-xl border border-slate-100">
-                          <div>Buyer: <span className="font-semibold text-slate-800">{o.buyerEmail}</span></div>
-                          <div>Quantity: <span className="font-semibold text-slate-800">{o.quantity} units</span></div>
-                          {o.date && <div>Date: <span className="font-semibold text-slate-800">{o.date}</span></div>}
-                          {o.location && <div>Location: <span className="font-semibold text-slate-800">{o.location}</span></div>}
+                        <div className="text-xs text-ink-muted space-y-1 pt-2 border-t border-hairline bg-slate-50/70 p-2.5 rounded-xl border border-hairline">
+                          <div>Buyer: <span className="font-semibold text-ink">{o.buyerEmail}</span></div>
+                          <div>Quantity: <span className="font-semibold text-ink">{o.quantity} units</span></div>
+                          {o.date && <div>Date: <span className="font-semibold text-ink">{o.date}</span></div>}
+                          {o.location && <div>Location: <span className="font-semibold text-ink">{o.location}</span></div>}
                         </div>
                       </div>
                     ))}
@@ -680,15 +680,15 @@ export const SupplierDashboard = () => {
                   ))}
                 </div>
               ) : items.length === 0 ? (
-                <div className="p-12 text-center text-slate-500 space-y-2">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+                <div className="p-12 text-center text-ink-muted space-y-2">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-ink-subtle">
                     <Package className="w-6 h-6" />
                   </div>
-                  <p className="font-display text-sm font-bold text-slate-800">Your catalog is empty.</p>
-                  <p className="text-xs text-slate-500 font-medium mb-3">Add your first agricultural product to make it available to farmers.</p>
+                  <p className="font-display text-sm font-bold text-ink">Your catalog is empty.</p>
+                  <p className="text-xs text-ink-muted font-medium mb-3">Add your first agricultural product to make it available to farmers.</p>
                   <button
                     onClick={() => setShowAddItemModal(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-botanical hover:bg-botanical text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer"
                   >
                     <PlusCircle className="w-4 h-4" />
                     <span>Add First Product</span>
@@ -702,31 +702,31 @@ export const SupplierDashboard = () => {
                       <div
                         key={item.id}
                         className={`agri-card bg-white border rounded-2xl p-4 transition-all flex flex-col justify-between shadow-2xs ${
-                          isLowStock ? 'border-amber-300 bg-amber-50/15' : 'border-slate-200/90 hover:border-emerald-300 hover:shadow-xs'
+                          isLowStock ? 'border-amber-300 bg-amber-50/15' : 'border-hairline hover:border-emerald-300 hover:shadow-xs'
                         }`}
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-hairline">
                               {item.category}
                             </span>
                             {item.brand && (
-                              <span className="text-xs text-slate-500 font-medium">{item.brand}</span>
+                              <span className="text-xs text-ink-muted font-medium">{item.brand}</span>
                             )}
                           </div>
                           <div>
-                            <h3 className="font-display font-bold text-sm text-slate-900 leading-snug">{item.name}</h3>
-                            <p className="font-display font-extrabold text-base text-emerald-800 mt-1">
-                              <span className="text-xs font-semibold text-slate-400 mr-1 font-sans">Rs.</span>
+                            <h3 className="font-display font-bold text-sm text-botanical leading-snug">{item.name}</h3>
+                            <p className="font-display font-extrabold text-base text-botanical-700 mt-1">
+                              <span className="text-xs font-semibold text-ink-subtle mr-1 font-sans">Rs.</span>
                               {Number(item.price).toLocaleString()}
                             </p>
                           </div>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs">
                           <div>
-                            <span className="text-slate-400 font-medium">Stock: </span>
-                            <span className={`font-display font-bold ${isLowStock ? 'text-amber-800' : 'text-slate-800'}`}>
+                            <span className="text-ink-subtle font-medium">Stock: </span>
+                            <span className={`font-display font-bold ${isLowStock ? 'text-amber-800' : 'text-ink'}`}>
                               {item.quantity} units
                             </span>
                             {isLowStock && (
@@ -736,7 +736,7 @@ export const SupplierDashboard = () => {
                             )}
                           </div>
                           {item.badge && (
-                            <span className="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">{item.badge}</span>
+                            <span className="text-[11px] text-botanical-700 font-bold bg-botanical-50 px-2 py-0.5 rounded-full border border-emerald-200/60">{item.badge}</span>
                           )}
                         </div>
                       </div>
@@ -757,19 +757,19 @@ export const SupplierDashboard = () => {
                   ))}
                 </div>
               ) : rentals.length === 0 ? (
-                <div className="p-12 text-center text-slate-500 space-y-2">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+                <div className="p-12 text-center text-ink-muted space-y-2">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-ink-subtle">
                     <Tractor className="w-6 h-6" />
                   </div>
-                  <p className="font-display text-sm font-bold text-slate-800">No machinery is currently listed.</p>
-                  <p className="text-xs text-slate-500 font-medium">Registered tractors and heavy agricultural equipment will appear here.</p>
+                  <p className="font-display text-sm font-bold text-ink">No machinery is currently listed.</p>
+                  <p className="text-xs text-ink-muted font-medium">Registered tractors and heavy agricultural equipment will appear here.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {rentals.map((r) => (
                     <div
                       key={r.id}
-                      className="agri-card bg-white border border-slate-200/90 hover:border-purple-300 rounded-2xl p-4 transition-all flex flex-col justify-between shadow-2xs"
+                      className="agri-card bg-white border border-hairline hover:border-purple-300 rounded-2xl p-4 transition-all flex flex-col justify-between shadow-2xs"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
@@ -778,16 +778,16 @@ export const SupplierDashboard = () => {
                           </span>
                           <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                             r.available
-                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                              : 'bg-slate-100 text-slate-600 border border-slate-200'
+                              ? 'bg-botanical-50 text-botanical-700 border border-botanical-200'
+                              : 'bg-slate-100 text-ink-muted border border-hairline'
                           }`}>
-                            <span className={`w-1.5 h-1.5 rounded-full ${r.available ? 'bg-emerald-600' : 'bg-slate-400'}`} />
+                            <span className={`w-1.5 h-1.5 rounded-full ${r.available ? 'bg-botanical' : 'bg-slate-400'}`} />
                             {r.available ? 'Available' : 'On Active Lease'}
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-display font-bold text-sm text-slate-900 leading-snug">{r.name}</h3>
-                          <p className="text-xs text-slate-500 font-medium mt-1 flex items-center gap-2">
+                          <h3 className="font-display font-bold text-sm text-botanical leading-snug">{r.name}</h3>
+                          <p className="text-xs text-ink-muted font-medium mt-1 flex items-center gap-2">
                             {r.location && (
                               <span className="inline-flex items-center gap-1">
                                 <MapPin className="w-3.5 h-3.5 text-emerald-600" />
@@ -799,18 +799,18 @@ export const SupplierDashboard = () => {
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                      <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
                         <div>
-                          <span className="text-[11px] font-bold uppercase text-slate-400 block">Daily Rate</span>
-                          <span className="font-display font-bold text-slate-900 text-sm">
-                            <span className="text-xs font-semibold text-slate-400 mr-1 font-sans">Rs.</span>
+                          <span className="text-[11px] font-bold uppercase text-ink-subtle block">Daily Rate</span>
+                          <span className="font-display font-bold text-botanical text-sm">
+                            <span className="text-xs font-semibold text-ink-subtle mr-1 font-sans">Rs.</span>
                             {Number(r.dailyRate).toLocaleString()}
                           </span>
-                          <span className="text-xs text-slate-500 font-normal"> / day</span>
+                          <span className="text-xs text-ink-muted font-normal"> / day</span>
                         </div>
                         <Link
                           to="/equipment-rental"
-                          className="text-xs font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1"
+                          className="text-xs font-bold text-botanical-600 hover:text-botanical-700 inline-flex items-center gap-1"
                         >
                           <span>Manage</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -826,62 +826,62 @@ export const SupplierDashboard = () => {
 
         {/* SUPPLIER QUICK ACTIONS (Compact Navigation Cards) */}
         <section aria-labelledby="quick-actions-heading" className="space-y-3">
-          <h2 id="quick-actions-heading" className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+          <h2 id="quick-actions-heading" className="text-xs font-bold text-ink-muted uppercase tracking-wider">
             Supplier Portals &amp; Operations
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Link
               to="/supplier-marketplace"
-              className="agri-card bg-white border border-slate-200/90 hover:border-emerald-300 hover:shadow-xs rounded-2xl p-5 transition-all group flex items-start justify-between"
+              className="agri-card bg-white border border-hairline hover:border-emerald-300 hover:shadow-xs rounded-2xl p-5 transition-all group flex items-start justify-between"
             >
               <div className="space-y-1.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 mb-2 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-botanical-50 text-botanical-600 flex items-center justify-center border border-emerald-100 mb-2 group-hover:scale-105 transition-transform">
                   <Store className="w-5 h-5" />
                 </div>
-                <h3 className="font-display font-bold text-sm text-slate-900 group-hover:text-emerald-800 transition-colors">
+                <h3 className="font-display font-bold text-sm text-botanical group-hover:text-botanical-700 transition-colors">
                   Supplier Marketplace
                 </h3>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                <p className="text-xs text-ink-muted font-medium leading-relaxed">
                   Browse storefront listings and public agricultural input catalog.
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-1 transition-all mt-2" />
+              <ArrowRight className="w-4 h-4 text-ink-subtle group-hover:text-botanical-600 group-hover:translate-x-1 transition-all mt-2" />
             </Link>
 
             <Link
               to="/equipment-rental"
-              className="agri-card bg-white border border-slate-200/90 hover:border-purple-300 hover:shadow-xs rounded-2xl p-5 transition-all group flex items-start justify-between"
+              className="agri-card bg-white border border-hairline hover:border-purple-300 hover:shadow-xs rounded-2xl p-5 transition-all group flex items-start justify-between"
             >
               <div className="space-y-1.5">
                 <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-100 mb-2 group-hover:scale-105 transition-transform">
                   <Tractor className="w-5 h-5" />
                 </div>
-                <h3 className="font-display font-bold text-sm text-slate-900 group-hover:text-purple-800 transition-colors">
+                <h3 className="font-display font-bold text-sm text-botanical group-hover:text-purple-800 transition-colors">
                   Machinery Rentals
                 </h3>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                <p className="text-xs text-ink-muted font-medium leading-relaxed">
                   Schedule tractor, combine harvester, and boom sprayer leases.
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-purple-700 group-hover:translate-x-1 transition-all mt-2" />
+              <ArrowRight className="w-4 h-4 text-ink-subtle group-hover:text-purple-700 group-hover:translate-x-1 transition-all mt-2" />
             </Link>
 
             <Link
               to="/waste-reduction"
-              className="agri-card bg-white border border-slate-200/90 hover:border-amber-300 hover:shadow-xs rounded-2xl p-5 transition-all group flex items-start justify-between"
+              className="agri-card bg-white border border-hairline hover:border-amber-300 hover:shadow-xs rounded-2xl p-5 transition-all group flex items-start justify-between"
             >
               <div className="space-y-1.5">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 mb-2 group-hover:scale-105 transition-transform">
                   <Recycle className="w-5 h-5" />
                 </div>
-                <h3 className="font-display font-bold text-sm text-slate-900 group-hover:text-amber-800 transition-colors">
+                <h3 className="font-display font-bold text-sm text-botanical group-hover:text-amber-800 transition-colors">
                   Surplus &amp; Waste Rescue
                 </h3>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                <p className="text-xs text-ink-muted font-medium leading-relaxed">
                   List surplus seeds, fertilizers, and clearance inputs to cut agricultural waste.
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-700 group-hover:translate-x-1 transition-all mt-2" />
+              <ArrowRight className="w-4 h-4 text-ink-subtle group-hover:text-amber-700 group-hover:translate-x-1 transition-all mt-2" />
             </Link>
           </div>
         </section>
@@ -894,24 +894,24 @@ export const SupplierDashboard = () => {
             aria-modal="true"
             aria-labelledby="modal-title"
           >
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200/90 space-y-5 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex justify-between items-start border-b border-slate-100 pb-4">
+            <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-hairline space-y-5 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex justify-between items-start border-b border-hairline pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-botanical-50 text-botanical-600 border border-emerald-100 flex items-center justify-center shrink-0">
                     <Package className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 id="modal-title" className="font-display font-bold text-lg text-slate-900">
+                    <h3 id="modal-title" className="font-display font-bold text-lg text-botanical">
                       Add Catalog Product
                     </h3>
-                    <p className="text-xs text-slate-500 font-medium">
+                    <p className="text-xs text-ink-muted font-medium">
                       Publish agricultural input to verified growers
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowAddItemModal(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                  className="p-1.5 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100 transition-colors"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -919,7 +919,7 @@ export const SupplierDashboard = () => {
               </div>
 
               {formSuccess && (
-                <div className="p-3.5 bg-emerald-50 border border-emerald-200/90 text-emerald-900 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-2xs">
+                <div className="p-3.5 bg-botanical-50 border border-emerald-200/90 text-emerald-900 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{formSuccess}</span>
                 </div>
@@ -934,7 +934,7 @@ export const SupplierDashboard = () => {
 
               <form onSubmit={handleCreateItem} className="space-y-4">
                 <div>
-                  <label htmlFor="product-name" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                  <label htmlFor="product-name" className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                     Product Title *
                   </label>
                   <input
@@ -944,20 +944,20 @@ export const SupplierDashboard = () => {
                     onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
                     placeholder="e.g. Certified Keeri Samba Seed Paddy (20kg)"
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm text-botanical focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label htmlFor="product-category" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    <label htmlFor="product-category" className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                       Category *
                     </label>
                     <select
                       id="product-category"
                       value={newItem.category}
                       onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none bg-white transition-all shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm text-botanical focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none bg-white transition-all shadow-2xs"
                     >
                       <option value="Seeds">🌱 Certified Seeds</option>
                       <option value="Fertilizer">🧪 Bio-Fertilizer</option>
@@ -967,7 +967,7 @@ export const SupplierDashboard = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="product-brand" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    <label htmlFor="product-brand" className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                       Manufacturer / Brand
                     </label>
                     <input
@@ -976,18 +976,18 @@ export const SupplierDashboard = () => {
                       value={newItem.brand}
                       onChange={(e) => setNewItem({ ...newItem, brand: e.target.value })}
                       placeholder="e.g. CIC / Hayleys / DOA"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm text-botanical focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label htmlFor="product-price" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    <label htmlFor="product-price" className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                       Price per Unit *
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-subtle">
                         Rs.
                       </span>
                       <input
@@ -997,13 +997,13 @@ export const SupplierDashboard = () => {
                         value={newItem.price}
                         onChange={(e) => setNewItem({ ...newItem, price: Number(e.target.value) })}
                         required
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-display font-bold text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-hairline text-sm font-display font-bold text-botanical focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="product-quantity" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    <label htmlFor="product-quantity" className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                       Available Stock (Units) *
                     </label>
                     <input
@@ -1013,13 +1013,13 @@ export const SupplierDashboard = () => {
                       value={newItem.quantity}
                       onChange={(e) => setNewItem({ ...newItem, quantity: Number(e.target.value) })}
                       required
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-display font-bold text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm font-display font-bold text-botanical focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="product-badge" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                  <label htmlFor="product-badge" className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                     Quality Badge / Compliance Tag
                   </label>
                   <input
@@ -1028,23 +1028,23 @@ export const SupplierDashboard = () => {
                     value={newItem.badge}
                     onChange={(e) => setNewItem({ ...newItem, badge: e.target.value })}
                     placeholder="e.g. 🌱 DOA Certified, ⚡ High Germination"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm text-botanical focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition-all shadow-2xs"
                   />
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                <div className="flex justify-end gap-3 pt-4 border-t border-hairline">
                   <button
                     type="button"
                     onClick={() => setShowAddItemModal(false)}
                     disabled={submittingItem}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors"
+                    className="px-4 py-2.5 rounded-xl border border-hairline text-slate-700 font-semibold text-xs hover:bg-canvas transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submittingItem || !newItem.name.trim()}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors inline-flex items-center gap-2 shadow-sm disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white font-bold text-xs transition-colors inline-flex items-center gap-2 shadow-sm disabled:opacity-50"
                   >
                     {submittingItem && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>{submittingItem ? 'Publishing Product...' : 'Publish to Catalog'}</span>

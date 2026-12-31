@@ -271,22 +271,22 @@ export const ExpertDashboard = () => {
   };
 
   return (
-    <div className="bg-[#FBFBFA] min-h-screen text-slate-900 font-sans p-4 sm:p-6 lg:p-8 space-y-6">
+    <div className="bg-canvas min-h-screen text-botanical font-sans p-4 sm:p-6 lg:p-8 space-y-6">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* ── 1. PAGE HEADER ── */}
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200/80">
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-hairline">
           <div className="space-y-1 text-left">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                <Stethoscope className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200">
+                <Stethoscope className="w-3.5 h-3.5 text-botanical-600 shrink-0" />
                 Agronomy Advisory Workbench
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-botanical">
               Expert Dashboard
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+            <p className="text-xs sm:text-sm text-ink-muted max-w-2xl">
               Review farmer consultations, respond to requests, and provide agricultural guidance.
             </p>
           </div>
@@ -294,27 +294,27 @@ export const ExpertDashboard = () => {
           <div className="flex items-center flex-wrap gap-2.5 self-start sm:self-auto">
             <Link
               to="/experts"
-              className="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-2xs transition"
+              className="px-3.5 py-2 bg-white hover:bg-canvas border border-hairline rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-2xs transition"
               title="View Public Profile"
             >
-              <User className="w-3.5 h-3.5 text-slate-500" />
+              <User className="w-3.5 h-3.5 text-ink-muted" />
               <span>View Public Profile</span>
             </Link>
 
             <button
               onClick={loadConsultations}
               disabled={loading}
-              className="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-2xs transition disabled:opacity-60 cursor-pointer"
+              className="px-3.5 py-2 bg-white hover:bg-canvas border border-hairline rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-2xs transition disabled:opacity-60 cursor-pointer"
               title="Refresh consultations"
               aria-label="Refresh consultations"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-slate-500 ${loading ? 'animate-spin text-emerald-700' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-ink-muted ${loading ? 'animate-spin text-botanical-600' : ''}`} />
               <span>Refresh</span>
             </button>
 
             <button
               onClick={handleLogout}
-              className="px-3.5 py-2 bg-slate-100 hover:bg-red-50 hover:text-red-700 hover:border-red-200 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition cursor-pointer"
+              className="px-3.5 py-2 bg-slate-100 hover:bg-red-50 hover:text-red-700 hover:border-red-200 border border-hairline rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition cursor-pointer"
               title="Log out of account"
               aria-label="Log out"
             >
@@ -327,15 +327,15 @@ export const ExpertDashboard = () => {
         {/* ── 2. KPI SUMMARY (Only real values derived from loaded data) ── */}
         <section aria-label="Consultation Metrics" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Pending Requests Card */}
-          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-hairline p-5 shadow-2xs flex items-center justify-between">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 Pending Requests
               </span>
               <div className="text-3xl font-extrabold text-amber-600">
                 {pendingCount}
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 {pendingCount === 1 ? '1 request requires review' : `${pendingCount} requests require review`}
               </p>
             </div>
@@ -345,37 +345,37 @@ export const ExpertDashboard = () => {
           </div>
 
           {/* Resolved Cases Card */}
-          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-hairline p-5 shadow-2xs flex items-center justify-between">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 Resolved Cases
               </span>
-              <div className="text-3xl font-extrabold text-emerald-700">
+              <div className="text-3xl font-extrabold text-botanical-600">
                 {resolvedCount}
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 Advisory responses delivered
               </p>
             </div>
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-botanical-50 border border-botanical-200 text-botanical-600 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-6 h-6" />
             </div>
           </div>
 
           {/* Total Cases Card */}
-          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-hairline p-5 shadow-2xs flex items-center justify-between">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 Total Consultations
               </span>
-              <div className="text-3xl font-extrabold text-slate-800">
+              <div className="text-3xl font-extrabold text-ink">
                 {totalCount}
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 All assigned farmer inquiries
               </p>
             </div>
-            <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-slate-100 border border-hairline text-ink-muted flex items-center justify-center shrink-0">
               <FileText className="w-6 h-6" />
             </div>
           </div>
@@ -392,13 +392,13 @@ export const ExpertDashboard = () => {
         )}
 
         {/* ── 3. QUICK WORKBENCH TOOLS ── */}
-        <section aria-label="Diagnostic Tools" className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs space-y-3.5">
+        <section aria-label="Diagnostic Tools" className="bg-white rounded-xl border border-hairline p-5 shadow-2xs space-y-3.5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-botanical">
                 Agronomist Diagnostic Workbench
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 Quick access to agronomy diagnostic tools and community advisory boards
               </p>
             </div>
@@ -408,110 +408,110 @@ export const ExpertDashboard = () => {
             {/* Tool 1: AI Disease Scanner */}
             <Link
               to="/disease-detection"
-              className="p-4 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
+              className="p-4 rounded-xl bg-canvas hover:bg-slate-100/80 border border-hairline hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-700 group-hover:text-white transition">
+                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-botanical-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-botanical group-hover:text-white transition">
                   <Camera className="w-4 h-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                  <h3 className="text-xs font-bold text-botanical group-hover:text-botanical-700 transition">
                     AI Disease Scanner
                   </h3>
-                  <p className="text-[11px] text-slate-500 leading-snug">
+                  <p className="text-[11px] text-ink-muted leading-snug">
                     Foliar pathogen and pest diagnosis
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition shrink-0 self-center" />
+              <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-botanical-600 group-hover:translate-x-0.5 transition shrink-0 self-center" />
             </Link>
 
             {/* Tool 2: Crop Agronomist */}
             <Link
               to="/advisor"
-              className="p-4 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
+              className="p-4 rounded-xl bg-canvas hover:bg-slate-100/80 border border-hairline hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-700 group-hover:text-white transition">
+                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-botanical-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-botanical group-hover:text-white transition">
                   <BrainCircuit className="w-4 h-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                  <h3 className="text-xs font-bold text-botanical group-hover:text-botanical-700 transition">
                     Crop Agronomist
                   </h3>
-                  <p className="text-[11px] text-slate-500 leading-snug">
+                  <p className="text-[11px] text-ink-muted leading-snug">
                     Soil nutrients and fertilizer dosage
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition shrink-0 self-center" />
+              <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-botanical-600 group-hover:translate-x-0.5 transition shrink-0 self-center" />
             </Link>
 
             {/* Tool 3: Farmer Community */}
             <Link
               to="/community"
-              className="p-4 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
+              className="p-4 rounded-xl bg-canvas hover:bg-slate-100/80 border border-hairline hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-700 group-hover:text-white transition">
+                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-botanical-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-botanical group-hover:text-white transition">
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                  <h3 className="text-xs font-bold text-botanical group-hover:text-botanical-700 transition">
                     Farmer Community
                   </h3>
-                  <p className="text-[11px] text-slate-500 leading-snug">
+                  <p className="text-[11px] text-ink-muted leading-snug">
                     Answer community agricultural posts
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition shrink-0 self-center" />
+              <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-botanical-600 group-hover:translate-x-0.5 transition shrink-0 self-center" />
             </Link>
 
             {/* Tool 4: Price Trends */}
             <Link
               to="/price-prediction"
-              className="p-4 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
+              className="p-4 rounded-xl bg-canvas hover:bg-slate-100/80 border border-hairline hover:border-emerald-300 transition group flex items-start justify-between gap-3 text-left"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-700 group-hover:text-white transition">
+                <div className="w-9 h-9 rounded-lg bg-emerald-100 text-botanical-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-botanical group-hover:text-white transition">
                   <TrendingUp className="w-4 h-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                  <h3 className="text-xs font-bold text-botanical group-hover:text-botanical-700 transition">
                     Price Trends &amp; Forecast
                   </h3>
-                  <p className="text-[11px] text-slate-500 leading-snug">
+                  <p className="text-[11px] text-ink-muted leading-snug">
                     Market price trends and margins
                   </p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition shrink-0 self-center" />
+              <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-botanical-600 group-hover:translate-x-0.5 transition shrink-0 self-center" />
             </Link>
           </div>
         </section>
 
         {/* ── 4. CONSULTATION WORKSPACE (Main Section) ── */}
-        <section aria-label="Consultation Requests" className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs space-y-5">
+        <section aria-label="Consultation Requests" className="bg-white rounded-xl border border-hairline p-5 shadow-2xs space-y-5">
           {/* Section Header & Filters */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-hairline">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-botanical">
                 Farmer Consultation Requests
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Direct advice requests from registered growers requiring agronomic review
               </p>
             </div>
 
             {/* Simple Accessible Filter Buttons */}
-            <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600 self-start sm:self-auto">
+            <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-ink-muted self-start sm:self-auto">
               <button
                 onClick={() => setActiveFilter('ALL')}
                 className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
                   activeFilter === 'ALL'
-                    ? 'bg-white text-slate-900 shadow-2xs font-bold'
-                    : 'hover:text-slate-900'
+                    ? 'bg-white text-botanical shadow-2xs font-bold'
+                    : 'hover:text-botanical'
                 }`}
                 aria-pressed={activeFilter === 'ALL'}
               >
@@ -523,7 +523,7 @@ export const ExpertDashboard = () => {
                 className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                   activeFilter === 'PENDING'
                     ? 'bg-amber-500 text-white shadow-2xs font-bold'
-                    : 'hover:text-slate-900'
+                    : 'hover:text-botanical'
                 }`}
                 aria-pressed={activeFilter === 'PENDING'}
               >
@@ -535,12 +535,12 @@ export const ExpertDashboard = () => {
                 onClick={() => setActiveFilter('RESOLVED')}
                 className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                   activeFilter === 'RESOLVED'
-                    ? 'bg-emerald-700 text-white shadow-2xs font-bold'
-                    : 'hover:text-slate-900'
+                    ? 'bg-botanical text-white shadow-2xs font-bold'
+                    : 'hover:text-botanical'
                 }`}
                 aria-pressed={activeFilter === 'RESOLVED'}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${activeFilter === 'RESOLVED' ? 'bg-white' : 'bg-emerald-600'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${activeFilter === 'RESOLVED' ? 'bg-white' : 'bg-botanical'}`} />
                 Resolved ({resolvedCount})
               </button>
             </div>
@@ -569,7 +569,7 @@ export const ExpertDashboard = () => {
               {[1, 2, 3].map((idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 animate-pulse space-y-3"
+                  className="p-5 rounded-xl border border-hairline bg-slate-50/50 animate-pulse space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -587,22 +587,22 @@ export const ExpertDashboard = () => {
             </div>
           ) : filteredConsultations.length === 0 ? (
             /* Contextual Empty States */
-            <div className="text-center py-12 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 space-y-2">
-              <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-500 mx-auto flex items-center justify-center">
+            <div className="text-center py-12 px-4 rounded-xl bg-canvas border border-dashed border-hairline space-y-2">
+              <div className="w-10 h-10 rounded-full bg-slate-100 text-ink-muted mx-auto flex items-center justify-center">
                 {activeFilter === 'PENDING' ? (
                   <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                 ) : (
-                  <HelpCircle className="w-5 h-5 text-slate-400" />
+                  <HelpCircle className="w-5 h-5 text-ink-subtle" />
                 )}
               </div>
-              <h3 className="text-sm font-bold text-slate-800">
+              <h3 className="text-sm font-bold text-ink">
                 {activeFilter === 'PENDING'
                   ? 'No pending consultations'
                   : activeFilter === 'RESOLVED'
                   ? 'No resolved consultations yet'
                   : 'No farmer consultation requests are available'}
               </h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <p className="text-xs text-ink-muted max-w-sm mx-auto">
                 {activeFilter === 'PENDING'
                   ? "You're all caught up. New requests from farmers will appear here as they are submitted."
                   : activeFilter === 'RESOLVED'
@@ -624,7 +624,7 @@ export const ExpertDashboard = () => {
                     className={`rounded-xl border p-5 transition-all text-left ${
                       !resolved
                         ? 'bg-amber-50/20 border-amber-200/80 hover:border-amber-300'
-                        : 'bg-white border-slate-200/80 hover:border-slate-300'
+                        : 'bg-white border-hairline hover:border-slate-300'
                     }`}
                   >
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -632,12 +632,12 @@ export const ExpertDashboard = () => {
                       <div className="space-y-2.5 flex-1 min-w-0">
                         {/* Meta Tags Row */}
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                          <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-hairline">
                             Case #{c.id}
                           </span>
 
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                            <Sprout className="w-3 h-3 text-emerald-700" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200">
+                            <Sprout className="w-3 h-3 text-botanical-600" />
                             <span>{c.cropType || c.farmData || 'Crop Advisory'}</span>
                           </span>
 
@@ -648,8 +648,8 @@ export const ExpertDashboard = () => {
                               <span>Pending Review</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                              <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200">
+                              <CheckCircle2 className="w-3 h-3 text-botanical-600" />
                               <span>Resolved</span>
                             </span>
                           )}
@@ -670,7 +670,7 @@ export const ExpertDashboard = () => {
                           )}
 
                           {c.createdAt && (
-                            <span className="text-[11px] text-slate-400 ml-auto sm:ml-0">
+                            <span className="text-[11px] text-ink-subtle ml-auto sm:ml-0">
                               {c.createdAt}
                             </span>
                           )}
@@ -679,7 +679,7 @@ export const ExpertDashboard = () => {
                         {/* Subject & Question */}
                         <div>
                           {c.subject && (
-                            <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1">
+                            <h3 className="text-sm sm:text-base font-bold text-botanical mb-1">
                               {c.subject}
                             </h3>
                           )}
@@ -694,7 +694,7 @@ export const ExpertDashboard = () => {
                             <button
                               type="button"
                               onClick={() => setPreviewImage(c.imageUrl)}
-                              className="inline-flex items-center gap-1.5 text-xs text-emerald-700 hover:text-emerald-800 font-semibold cursor-pointer underline"
+                              className="inline-flex items-center gap-1.5 text-xs text-botanical-600 hover:text-botanical-700 font-semibold cursor-pointer underline"
                             >
                               <Camera className="w-3.5 h-3.5" />
                               <span>View attached crop image</span>
@@ -703,21 +703,21 @@ export const ExpertDashboard = () => {
                         )}
 
                         {/* Farmer & Location Metadata */}
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-1">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted pt-1">
                           <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-                            <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            <User className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                             <span>{c.farmerName || c.farmerEmail || 'Grower'}</span>
                           </span>
 
                           {c.farmerLocation && (
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                              <MapPin className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                               <span>{c.farmerLocation}</span>
                             </span>
                           )}
 
                           {c.expertSpecialty && (
-                            <span className="inline-flex items-center gap-1 text-slate-600">
+                            <span className="inline-flex items-center gap-1 text-ink-muted">
                               <span>Specialty: {c.expertSpecialty}</span>
                             </span>
                           )}
@@ -725,14 +725,14 @@ export const ExpertDashboard = () => {
 
                         {/* Resolved Response Box */}
                         {resolved && c.reply && (
-                          <div className="mt-3 p-3.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-1.5 text-xs">
+                          <div className="mt-3 p-3.5 bg-canvas rounded-lg border border-hairline space-y-1.5 text-xs">
                             <div className="flex items-center justify-between text-slate-700 font-bold">
-                              <div className="flex items-center gap-1.5 text-emerald-800">
-                                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                              <div className="flex items-center gap-1.5 text-botanical-700">
+                                <ShieldCheck className="w-4 h-4 text-botanical-600 shrink-0" />
                                 <span>Expert Advisory Response:</span>
                               </div>
                               {c.answeredAt && (
-                                <span className="text-[11px] font-normal text-slate-400">
+                                <span className="text-[11px] font-normal text-ink-subtle">
                                   {typeof c.answeredAt === 'string' ? c.answeredAt : 'Answered'}
                                 </span>
                               )}
@@ -741,7 +741,7 @@ export const ExpertDashboard = () => {
                               {c.reply}
                             </p>
                             {c.recommendation && (
-                              <div className="pt-1 text-slate-600 border-t border-slate-200/60 mt-2">
+                              <div className="pt-1 text-ink-muted border-t border-slate-200/60 mt-2">
                                 <strong className="font-semibold text-slate-700">Follow-up: </strong>
                                 <span>{c.recommendation}</span>
                               </div>
@@ -756,8 +756,8 @@ export const ExpertDashboard = () => {
                           onClick={() => handleOpenReply(c)}
                           className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-2xs ${
                             !resolved
-                              ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
-                              : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
+                              ? 'bg-botanical hover:bg-botanical text-white'
+                              : 'bg-white hover:bg-canvas text-slate-700 border border-hairline'
                           }`}
                         >
                           {!resolved ? (
@@ -767,7 +767,7 @@ export const ExpertDashboard = () => {
                             </>
                           ) : (
                             <>
-                              <FileText className="w-3.5 h-3.5 text-slate-500" />
+                              <FileText className="w-3.5 h-3.5 text-ink-muted" />
                               <span>View / Edit Response</span>
                             </>
                           )}
@@ -789,19 +789,19 @@ export const ExpertDashboard = () => {
             aria-modal="true"
             aria-labelledby="modal-title"
           >
-            <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-xl border border-slate-200 space-y-5 text-left max-h-[90vh] overflow-y-auto">
+            <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-xl border border-hairline space-y-5 text-left max-h-[90vh] overflow-y-auto">
               {/* Modal Header */}
-              <div className="flex items-start justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-start justify-between pb-3 border-b border-hairline">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-hairline">
                       Case #{replyModalCase.id}
                     </span>
-                    <span className="text-xs font-bold text-emerald-800">
+                    <span className="text-xs font-bold text-botanical-700">
                       {replyModalCase.cropType || replyModalCase.farmData || 'Crop Consultation'}
                     </span>
                   </div>
-                  <h3 id="modal-title" className="text-base sm:text-lg font-extrabold text-slate-900">
+                  <h3 id="modal-title" className="text-base sm:text-lg font-extrabold text-botanical">
                     {isCaseResolved(replyModalCase) ? 'Edit Advisory Response' : 'Provide Agricultural Guidance'}
                   </h3>
                 </div>
@@ -810,7 +810,7 @@ export const ExpertDashboard = () => {
                   type="button"
                   onClick={handleCloseReply}
                   disabled={submittingReply}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                  className="p-1.5 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100 transition cursor-pointer"
                   aria-label="Close dialog"
                 >
                   <X className="w-5 h-5" />
@@ -818,15 +818,15 @@ export const ExpertDashboard = () => {
               </div>
 
               {/* Farmer Problem Context */}
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1.5 text-xs">
-                <div className="flex items-center justify-between text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+              <div className="p-4 bg-canvas rounded-xl border border-hairline space-y-1.5 text-xs">
+                <div className="flex items-center justify-between text-ink-muted font-bold uppercase tracking-wider text-[10px]">
                   <span>Farmer Problem Inquiry</span>
                   <span>{replyModalCase.farmerName || 'Grower'}</span>
                 </div>
                 {replyModalCase.subject && (
-                  <p className="font-bold text-slate-800">{replyModalCase.subject}</p>
+                  <p className="font-bold text-ink">{replyModalCase.subject}</p>
                 )}
-                <p className="text-slate-600 leading-relaxed">{replyModalCase.question || replyModalCase.description}</p>
+                <p className="text-ink-muted leading-relaxed">{replyModalCase.question || replyModalCase.description}</p>
               </div>
 
               {/* Submission Error Banner */}
@@ -839,7 +839,7 @@ export const ExpertDashboard = () => {
 
               {/* Success Notification */}
               {successFeedback && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg text-xs font-semibold flex items-center gap-2">
+                <div className="p-3 bg-botanical-50 border border-botanical-200 text-emerald-900 rounded-lg text-xs font-semibold flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{successFeedback}</span>
                 </div>
@@ -859,7 +859,7 @@ export const ExpertDashboard = () => {
                     placeholder="Enter diagnostic conclusions, organic or certified recommendations, dosage guidelines, and safety practices..."
                     required
                     disabled={submittingReply}
-                    className="w-full p-3.5 rounded-xl border border-slate-200 text-xs font-normal text-slate-800 focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700 outline-none leading-relaxed transition"
+                    className="w-full p-3.5 rounded-xl border border-hairline text-xs font-normal text-ink focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700 outline-none leading-relaxed transition"
                   />
                 </div>
 
@@ -874,17 +874,17 @@ export const ExpertDashboard = () => {
                     onChange={(e) => setRecommendation(e.target.value)}
                     placeholder="e.g. Inspect foliage after 4 days. Maintain adequate furrow drainage."
                     disabled={submittingReply}
-                    className="w-full p-3 rounded-xl border border-slate-200 text-xs font-normal text-slate-800 focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700 outline-none transition"
+                    className="w-full p-3 rounded-xl border border-hairline text-xs font-normal text-ink focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700 outline-none transition"
                   />
                 </div>
 
                 {/* Actions Footer */}
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-hairline">
                   <button
                     type="button"
                     onClick={handleCloseReply}
                     disabled={submittingReply}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl border border-hairline text-slate-700 font-semibold text-xs hover:bg-canvas transition cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -892,7 +892,7 @@ export const ExpertDashboard = () => {
                   <button
                     type="submit"
                     disabled={submittingReply || !replyText.trim()}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-xs disabled:opacity-50 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-xs disabled:opacity-50 cursor-pointer"
                   >
                     {submittingReply ? (
                       <>
@@ -920,12 +920,12 @@ export const ExpertDashboard = () => {
             aria-modal="true"
             aria-label="Attached Image Preview"
           >
-            <div className="bg-white rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-slate-200 space-y-3">
+            <div className="bg-white rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-hairline space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-700">Crop Image Attachment</span>
                 <button
                   onClick={() => setPreviewImage(null)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                  className="p-1 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100 transition cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

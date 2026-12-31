@@ -410,9 +410,9 @@ export const CropDiseaseDetection = () => {
       };
     }
     return {
-      bg: 'bg-emerald-50',
-      text: 'text-emerald-700',
-      border: 'border-emerald-200',
+      bg: 'bg-botanical-50',
+      text: 'text-botanical-600',
+      border: 'border-botanical-200',
       dot: 'bg-emerald-500',
       label: 'Low Severity'
     };
@@ -421,29 +421,29 @@ export const CropDiseaseDetection = () => {
   const severityBadge = getSeverityBadge(currentSample.severity);
 
   return (
-    <div className="min-h-screen bg-[#FBFBFA] py-8 px-4 sm:px-6 lg:px-8 text-slate-800 font-sans">
+    <div className="min-h-screen bg-canvas py-8 px-4 sm:px-6 lg:px-8 text-ink font-sans">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* ─── 1. BREADCRUMB & HEADER ─── */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link to="/dashboard" className="hover:text-emerald-700 transition flex items-center gap-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
+            <Link to="/dashboard" className="hover:text-botanical-600 transition flex items-center gap-1">
               <span>← Back to Farmer Dashboard</span>
             </Link>
             <span>/</span>
-            <span className="text-slate-800">Crop Disease Detection</span>
+            <span className="text-ink">Crop Disease Detection</span>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-botanical-50 text-botanical-700 text-xs font-bold border border-botanical-200">
                 <Scan className="w-3.5 h-3.5 text-emerald-600" />
                 <span>AI-POWERED CROP ANALYSIS</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-botanical tracking-tight">
                 Crop Disease Detection
               </h1>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 Upload a clear photo of your crop to identify possible disease symptoms, view pathogen patterns, and receive practical next steps.
               </p>
             </div>
@@ -454,7 +454,7 @@ export const CropDiseaseDetection = () => {
                 <button
                   type="button"
                   onClick={() => setShowCertModal(true)}
-                  className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2.5 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline shadow-xs transition flex items-center gap-2 cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-emerald-600" />
                   <span>Export DOA Certificate</span>
@@ -465,9 +465,9 @@ export const CropDiseaseDetection = () => {
                 <button
                   type="button"
                   onClick={handleScanAnotherPhoto}
-                  className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2.5 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline shadow-xs transition flex items-center gap-2 cursor-pointer"
                 >
-                  <RotateCcw className="w-4 h-4 text-slate-600" />
+                  <RotateCcw className="w-4 h-4 text-ink-muted" />
                   <span>Scan Another Photo</span>
                 </button>
               )}
@@ -482,14 +482,14 @@ export const CropDiseaseDetection = () => {
           <div className="lg:col-span-5 space-y-6">
 
             {/* CARD 1: INPUT / PREVIEW VIEWPORT */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+            <div className="bg-white rounded-2xl border border-hairline p-6 shadow-xs space-y-5">
               
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center justify-between border-b border-hairline pb-3">
                 <div>
-                  <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <h2 className="text-sm font-bold text-botanical flex items-center gap-2">
                     <Camera className="w-4 h-4 text-emerald-600" /> Check Your Crop
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">Take or upload a photo of the affected plant area.</p>
+                  <p className="text-xs text-ink-muted mt-0.5">Take or upload a photo of the affected plant area.</p>
                 </div>
 
                 {/* Optional 3D switch when a photo or result is active */}
@@ -499,7 +499,7 @@ export const CropDiseaseDetection = () => {
                       type="button"
                       onClick={() => setViewMode('photo')}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${
-                        viewMode === 'photo' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                        viewMode === 'photo' ? 'bg-white text-botanical shadow-xs' : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       Photo
@@ -508,7 +508,7 @@ export const CropDiseaseDetection = () => {
                       type="button"
                       onClick={() => setViewMode('3d')}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${
-                        viewMode === '3d' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                        viewMode === '3d' ? 'bg-white text-botanical-700 shadow-xs' : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       3D
@@ -540,7 +540,7 @@ export const CropDiseaseDetection = () => {
                     <button
                       type="button"
                       onClick={handleCameraSnapshot}
-                      className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Camera className="w-4 h-4" /> Take Photo
                     </button>
@@ -550,7 +550,7 @@ export const CropDiseaseDetection = () => {
                 <LeafPathology3D severity={currentSample.severity} />
               ) : (uiState === 'PHOTO_SELECTED' || uiState === 'ANALYZING' || uiState === 'RESULT_SUCCESS') && previewImage ? (
                 /* CASE B: PHOTO SELECTED / ANALYZING / RESULT SUCCESS */
-                <div className="relative rounded-2xl bg-slate-50 overflow-hidden h-64 border border-slate-200 group">
+                <div className="relative rounded-2xl bg-canvas overflow-hidden h-64 border border-hairline group">
                   <img
                     src={previewImage}
                     alt="Selected crop specimen"
@@ -581,7 +581,7 @@ export const CropDiseaseDetection = () => {
 
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-slate-800 text-[11px] font-bold rounded-full border border-slate-200 shadow-xs">
+                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-ink text-[11px] font-bold rounded-full border border-hairline shadow-xs">
                       {currentSample.crop}
                     </span>
                   </div>
@@ -594,7 +594,7 @@ export const CropDiseaseDetection = () => {
                       className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold transition backdrop-blur-sm flex items-center gap-1.5 cursor-pointer border ${
                         showGradCamHeatmap
                           ? 'bg-rose-600 text-white border-rose-500 shadow-xs'
-                          : 'bg-white/90 text-slate-700 border-slate-200'
+                          : 'bg-white/90 text-slate-700 border-hairline'
                       }`}
                     >
                       <Flame className="w-3 h-3" />
@@ -603,7 +603,7 @@ export const CropDiseaseDetection = () => {
                   )}
 
                   {/* Bottom Preview Meta Bar */}
-                  <div className="absolute bottom-3 left-3 right-3 p-2.5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                  <div className="absolute bottom-3 left-3 right-3 p-2.5 bg-white/95 backdrop-blur-sm rounded-xl border border-hairline flex items-center justify-between text-xs">
                     <span className="text-slate-700 font-medium truncate max-w-[180px]">
                       {uploadedFileName || `${currentSample.crop} Image`}
                     </span>
@@ -627,15 +627,15 @@ export const CropDiseaseDetection = () => {
                   className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all ${
                     isDragging
                       ? 'border-emerald-500 bg-emerald-50/50'
-                      : 'border-slate-200 bg-slate-50/60 hover:bg-slate-50'
+                      : 'border-hairline bg-slate-50/60 hover:bg-canvas'
                   }`}
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto mb-3">
+                  <div className="w-12 h-12 rounded-2xl bg-botanical-50 text-botanical-600 border border-botanical-200 flex items-center justify-center mx-auto mb-3">
                     <Upload className="w-6 h-6" />
                   </div>
-                  <h3 className="text-sm font-bold text-slate-800">Drop an image here</h3>
-                  <p className="text-xs text-slate-500 mt-1">or choose a photo from your device</p>
-                  <p className="text-[10px] text-slate-400 mt-2 font-medium">Supported: JPG, PNG, WEBP (Up to 15MB)</p>
+                  <h3 className="text-sm font-bold text-ink">Drop an image here</h3>
+                  <p className="text-xs text-ink-muted mt-1">or choose a photo from your device</p>
+                  <p className="text-[10px] text-ink-subtle mt-2 font-medium">Supported: JPG, PNG, WEBP (Up to 15MB)</p>
                 </div>
               )}
 
@@ -660,7 +660,7 @@ export const CropDiseaseDetection = () => {
                     <button
                       type="button"
                       onClick={handleRemovePhoto}
-                      className="px-3 py-1.5 bg-white text-slate-700 border border-slate-200 font-bold rounded-lg text-[11px] hover:bg-slate-50 transition"
+                      className="px-3 py-1.5 bg-white text-slate-700 border border-hairline font-bold rounded-lg text-[11px] hover:bg-canvas transition"
                     >
                       Start Over
                     </button>
@@ -682,14 +682,14 @@ export const CropDiseaseDetection = () => {
                     <button
                       type="button"
                       onClick={handleAnalyzeImage}
-                      className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-[11px] transition flex items-center gap-1"
+                      className="px-3 py-1.5 bg-botanical hover:bg-botanical text-white font-bold rounded-lg text-[11px] transition flex items-center gap-1"
                     >
                       <RotateCcw className="w-3 h-3" /> Try Again
                     </button>
                     <button
                       type="button"
                       onClick={handleRemovePhoto}
-                      className="px-3 py-1.5 bg-white text-slate-700 border border-slate-200 font-bold rounded-lg text-[11px] hover:bg-slate-50 transition"
+                      className="px-3 py-1.5 bg-white text-slate-700 border border-hairline font-bold rounded-lg text-[11px] hover:bg-canvas transition"
                     >
                       Start Over
                     </button>
@@ -704,7 +704,7 @@ export const CropDiseaseDetection = () => {
                     <button
                       type="button"
                       onClick={handleAnalyzeImage}
-                      className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Sparkles className="w-4 h-4" />
                       <span>Analyze Image</span>
@@ -714,9 +714,9 @@ export const CropDiseaseDetection = () => {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="py-2 px-3 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline transition flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <Upload className="w-3.5 h-3.5 text-slate-500" />
+                        <Upload className="w-3.5 h-3.5 text-ink-muted" />
                         <span>Replace Photo</span>
                       </button>
                       <button
@@ -746,7 +746,7 @@ export const CropDiseaseDetection = () => {
                       className={`py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer border ${
                         isCameraActive
                           ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                          : 'bg-white text-slate-700 border-hairline hover:bg-canvas'
                       }`}
                     >
                       {isCameraActive ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4 text-emerald-600" />}
@@ -756,7 +756,7 @@ export const CropDiseaseDetection = () => {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+                      className="py-2.5 px-3 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Upload className="w-4 h-4 text-emerald-600" />
                       <span>Upload Photo</span>
@@ -774,9 +774,9 @@ export const CropDiseaseDetection = () => {
               </div>
 
               {/* PHOTO GUIDANCE (Compact) */}
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
-                <span className="font-bold text-slate-800 block">For better results:</span>
-                <ul className="list-disc list-inside space-y-0.5 text-[11px] text-slate-600">
+              <div className="p-3 bg-canvas rounded-xl border border-hairline text-xs text-ink-muted space-y-1">
+                <span className="font-bold text-ink block">For better results:</span>
+                <ul className="list-disc list-inside space-y-0.5 text-[11px] text-ink-muted">
                   <li>Use a clear, well-lit image in daylight.</li>
                   <li>Focus directly on the affected part of the plant.</li>
                   <li>Avoid blurry or heavily distant photos.</li>
@@ -784,7 +784,7 @@ export const CropDiseaseDetection = () => {
               </div>
 
               {/* PRESET SPECIMEN SELECTOR */}
-              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+              <div className="space-y-2.5 pt-2 border-t border-hairline">
                 <label className="block text-xs font-bold text-slate-700">
                   Or Test Supported Crop Specimens:
                 </label>
@@ -796,12 +796,12 @@ export const CropDiseaseDetection = () => {
                       onClick={() => handleSelectPreset(sample)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-1 ${
                         selectedCrop === sample.id && previewImage === sample.sampleImg
-                          ? 'bg-emerald-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                          ? 'bg-botanical-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600'
+                          : 'bg-white border-hairline text-slate-700 hover:bg-canvas'
                       }`}
                     >
-                      <span className="font-bold block text-slate-900">{sample.crop}</span>
-                      <span className="text-[11px] text-slate-500 truncate">{sample.disease}</span>
+                      <span className="font-bold block text-botanical">{sample.crop}</span>
+                      <span className="text-[11px] text-ink-muted truncate">{sample.disease}</span>
                     </button>
                   ))}
                 </div>
@@ -810,9 +810,9 @@ export const CropDiseaseDetection = () => {
             </div>
 
             {/* REGIONAL OUTBREAK RADAR */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+            <div className="bg-white rounded-2xl border border-hairline p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between border-b border-hairline pb-2.5">
+                <span className="text-xs font-bold text-botanical flex items-center gap-1.5">
                   <Radio className="w-3.5 h-3.5 text-rose-600 animate-pulse" /> Regional Outbreak Radar
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200">
@@ -854,32 +854,32 @@ export const CropDiseaseDetection = () => {
 
             {/* ─── STATE 1: INITIAL / READY TO ANALYZE ─── */}
             {uiState === 'INITIAL' && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs text-center space-y-5">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto">
+              <div className="bg-white rounded-2xl border border-hairline p-8 shadow-xs text-center space-y-5">
+                <div className="w-16 h-16 rounded-2xl bg-botanical-50 text-botanical-600 border border-botanical-200 flex items-center justify-center mx-auto">
                   <Scan className="w-8 h-8" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
-                  <h3 className="text-lg font-bold text-slate-900">Ready to Analyze Crop</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="text-lg font-bold text-botanical">Ready to Analyze Crop</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Select a photo of your affected crop leaves or fruit, or choose one of the preset crop samples on the left to begin diagnosis.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto pt-2 text-left">
-                  <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center">1</span>
-                    <h4 className="text-xs font-bold text-slate-900">Select Image</h4>
-                    <p className="text-[11px] text-slate-500">Upload or take a photo</p>
+                  <div className="p-3.5 bg-canvas rounded-xl border border-hairline space-y-1">
+                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-botanical-700 font-bold text-[10px] flex items-center justify-center">1</span>
+                    <h4 className="text-xs font-bold text-botanical">Select Image</h4>
+                    <p className="text-[11px] text-ink-muted">Upload or take a photo</p>
                   </div>
-                  <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center">2</span>
-                    <h4 className="text-xs font-bold text-slate-900">Review Preview</h4>
-                    <p className="text-[11px] text-slate-500">Confirm image clarity</p>
+                  <div className="p-3.5 bg-canvas rounded-xl border border-hairline space-y-1">
+                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-botanical-700 font-bold text-[10px] flex items-center justify-center">2</span>
+                    <h4 className="text-xs font-bold text-botanical">Review Preview</h4>
+                    <p className="text-[11px] text-ink-muted">Confirm image clarity</p>
                   </div>
-                  <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center">3</span>
-                    <h4 className="text-xs font-bold text-slate-900">Get Next Steps</h4>
-                    <p className="text-[11px] text-slate-500">DOA-verified advice</p>
+                  <div className="p-3.5 bg-canvas rounded-xl border border-hairline space-y-1">
+                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-botanical-700 font-bold text-[10px] flex items-center justify-center">3</span>
+                    <h4 className="text-xs font-bold text-botanical">Get Next Steps</h4>
+                    <p className="text-[11px] text-ink-muted">DOA-verified advice</p>
                   </div>
                 </div>
               </div>
@@ -887,16 +887,16 @@ export const CropDiseaseDetection = () => {
 
             {/* ─── STATE 2: PHOTO SELECTED (READY FOR USER TO CLICK ANALYZE) ─── */}
             {uiState === 'PHOTO_SELECTED' && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto">
+              <div className="bg-white rounded-2xl border border-hairline p-8 shadow-xs text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-botanical-50 text-botanical-600 border border-botanical-200 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <div className="space-y-1.5 max-w-md mx-auto">
-                  <h3 className="text-lg font-bold text-slate-900">Photo Ready for Analysis</h3>
-                  <p className="text-xs text-slate-500">
-                    Selected Crop: <strong className="text-slate-800 font-bold">{currentSample.crop}</strong>
+                  <h3 className="text-lg font-bold text-botanical">Photo Ready for Analysis</h3>
+                  <p className="text-xs text-ink-muted">
+                    Selected Crop: <strong className="text-ink font-bold">{currentSample.crop}</strong>
                   </p>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Review your image on the left. When you are ready, press <strong>Analyze Image</strong> to run the pathology model.
                   </p>
                 </div>
@@ -905,7 +905,7 @@ export const CropDiseaseDetection = () => {
                   <button
                     type="button"
                     onClick={handleAnalyzeImage}
-                    className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition inline-flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-3 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition inline-flex items-center gap-2 cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Analyze Image Now</span>
@@ -916,38 +916,38 @@ export const CropDiseaseDetection = () => {
 
             {/* ─── STATE 4: ANALYZING ─── */}
             {uiState === 'ANALYZING' && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-10 shadow-xs text-center space-y-5">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto">
+              <div className="bg-white rounded-2xl border border-hairline p-10 shadow-xs text-center space-y-5">
+                <div className="w-16 h-16 rounded-2xl bg-botanical-50 text-botanical-600 border border-botanical-200 flex items-center justify-center mx-auto">
                   <RotateCcw className="w-8 h-8 animate-spin" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
-                  <h3 className="text-lg font-bold text-slate-900">Analyzing your crop...</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="text-lg font-bold text-botanical">Analyzing your crop...</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Checking the image for supported disease patterns and lesion characteristics.
                   </p>
                 </div>
 
                 <div className="w-48 h-1.5 bg-slate-100 rounded-full mx-auto overflow-hidden">
-                  <div className="h-full bg-emerald-600 rounded-full animate-pulse w-3/4" />
+                  <div className="h-full bg-botanical rounded-full animate-pulse w-3/4" />
                 </div>
               </div>
             )}
 
             {/* ─── STATE 6: RESULT UNCERTAIN ─── */}
             {uiState === 'RESULT_UNCERTAIN' && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs text-center space-y-5">
+              <div className="bg-white rounded-2xl border border-hairline p-8 shadow-xs text-center space-y-5">
                 <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center mx-auto">
                   <HelpCircle className="w-7 h-7" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
-                  <h3 className="text-base font-bold text-slate-900">No clear disease pattern detected</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="text-base font-bold text-botanical">No clear disease pattern detected</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     The model was unable to confidently identify a known condition from this image.
                   </p>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-left text-xs text-slate-600 space-y-1 max-w-md mx-auto">
-                  <span className="font-bold text-slate-800 block">Try:</span>
+                <div className="p-4 bg-canvas rounded-xl border border-hairline text-left text-xs text-ink-muted space-y-1 max-w-md mx-auto">
+                  <span className="font-bold text-ink block">Try:</span>
                   <ul className="list-disc list-inside space-y-0.5 text-[11px]">
                     <li>Uploading a closer, more focused photo.</li>
                     <li>Using better natural daylight without strong shadows.</li>
@@ -959,13 +959,13 @@ export const CropDiseaseDetection = () => {
                   <button
                     type="button"
                     onClick={handleScanAnotherPhoto}
-                    className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition"
+                    className="px-4 py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl transition"
                   >
                     Try Another Photo
                   </button>
                   <Link
                     to="/experts"
-                    className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs rounded-xl transition"
+                    className="px-4 py-2.5 bg-white hover:bg-canvas text-slate-700 border border-hairline font-bold text-xs rounded-xl transition"
                   >
                     Ask an Expert
                   </Link>
@@ -975,13 +975,13 @@ export const CropDiseaseDetection = () => {
 
             {/* ─── STATE 7: RESULT UNSUPPORTED ─── */}
             {uiState === 'RESULT_UNSUPPORTED' && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-slate-100 text-slate-600 border border-slate-200 flex items-center justify-center mx-auto">
+              <div className="bg-white rounded-2xl border border-hairline p-8 shadow-xs text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-slate-100 text-ink-muted border border-hairline flex items-center justify-center mx-auto">
                   <AlertCircle className="w-7 h-7" />
                 </div>
                 <div className="space-y-2 max-w-md mx-auto">
-                  <h3 className="text-base font-bold text-slate-900">This image is not currently supported</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="text-base font-bold text-botanical">This image is not currently supported</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     The system cannot classify this plant specimen. Please ensure the photo depicts a supported crop (Tomato, Paddy Rice, Potato, Chilli).
                   </p>
                 </div>
@@ -990,7 +990,7 @@ export const CropDiseaseDetection = () => {
                   <button
                     type="button"
                     onClick={handleScanAnotherPhoto}
-                    className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition"
+                    className="px-4 py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl transition"
                   >
                     Try Another Photo
                   </button>
@@ -1000,45 +1000,45 @@ export const CropDiseaseDetection = () => {
 
             {/* ─── STATE 5: RESULT SUCCESS ─── */}
             {uiState === 'RESULT_SUCCESS' && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-xs space-y-6">
 
                 {/* RESULT HEADER: DIAGNOSIS & CONFIDENCE */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-hairline pb-5">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${severityBadge.bg} ${severityBadge.text} ${severityBadge.border}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${severityBadge.dot}`} />
                         <span>{severityBadge.label}</span>
                       </span>
-                      <span className="text-xs text-slate-500 font-medium">
+                      <span className="text-xs text-ink-muted font-medium">
                         • {currentSample.pathogenType}
                       </span>
                     </div>
 
-                    <span className="text-xs uppercase tracking-wider text-slate-400 font-bold block">
+                    <span className="text-xs uppercase tracking-wider text-ink-subtle font-bold block">
                       Possible Condition
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-botanical">
                       {currentSample.disease}
                     </h2>
-                    <p className="text-xs text-slate-500 italic">
+                    <p className="text-xs text-ink-muted italic">
                       Pathogen: <strong className="text-slate-700 font-semibold">{currentSample.scientific}</strong>
                     </p>
                   </div>
 
-                  <div className="text-left sm:text-right bg-slate-50 p-3.5 rounded-xl border border-slate-200 shrink-0">
-                    <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block">
+                  <div className="text-left sm:text-right bg-canvas p-3.5 rounded-xl border border-hairline shrink-0">
+                    <span className="text-xs text-ink-muted font-bold uppercase tracking-wider block">
                       Model Confidence
                     </span>
-                    <span className="text-2xl font-bold text-emerald-800 block mt-0.5">
+                    <span className="text-2xl font-bold text-botanical-700 block mt-0.5">
                       {currentSample.confidence}%
                     </span>
-                    <span className="text-[11px] text-slate-500">Supported AI Pattern</span>
+                    <span className="text-[11px] text-ink-muted">Supported AI Pattern</span>
                   </div>
                 </div>
 
                 {/* 🔊 MULTILINGUAL AUDIO VOICE READOUT */}
-                <div className="p-4 bg-emerald-50/80 rounded-xl border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="p-4 bg-emerald-50/80 rounded-xl border border-botanical-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -1046,26 +1046,26 @@ export const CropDiseaseDetection = () => {
                       className={`w-9 h-9 rounded-xl flex items-center justify-center transition cursor-pointer shadow-xs ${
                         isSpeaking
                           ? 'bg-rose-600 text-white animate-pulse'
-                          : 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                          : 'bg-botanical hover:bg-botanical text-white'
                       }`}
                     >
                       {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                     </button>
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block">
+                      <span className="text-xs font-bold text-botanical block">
                         {isSpeaking ? 'Reading Audio Advisory...' : 'Audio Voice Summary'}
                       </span>
-                      <span className="text-[11px] text-slate-600">Listen in Sinhala, Tamil, or English</span>
+                      <span className="text-[11px] text-ink-muted">Listen in Sinhala, Tamil, or English</span>
                     </div>
                   </div>
 
                   {/* Language Switcher */}
-                  <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-emerald-200">
+                  <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-botanical-200">
                     <button
                       type="button"
                       onClick={() => setSpeechLanguage('en')}
                       className={`px-2.5 py-1 rounded text-xs font-bold transition ${
-                        speechLanguage === 'en' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:text-slate-900'
+                        speechLanguage === 'en' ? 'bg-botanical text-white' : 'text-ink-muted hover:text-botanical'
                       }`}
                     >
                       EN
@@ -1074,7 +1074,7 @@ export const CropDiseaseDetection = () => {
                       type="button"
                       onClick={() => setSpeechLanguage('si')}
                       className={`px-2.5 py-1 rounded text-xs font-bold transition ${
-                        speechLanguage === 'si' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:text-slate-900'
+                        speechLanguage === 'si' ? 'bg-botanical text-white' : 'text-ink-muted hover:text-botanical'
                       }`}
                     >
                       සිංහල
@@ -1083,7 +1083,7 @@ export const CropDiseaseDetection = () => {
                       type="button"
                       onClick={() => setSpeechLanguage('ta')}
                       className={`px-2.5 py-1 rounded text-xs font-bold transition ${
-                        speechLanguage === 'ta' ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:text-slate-900'
+                        speechLanguage === 'ta' ? 'bg-botanical text-white' : 'text-ink-muted hover:text-botanical'
                       }`}
                     >
                       தமிழ்
@@ -1093,10 +1093,10 @@ export const CropDiseaseDetection = () => {
 
                 {/* SEVERITY & DAMAGE BREAKDOWN */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                  <div className="p-4 bg-canvas rounded-xl border border-hairline space-y-2">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-semibold text-slate-600">Estimated Foliage Damage:</span>
-                      <span className="font-bold text-slate-900">{currentSample.damagePct}% Surface Area</span>
+                      <span className="font-semibold text-ink-muted">Estimated Foliage Damage:</span>
+                      <span className="font-bold text-botanical">{currentSample.damagePct}% Surface Area</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
                       <div
@@ -1106,19 +1106,19 @@ export const CropDiseaseDetection = () => {
                         style={{ width: `${currentSample.damagePct}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[10px] text-slate-500">
+                    <div className="flex justify-between text-[10px] text-ink-muted">
                       <span>Mild (&lt;10%)</span>
                       <span>Moderate (11–25%)</span>
                       <span>Severe (&gt;25%)</span>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-1">
-                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Severity Guidance</span>
-                    <p className="text-xs font-bold text-slate-800">
+                  <div className="p-4 bg-canvas rounded-xl border border-hairline flex flex-col justify-between space-y-1">
+                    <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">Severity Guidance</span>
+                    <p className="text-xs font-bold text-ink">
                       {currentSample.severityNote}
                     </p>
-                    <span className="text-[10px] text-slate-500">Spread risk increases under humid weather (&gt;75% RH).</span>
+                    <span className="text-[10px] text-ink-muted">Spread risk increases under humid weather (&gt;75% RH).</span>
                   </div>
                 </div>
 
@@ -1129,7 +1129,7 @@ export const CropDiseaseDetection = () => {
                   </h3>
                   <div className="space-y-2">
                     {currentSample.symptoms.map((symptom, idx) => (
-                      <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-2.5 text-xs">
+                      <div key={idx} className="p-3 bg-canvas rounded-xl border border-hairline flex items-start gap-2.5 text-xs">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <span className="text-slate-700 leading-relaxed">{symptom}</span>
                       </div>
@@ -1138,36 +1138,36 @@ export const CropDiseaseDetection = () => {
                 </div>
 
                 {/* RECOMMENDED NEXT STEPS */}
-                <div className="space-y-3 pt-2 border-t border-slate-100">
+                <div className="space-y-3 pt-2 border-t border-hairline">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" /> What Should You Do Next?
                   </h3>
                   <div className="space-y-2.5">
                     {currentSample.treatmentSteps.map((step, idx) => (
                       <div key={idx} className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100 flex items-start gap-3 text-xs">
-                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-botanical-700 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
-                        <span className="text-slate-800 leading-relaxed font-medium">{step}</span>
+                        <span className="text-ink leading-relaxed font-medium">{step}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* KNAPSACK TANK & CHEMICAL MIX ESTIMATOR */}
-                <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
-                    <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-5 bg-canvas rounded-2xl border border-hairline space-y-4">
+                  <div className="flex items-center justify-between border-b border-hairline pb-2.5">
+                    <span className="text-xs font-bold text-botanical uppercase tracking-wider flex items-center gap-1.5">
                       <Calculator className="w-4 h-4 text-emerald-600" /> Knapsack Sprayer Tank Mix Estimator
                     </span>
-                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                    <span className="text-[10px] font-bold text-botanical-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-botanical-200">
                       Field Calculation
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
-                      <label className="block text-slate-600 font-semibold mb-1">Field Size: {calcAcres} Acres</label>
+                      <label className="block text-ink-muted font-semibold mb-1">Field Size: {calcAcres} Acres</label>
                       <input
                         type="range"
                         min="0.5"
@@ -1179,7 +1179,7 @@ export const CropDiseaseDetection = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-600 font-semibold mb-1">Tanks per Acre: {tanksPerAcre} Tanks</label>
+                      <label className="block text-ink-muted font-semibold mb-1">Tanks per Acre: {tanksPerAcre} Tanks</label>
                       <input
                         type="range"
                         min="1"
@@ -1193,21 +1193,21 @@ export const CropDiseaseDetection = () => {
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-center text-xs">
-                    <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Total Tanks</span>
-                      <span className="text-sm font-bold text-slate-900">{totalTanks} (16L Tanks)</span>
+                    <div className="p-2.5 bg-white rounded-xl border border-hairline">
+                      <span className="text-[10px] font-bold uppercase text-ink-subtle block">Total Tanks</span>
+                      <span className="text-sm font-bold text-botanical">{totalTanks} (16L Tanks)</span>
                     </div>
-                    <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Bio-Remedy Qty</span>
-                      <span className="text-sm font-bold text-emerald-700">{totalChemicalQty} {currentSample.unit}</span>
+                    <div className="p-2.5 bg-white rounded-xl border border-hairline">
+                      <span className="text-[10px] font-bold uppercase text-ink-subtle block">Bio-Remedy Qty</span>
+                      <span className="text-sm font-bold text-botanical-600">{totalChemicalQty} {currentSample.unit}</span>
                     </div>
-                    <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Clean Water Req.</span>
+                    <div className="p-2.5 bg-white rounded-xl border border-hairline">
+                      <span className="text-[10px] font-bold uppercase text-ink-subtle block">Clean Water Req.</span>
                       <span className="text-sm font-bold text-sky-700">{totalWaterLiters} Liters</span>
                     </div>
-                    <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Est. Solution Cost</span>
-                      <span className="text-sm font-bold text-slate-900">Rs. {totalEstimatedCostLkr.toLocaleString()}</span>
+                    <div className="p-2.5 bg-white rounded-xl border border-hairline">
+                      <span className="text-[10px] font-bold uppercase text-ink-subtle block">Est. Solution Cost</span>
+                      <span className="text-sm font-bold text-botanical">Rs. {totalEstimatedCostLkr.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -1215,15 +1215,15 @@ export const CropDiseaseDetection = () => {
                 {/* CONNECTED ACTIONS & SERVICE SHORTCUTS */}
                 <div className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="space-y-0.5 text-left">
-                    <span className="text-xs font-bold text-slate-900 block">
+                    <span className="text-xs font-bold text-botanical block">
                       Prescribed Remedy: {currentSample.activeRemedy}
                     </span>
-                    <span className="text-[11px] text-slate-600">Order certified bio-fungicides directly from verified suppliers</span>
+                    <span className="text-[11px] text-ink-muted">Order certified bio-fungicides directly from verified suppliers</span>
                   </div>
 
                   <Link
                     to="/supplier-marketplace"
-                    className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0"
+                    className="px-4 py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
                     <span>Order on Marketplace</span>
@@ -1231,21 +1231,21 @@ export const CropDiseaseDetection = () => {
                 </div>
 
                 {/* AGRONOMIST EXTENSION OFFICER SUPPORT */}
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="p-4 bg-canvas rounded-2xl border border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-lg shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-lg shrink-0">
                       👨‍🔬
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-900 text-xs">Agronomy Support &amp; Extension Service</h4>
-                      <p className="text-[11px] text-slate-500">Department of Agriculture Regional Advisory Desk</p>
+                      <h4 className="font-bold text-botanical text-xs">Agronomy Support &amp; Extension Service</h4>
+                      <p className="text-[11px] text-ink-muted">Department of Agriculture Regional Advisory Desk</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
                       to="/advisor"
-                      className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline transition flex items-center gap-1.5"
                     >
                       <span>View AI Insights</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1253,7 +1253,7 @@ export const CropDiseaseDetection = () => {
 
                     <Link
                       to="/experts"
-                      className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline transition flex items-center gap-1.5"
                     >
                       <span>Ask an Expert</span>
                     </Link>
@@ -1276,24 +1276,24 @@ export const CropDiseaseDetection = () => {
         </div>
 
         {/* ─── 3. PREVIOUS SCANS (SCAN HISTORY) ─── */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <div className="bg-white rounded-2xl border border-hairline p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-hairline pb-3">
+            <h3 className="text-sm font-bold text-botanical flex items-center gap-2">
               <History className="w-4 h-4 text-emerald-600" /> Previous Crop Scans
             </h3>
-            <span className="text-xs text-slate-500 font-medium">Recent Specimen Scans</span>
+            <span className="text-xs text-ink-muted font-medium">Recent Specimen Scans</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {scanHistory.map((scan) => (
-              <div key={scan.id} className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-start justify-between gap-3 text-xs">
+              <div key={scan.id} className="p-3.5 bg-canvas rounded-xl border border-hairline flex items-start justify-between gap-3 text-xs">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900">{scan.crop}</span>
-                    <span className="text-[10px] text-slate-400">• {scan.date}</span>
+                    <span className="font-bold text-botanical">{scan.crop}</span>
+                    <span className="text-[10px] text-ink-subtle">• {scan.date}</span>
                   </div>
                   <p className="text-slate-700 font-medium">{scan.condition}</p>
-                  <span className="text-[11px] text-emerald-700 font-semibold">{scan.confidence}% Confidence</span>
+                  <span className="text-[11px] text-botanical-600 font-semibold">{scan.confidence}% Confidence</span>
                 </div>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
                   scan.severity === 'High'
@@ -1308,8 +1308,8 @@ export const CropDiseaseDetection = () => {
         </div>
 
         {/* ─── 4. TRUST & SCIENTIFIC LIMITATIONS ADVISORY ─── */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl bg-canvas border border-hairline text-xs text-ink-muted flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-ink-subtle shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             AI image analysis provides assistive decision-support information based on visible leaf symptoms. Always confirm critical crop-health decisions with your local agricultural extension officer or agronomist before conducting broad chemical interventions.
           </p>

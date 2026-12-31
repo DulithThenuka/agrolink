@@ -152,9 +152,9 @@ export const DemandForecasting = () => {
         };
       case 'HIGH':
         return {
-          bg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          bg: 'bg-botanical-50 text-botanical-700 border-botanical-200',
           label: 'HIGH DEMAND',
-          barColor: 'bg-emerald-600',
+          barColor: 'bg-botanical',
           pct: 75,
         };
       case 'MEDIUM':
@@ -176,20 +176,20 @@ export const DemandForecasting = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 pb-16">
+    <div className="min-h-screen bg-canvas text-ink pb-16">
       {/* ── 5. PAGE HEADER (Compact, agricultural intelligence styling) ── */}
-      <div className="bg-white border-b border-slate-200/80">
+      <div className="bg-white border-b border-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/60 mb-1.5">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-botanical-50 text-botanical-700 text-xs font-semibold border border-emerald-200/60 mb-1.5">
                 <BarChart2 className="w-3.5 h-3.5 text-emerald-600" />
                 Market Demand Intelligence
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-botanical tracking-tight">
                 Demand Forecast
               </h1>
-              <p className="text-slate-600 text-xs sm:text-sm mt-0.5">
+              <p className="text-ink-muted text-xs sm:text-sm mt-0.5">
                 Understand current market demand and supported demand trends for agricultural crops.
               </p>
             </div>
@@ -216,13 +216,13 @@ export const DemandForecasting = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         {/* ── 15. DATA EXPLANATION NOTE ── */}
-        <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 bg-white px-4 py-2.5 rounded-xl border border-slate-200/80 shadow-sm">
+        <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-ink-muted bg-white px-4 py-2.5 rounded-xl border border-hairline shadow-sm">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>Demand insights are based on available AgroLink market data.</span>
           </div>
           {lastUpdated && (
-            <div className="flex items-center gap-1.5 text-slate-400 text-xs">
+            <div className="flex items-center gap-1.5 text-ink-subtle text-xs">
               <Clock className="w-3.5 h-3.5" />
               <span>Updated {lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
             </div>
@@ -230,17 +230,17 @@ export const DemandForecasting = () => {
         </div>
 
         {/* ── 6. MARKET / PROVINCE & CROP SELECTOR ── */}
-        <section aria-labelledby="selectors-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+        <section aria-labelledby="selectors-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
           <h2 id="selectors-heading" className="sr-only">Region and Crop Selectors</h2>
 
           {/* Province selector */}
           <div>
             <div className="flex items-center justify-between mb-2.5">
-              <label htmlFor="province-selector" className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <label htmlFor="province-selector" className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-emerald-600" />
                 Select Market Region / Province
               </label>
-              <span className="text-xs text-slate-400">4 regional agricultural zones</span>
+              <span className="text-xs text-ink-subtle">4 regional agricultural zones</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {SUPPORTED_PROVINCES.map((prov) => {
@@ -254,11 +254,11 @@ export const DemandForecasting = () => {
                     className={`flex flex-col text-left px-3.5 py-2.5 rounded-xl border text-xs transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                       isSelected
                         ? 'bg-emerald-50/80 border-emerald-600 text-emerald-950 font-semibold shadow-sm ring-1 ring-emerald-600'
-                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                        : 'bg-white border-hairline text-slate-700 hover:bg-canvas hover:border-slate-300'
                     }`}
                   >
                     <span className="text-sm font-semibold">{prov.name}</span>
-                    <span className="text-[11px] text-slate-500 mt-0.5 truncate">{prov.hub}</span>
+                    <span className="text-[11px] text-ink-muted mt-0.5 truncate">{prov.hub}</span>
                   </button>
                 );
               })}
@@ -267,8 +267,8 @@ export const DemandForecasting = () => {
 
           {/* Crop selector (dynamic from active province data) */}
           {availableCrops.length > 0 && (
-            <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-3">
-              <label htmlFor="crop-filter" className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5 flex-shrink-0">
+            <div className="pt-3 border-t border-hairline flex flex-col sm:flex-row sm:items-center gap-3">
+              <label htmlFor="crop-filter" className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5 flex-shrink-0">
                 <Filter className="w-3.5 h-3.5 text-emerald-600" />
                 Filter by Crop:
               </label>
@@ -279,7 +279,7 @@ export const DemandForecasting = () => {
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition border focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                     selectedCrop === 'ALL'
                       ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      : 'bg-white text-ink-muted border-hairline hover:bg-canvas'
                   }`}
                 >
                   All Demanded Crops ({availableCrops.length})
@@ -293,8 +293,8 @@ export const DemandForecasting = () => {
                       onClick={() => setSelectedCrop(crop)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium transition border focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                         isSelected
-                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50 hover:border-emerald-200'
+                          ? 'bg-botanical text-white border-emerald-600 shadow-sm'
+                          : 'bg-white text-slate-700 border-hairline hover:bg-botanical-50 hover:border-botanical-200'
                       }`}
                     >
                       {crop}
@@ -311,14 +311,14 @@ export const DemandForecasting = () => {
           <div className="space-y-6" aria-busy="true" aria-label="Loading demand data">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm animate-pulse space-y-3">
+                <div key={i} className="bg-white p-5 rounded-2xl border border-hairline shadow-sm animate-pulse space-y-3">
                   <div className="h-4 bg-slate-200 rounded w-1/3"></div>
                   <div className="h-8 bg-slate-200 rounded w-1/2"></div>
                   <div className="h-3 bg-slate-100 rounded w-full"></div>
                 </div>
               ))}
             </div>
-            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm animate-pulse space-y-4">
+            <div className="bg-white p-6 rounded-2xl border border-hairline shadow-sm animate-pulse space-y-4">
               <div className="h-5 bg-slate-200 rounded w-1/4"></div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[1, 2, 3, 4].map((i) => (
@@ -336,15 +336,15 @@ export const DemandForecasting = () => {
               <AlertCircle className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Unable to load demand information</h3>
-              <p className="text-xs text-slate-600 mt-1">
+              <h3 className="text-base font-bold text-botanical">Unable to load demand information</h3>
+              <p className="text-xs text-ink-muted mt-1">
                 {errorMessage || 'There was a problem communicating with the AgroLink market intelligence service.'}
               </p>
             </div>
             <button
               type="button"
               onClick={() => loadForecastData(selectedProvince)}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-botanical hover:bg-botanical text-white text-xs font-semibold rounded-xl transition shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Try Again
@@ -360,13 +360,13 @@ export const DemandForecasting = () => {
               <h2 id="summary-heading" className="sr-only">Current Demand Summary</h2>
 
               {/* Card 1: Primary Demand Status */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between">
+              <div className="bg-white rounded-2xl border border-hairline p-5 shadow-sm flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+                  <div className="flex items-center justify-between text-xs text-ink-muted mb-1">
                     <span className="font-semibold uppercase tracking-wider">
                       {activeCropDetail ? `${activeCropDetail.cropName} Demand` : 'Regional Demand Level'}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-ink-muted font-medium">
                       Current
                     </span>
                   </div>
@@ -376,24 +376,24 @@ export const DemandForecasting = () => {
                         {activeCropDetail.demandLevel}
                       </span>
                     ) : (
-                      <span className="text-xl font-bold text-slate-900">
+                      <span className="text-xl font-bold text-botanical">
                         {forecastData.overallMarketBalance || 'Balanced Supply Allocation'}
                       </span>
                     )}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs text-ink-muted">
                   <span>Region:</span>
-                  <span className="font-semibold text-slate-800">{forecastData.provinceName}</span>
+                  <span className="font-semibold text-ink">{forecastData.provinceName}</span>
                 </div>
               </div>
 
               {/* Card 2: Demand Trend Indicator */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between">
+              <div className="bg-white rounded-2xl border border-hairline p-5 shadow-sm flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+                  <div className="flex items-center justify-between text-xs text-ink-muted mb-1">
                     <span className="font-semibold uppercase tracking-wider">Demand Surge / Shift</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-ink-muted font-medium">
                       Supported Trend
                     </span>
                   </div>
@@ -401,7 +401,7 @@ export const DemandForecasting = () => {
                     {activeCropDetail ? (
                       <div className="flex items-center gap-2">
                         {activeCropDetail.positiveTrend ? (
-                          <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 text-sm font-bold">
+                          <div className="flex items-center gap-1.5 text-botanical-600 bg-botanical-50 px-3 py-1.5 rounded-lg border border-botanical-200 text-sm font-bold">
                             <TrendingUp className="w-4 h-4 text-emerald-600" aria-hidden="true" />
                             <span>Increasing (+{activeCropDetail.surgePercentage}%)</span>
                           </div>
@@ -413,15 +413,15 @@ export const DemandForecasting = () => {
                         )}
                       </div>
                     ) : (
-                      <div className="text-slate-800 text-sm font-semibold">
+                      <div className="text-ink text-sm font-semibold">
                         {forecastData.cropDemands?.filter((d) => d.positiveTrend).length} of {forecastData.cropDemands?.length} crops trending upward
                       </div>
                     )}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs text-ink-muted">
                   <span>Trend Direction:</span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="font-semibold text-ink">
                     {activeCropDetail
                       ? activeCropDetail.positiveTrend
                         ? 'Increasing Demand'
@@ -432,24 +432,24 @@ export const DemandForecasting = () => {
               </div>
 
               {/* Card 3: Supported Market / Quantity or Advisory */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+              <div className="bg-white rounded-2xl border border-hairline p-5 shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-1">
                 <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+                  <div className="flex items-center justify-between text-xs text-ink-muted mb-1">
                     <span className="font-semibold uppercase tracking-wider">
                       {matchingGovDemand ? 'National Quota Needed' : 'Market Allocation Status'}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-ink-muted font-medium">
                       Verified
                     </span>
                   </div>
                   <div className="mt-2">
                     {matchingGovDemand ? (
                       <div>
-                        <div className="text-2xl font-bold text-slate-900">
+                        <div className="text-2xl font-bold text-botanical">
                           {matchingGovDemand.demandMetricTons.toLocaleString()} MT
                         </div>
                         <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                          matchingGovDemand.status === 'SURPLUS' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                          matchingGovDemand.status === 'SURPLUS' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-botanical-700'
                         }`}>
                           National Status: {matchingGovDemand.status} ({matchingGovDemand.variancePercentage > 0 ? `+${matchingGovDemand.variancePercentage}%` : `${matchingGovDemand.variancePercentage}%`})
                         </span>
@@ -461,9 +461,9 @@ export const DemandForecasting = () => {
                     )}
                   </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs text-ink-muted">
                   <span>Benchmark Hub:</span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="font-semibold text-ink">
                     {SUPPORTED_PROVINCES.find((p) => p.id === selectedProvince)?.hub.split('&')[0].trim() || 'Regional Market'}
                   </span>
                 </div>
@@ -471,18 +471,18 @@ export const DemandForecasting = () => {
             </section>
 
             {/* ── 8. DEMAND TREND VISUALIZER (Simple, Accessible, Non-Terminal) ── */}
-            <section aria-labelledby="trend-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <section aria-labelledby="trend-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3">
                 <div>
-                  <h3 id="trend-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <h3 id="trend-heading" className="text-base font-bold text-botanical flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-600" />
                     Demand Trend Analysis
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Clear upward or downward pressure calculated from active wholesale arrivals and regional planting registrations.
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+                <span className="text-xs font-semibold text-ink-muted bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
                   {forecastData.provinceName}
                 </span>
               </div>
@@ -494,14 +494,14 @@ export const DemandForecasting = () => {
                   return (
                     <div
                       key={item.cropName}
-                      className="p-3.5 rounded-xl border border-slate-200/70 bg-slate-50/50 hover:bg-slate-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-3.5 rounded-xl border border-slate-200/70 bg-slate-50/50 hover:bg-canvas transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 sm:w-1/4">
-                        <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shadow-xs">
+                        <div className="w-8 h-8 rounded-lg bg-white border border-hairline text-slate-700 font-bold flex items-center justify-center text-xs shadow-xs">
                           {item.cropName.substring(0, 2).toUpperCase()}
                         </div>
                         <div>
-                          <div className="text-sm font-bold text-slate-900">{item.cropName}</div>
+                          <div className="text-sm font-bold text-botanical">{item.cropName}</div>
                           <span className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded border mt-0.5 ${badge.bg}`}>
                             {badge.label}
                           </span>
@@ -511,11 +511,11 @@ export const DemandForecasting = () => {
                       {/* Direction and Surge Bar */}
                       <div className="flex-1 max-w-md">
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="text-slate-500 flex items-center gap-1 font-medium">
+                          <span className="text-ink-muted flex items-center gap-1 font-medium">
                             {item.positiveTrend ? (
                               <>
                                 <TrendingUp className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                                <span className="text-emerald-700 font-semibold">Increasing Demand</span>
+                                <span className="text-botanical-600 font-semibold">Increasing Demand</span>
                               </>
                             ) : (
                               <>
@@ -524,7 +524,7 @@ export const DemandForecasting = () => {
                               </>
                             )}
                           </span>
-                          <span className={`font-bold ${item.positiveTrend ? 'text-emerald-700' : 'text-rose-700'}`}>
+                          <span className={`font-bold ${item.positiveTrend ? 'text-botanical-600' : 'text-rose-700'}`}>
                             {item.positiveTrend ? `+${item.surgePercentage}%` : `${item.surgePercentage}%`}
                           </span>
                         </div>
@@ -538,7 +538,7 @@ export const DemandForecasting = () => {
                       </div>
 
                       {/* Supported action status */}
-                      <div className="sm:w-1/3 text-xs text-slate-600 flex items-center justify-between sm:justify-end gap-2">
+                      <div className="sm:w-1/3 text-xs text-ink-muted flex items-center justify-between sm:justify-end gap-2">
                         <span className="truncate">{item.riskStatus}</span>
                       </div>
                     </div>
@@ -550,18 +550,18 @@ export const DemandForecasting = () => {
             {/* ── 9. TOP DEMANDED CROPS & 10. DEMAND FORECAST OUTLOOK ── */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* 9. Top Demanded Crops List */}
-              <section aria-labelledby="top-crops-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
-                <div className="border-b border-slate-100 pb-3">
-                  <h3 id="top-crops-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <section aria-labelledby="top-crops-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
+                <div className="border-b border-hairline pb-3">
+                  <h3 id="top-crops-heading" className="text-base font-bold text-botanical flex items-center gap-2">
                     <Package className="w-4 h-4 text-emerald-600" />
                     Top Demanded Crops in {forecastData.provinceName}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Crops sorted by regional procurement priority.
                   </p>
                 </div>
 
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {forecastData.cropDemands?.map((crop, idx) => {
                     const badge = getDemandBadge(crop.demandLevel);
                     return (
@@ -569,7 +569,7 @@ export const DemandForecasting = () => {
                         key={crop.cropName}
                         onClick={() => setSelectedCrop(crop.cropName)}
                         className={`py-3 flex items-center justify-between cursor-pointer rounded-lg px-2 transition-colors ${
-                          selectedCrop === crop.cropName ? 'bg-emerald-50/70 text-emerald-950 font-semibold' : 'hover:bg-slate-50'
+                          selectedCrop === crop.cropName ? 'bg-emerald-50/70 text-emerald-950 font-semibold' : 'hover:bg-canvas'
                         }`}
                         role="button"
                         tabIndex={0}
@@ -581,14 +581,14 @@ export const DemandForecasting = () => {
                         aria-label={`Select ${crop.cropName} demand details`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-5 text-center text-xs font-bold text-slate-400">
+                          <span className="w-5 text-center text-xs font-bold text-ink-subtle">
                             #{idx + 1}
                           </span>
                           <div>
-                            <span className="text-sm font-semibold text-slate-900 block">
+                            <span className="text-sm font-semibold text-botanical block">
                               {crop.cropName}
                             </span>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[11px] text-ink-muted">
                               {crop.positiveTrend ? 'Strong Buyer Inflow' : 'Supply Caution'}
                             </span>
                           </div>
@@ -598,7 +598,7 @@ export const DemandForecasting = () => {
                           <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${badge.bg}`}>
                             {crop.demandLevel}
                           </span>
-                          <ChevronRight className="w-4 h-4 text-slate-400" />
+                          <ChevronRight className="w-4 h-4 text-ink-subtle" />
                         </div>
                       </div>
                     );
@@ -607,14 +607,14 @@ export const DemandForecasting = () => {
               </section>
 
               {/* 10. Demand Forecast Outlook */}
-              <section aria-labelledby="forecast-outlook-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4 flex flex-col justify-between">
+              <section aria-labelledby="forecast-outlook-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4 flex flex-col justify-between">
                 <div>
-                  <div className="border-b border-slate-100 pb-3">
-                    <h3 id="forecast-outlook-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <div className="border-b border-hairline pb-3">
+                    <h3 id="forecast-outlook-heading" className="text-base font-bold text-botanical flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-emerald-600" />
                       Demand Outlook & Policy Recommendations
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       Supported agricultural distribution advisories.
                     </p>
                   </div>
@@ -622,7 +622,7 @@ export const DemandForecasting = () => {
                   <div className="mt-4 space-y-3">
                     {forecastState === 'FORECAST_READY' && (
                       <>
-                        <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 leading-relaxed font-medium space-y-1.5">
+                        <div className="p-4 rounded-xl bg-emerald-50/70 border border-botanical-200 text-xs text-emerald-950 leading-relaxed font-medium space-y-1.5">
                           <div className="flex items-center gap-1.5 font-bold text-emerald-900">
                             <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                             <span>Regional Production Safeguard</span>
@@ -631,18 +631,18 @@ export const DemandForecasting = () => {
                         </div>
 
                         {activeCropDetail ? (
-                          <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1.5">
-                            <span className="font-bold text-slate-900 block">
+                          <div className="p-3.5 rounded-xl border border-hairline bg-canvas text-xs space-y-1.5">
+                            <span className="font-bold text-botanical block">
                               Specific Crop Outlook: {activeCropDetail.cropName}
                             </span>
-                            <p className="text-slate-600">{activeCropDetail.riskStatus}</p>
-                            <p className="text-[11px] text-slate-500 italic mt-1">
+                            <p className="text-ink-muted">{activeCropDetail.riskStatus}</p>
+                            <p className="text-[11px] text-ink-muted italic mt-1">
                               Calculated based on {selectedProvince} wholesale arrivals.
                             </p>
                           </div>
                         ) : (
-                          <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1 text-slate-600">
-                            <span className="font-semibold text-slate-800">Select any specific crop above</span>
+                          <div className="p-3.5 rounded-xl border border-hairline bg-canvas text-xs space-y-1 text-ink-muted">
+                            <span className="font-semibold text-ink">Select any specific crop above</span>
                             <p>Click on any crop in the ranking table or filter bar to inspect localized risk advisories.</p>
                           </div>
                         )}
@@ -650,14 +650,14 @@ export const DemandForecasting = () => {
                     )}
 
                     {forecastState === 'FORECAST_UNAVAILABLE' && (
-                      <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600">
+                      <div className="p-4 rounded-xl bg-slate-100 border border-hairline text-xs text-ink-muted">
                         A supported demand forecast is not available for this crop.
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+                <div className="pt-3 border-t border-hairline text-xs text-ink-muted flex items-center justify-between">
                   <span>Outlook Window:</span>
                   <span className="font-semibold text-slate-700">Current Season Sowing & Wholesale Cycle</span>
                 </div>
@@ -665,44 +665,44 @@ export const DemandForecasting = () => {
             </div>
 
             {/* ── 11. DEMAND FACTORS ("Why demand is changing") ── */}
-            <section aria-labelledby="factors-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
-              <div className="border-b border-slate-100 pb-3">
-                <h3 id="factors-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <section aria-labelledby="factors-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
+              <div className="border-b border-hairline pb-3">
+                <h3 id="factors-heading" className="text-base font-bold text-botanical flex items-center gap-2">
                   <HelpCircle className="w-4 h-4 text-emerald-600" />
                   Why Demand is Changing
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Primary explanatory factors affecting current market demand in {forecastData.provinceName}.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                <div className="p-4 rounded-xl border border-hairline bg-slate-50/70 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-botanical">
                     <Layers className="w-4 h-4 text-emerald-600" />
                     <span>Regional Supply Allocation</span>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     {forecastData.overallMarketBalance}. Direct shipments are tracked between producing districts and urban consumption nodes.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                <div className="p-4 rounded-xl border border-hairline bg-slate-50/70 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-botanical">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                     <span>Harvest Saturation & Risk</span>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Surplus crops (such as overproduced vegetables) prompt diversion to cold storage and value-add processing to prevent spot price crashes.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                <div className="p-4 rounded-xl border border-hairline bg-slate-50/70 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-botanical">
                     <TrendingUp className="w-4 h-4 text-emerald-600" />
                     <span>Wholesale Procurement Inflow</span>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Demand surge percentages reflect buyer purchase orders registered through the AgroLink wholesale network across central hubs.
                   </p>
                 </div>
@@ -710,14 +710,14 @@ export const DemandForecasting = () => {
             </section>
 
             {/* ── 12. REGIONAL MARKET COMPARISON ── */}
-            <section aria-labelledby="comparison-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
-              <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <section aria-labelledby="comparison-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
+              <div className="border-b border-hairline pb-3 flex items-center justify-between">
                 <div>
-                  <h3 id="comparison-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <h3 id="comparison-heading" className="text-base font-bold text-botanical flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-emerald-600" />
                     Regional Market Comparison
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Compare demand allocation across Sri Lanka's 4 major agronomic provinces.
                   </p>
                 </div>
@@ -732,23 +732,23 @@ export const DemandForecasting = () => {
                       className={`p-4 rounded-xl border text-xs space-y-2 ${
                         isCurrent
                           ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-500'
-                          : 'bg-slate-50 border-slate-200'
+                          : 'bg-canvas border-hairline'
                       }`}
                     >
                       <div className="flex items-center justify-between font-bold">
-                        <span className="text-slate-900 text-sm">{prov.name}</span>
+                        <span className="text-botanical text-sm">{prov.name}</span>
                         {isCurrent && (
-                          <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-botanical-700 bg-emerald-100 px-1.5 py-0.5 rounded">
                             Active
                           </span>
                         )}
                       </div>
-                      <p className="text-slate-500 text-[11px]">{prov.hub}</p>
+                      <p className="text-ink-muted text-[11px]">{prov.hub}</p>
                       {!isCurrent && (
                         <button
                           type="button"
                           onClick={() => handleProvinceChange(prov.id)}
-                          className="mt-2 text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+                          className="mt-2 text-xs font-semibold text-botanical-600 hover:text-botanical-700 flex items-center gap-1"
                         >
                           View Demand <ArrowRight className="w-3 h-3" />
                         </button>
@@ -760,13 +760,13 @@ export const DemandForecasting = () => {
             </section>
 
             {/* ── 13 & 14. RELEVANT ACTIONS (ROLE-BASED) ── */}
-            <section aria-labelledby="actions-heading" className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
-              <div className="border-b border-slate-100 pb-3">
-                <h3 id="actions-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <section aria-labelledby="actions-heading" className="bg-white rounded-2xl border border-hairline p-5 shadow-sm space-y-4">
+              <div className="border-b border-hairline pb-3">
+                <h3 id="actions-heading" className="text-base font-bold text-botanical flex items-center gap-2">
                   <ArrowRight className="w-4 h-4 text-emerald-600" />
                   Recommended Next Actions
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Take immediate market action connected to your AgroLink workflow.
                 </p>
               </div>
@@ -776,30 +776,30 @@ export const DemandForecasting = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <Link
                     to="/crops/add"
-                    className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 transition flex flex-col justify-between group"
+                    className="p-4 rounded-xl border border-botanical-200 bg-emerald-50/60 hover:bg-botanical-50 transition flex flex-col justify-between group"
                   >
                     <div>
                       <span className="text-xs font-bold text-emerald-900 block group-hover:text-emerald-950">
                         Register Planned Planting Quota →
                       </span>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         List your upcoming harvest to match verified buyers and avoid local gluts.
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-emerald-700 mt-3 flex items-center gap-1">
+                    <span className="text-xs font-semibold text-botanical-600 mt-3 flex items-center gap-1">
                       Create Crop Listing <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </Link>
 
                   <Link
                     to="/price-prediction"
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition flex flex-col justify-between group"
+                    className="p-4 rounded-xl border border-hairline bg-canvas hover:bg-slate-100 transition flex flex-col justify-between group"
                   >
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block group-hover:text-emerald-700">
+                      <span className="text-xs font-bold text-botanical block group-hover:text-botanical-600">
                         View Price Intelligence
                       </span>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         Compare wholesale price predictions with demand surge data for maximum margins.
                       </p>
                     </div>
@@ -810,13 +810,13 @@ export const DemandForecasting = () => {
 
                   <Link
                     to="/crops"
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition flex flex-col justify-between group"
+                    className="p-4 rounded-xl border border-hairline bg-canvas hover:bg-slate-100 transition flex flex-col justify-between group"
                   >
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block group-hover:text-emerald-700">
+                      <span className="text-xs font-bold text-botanical block group-hover:text-botanical-600">
                         Browse Marketplace
                       </span>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         Inspect active listings to see regional supply availability in {selectedProvince}.
                       </p>
                     </div>
@@ -832,30 +832,30 @@ export const DemandForecasting = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <Link
                     to="/crops"
-                    className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 transition flex flex-col justify-between group"
+                    className="p-4 rounded-xl border border-botanical-200 bg-emerald-50/60 hover:bg-botanical-50 transition flex flex-col justify-between group"
                   >
                     <div>
                       <span className="text-xs font-bold text-emerald-900 block group-hover:text-emerald-950">
                         Procure High-Demand Crops
                       </span>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         Find verified farmer listings in {selectedProvince} before market supply contracts.
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-emerald-700 mt-3 flex items-center gap-1">
+                    <span className="text-xs font-semibold text-botanical-600 mt-3 flex items-center gap-1">
                       Browse Crop Marketplace <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </Link>
 
                   <Link
                     to="/contracts"
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition flex flex-col justify-between group"
+                    className="p-4 rounded-xl border border-hairline bg-canvas hover:bg-slate-100 transition flex flex-col justify-between group"
                   >
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block group-hover:text-emerald-700">
+                      <span className="text-xs font-bold text-botanical block group-hover:text-botanical-600">
                         Contract Farming Requests
                       </span>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         Secure future crop supply through binding agreements with regional grower clusters.
                       </p>
                     </div>
@@ -866,13 +866,13 @@ export const DemandForecasting = () => {
 
                   <Link
                     to="/orders"
-                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition flex flex-col justify-between group"
+                    className="p-4 rounded-xl border border-hairline bg-canvas hover:bg-slate-100 transition flex flex-col justify-between group"
                   >
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block group-hover:text-emerald-700">
+                      <span className="text-xs font-bold text-botanical block group-hover:text-botanical-600">
                         Manage Active Orders
                       </span>
-                      <p className="text-xs text-slate-600 mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         Track fulfillment and delivery logistics for your current wholesale procurements.
                       </p>
                     </div>
@@ -904,16 +904,16 @@ export const DemandForecasting = () => {
 
         {/* ── 18. EMPTY STATES ── */}
         {pageState !== 'PAGE_LOADING' && pageState !== 'LOAD_ERROR' && (!forecastData || forecastData.cropDemands?.length === 0) && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto space-y-3">
-            <Package className="w-10 h-10 text-slate-400 mx-auto" />
-            <h3 className="text-sm font-bold text-slate-800">No demand data is currently available</h3>
-            <p className="text-xs text-slate-500">
+          <div className="bg-white rounded-2xl border border-hairline p-12 text-center max-w-md mx-auto space-y-3">
+            <Package className="w-10 h-10 text-ink-subtle mx-auto" />
+            <h3 className="text-sm font-bold text-ink">No demand data is currently available</h3>
+            <p className="text-xs text-ink-muted">
               There are no recorded demand records for {selectedProvince} at this time.
             </p>
             <button
               type="button"
               onClick={() => handleProvinceChange('Western Province')}
-              className="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition"
+              className="px-4 py-2 bg-botanical text-white rounded-lg text-xs font-semibold hover:bg-botanical transition"
             >
               Switch to Western Province
             </button>

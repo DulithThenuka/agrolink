@@ -38,7 +38,7 @@ const TYPE_CONFIG = {
   ESCROW_RELEASE: {
     label: 'Escrow Vault',
     icon: ShieldCheck,
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    badgeClass: 'bg-botanical-50 text-botanical-700 border-botanical-200',
     defaultAction: { label: 'View Escrow Orders', to: '/orders' },
     category: 'Orders'
   },
@@ -52,7 +52,7 @@ const TYPE_CONFIG = {
   ORDER_UPDATE: {
     label: 'Order Update',
     icon: Package,
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    badgeClass: 'bg-botanical-50 text-botanical-700 border-botanical-200',
     defaultAction: { label: 'Inspect Order Details', to: '/orders' },
     category: 'Orders'
   },
@@ -66,7 +66,7 @@ const TYPE_CONFIG = {
   SYSTEM: {
     label: 'System Update',
     icon: Info,
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    badgeClass: 'bg-slate-100 text-slate-700 border-hairline',
     defaultAction: { label: 'Browse Marketplace', to: '/crops' },
     category: 'Updates'
   }
@@ -225,13 +225,13 @@ export const Notifications = () => {
         <div className="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center border border-red-200">
           <AlertCircle className="w-6 h-6" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">Unable to load notifications.</h2>
-        <p className="text-xs text-slate-500">
+        <h2 className="text-xl font-bold text-botanical">Unable to load notifications.</h2>
+        <p className="text-xs text-ink-muted">
           We encountered an issue retrieving real-time notifications. Please try again.
         </p>
         <button
           onClick={loadNotificationsData}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold rounded-xl shadow-xs transition"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-botanical hover:bg-botanical-600 text-white text-xs font-semibold rounded-xl shadow-xs transition"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Try Again</span>
@@ -241,24 +241,24 @@ export const Notifications = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 text-slate-900 animate-fade-in">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 text-botanical animate-fade-in">
       {/* ==================================================================== */}
       {/* 5. PAGE HEADER (Compact, non-marketing, with "Mark all as read")     */}
       {/* ==================================================================== */}
       <div className="agri-card p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Bell className="w-5 h-5 text-emerald-800" />
+            <h1 className="text-2xl font-bold text-botanical tracking-tight flex items-center gap-2">
+              <Bell className="w-5 h-5 text-botanical-700" />
               <span>Alerts &amp; Notifications</span>
             </h1>
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-botanical-700 text-xs font-bold border border-botanical-200">
                 {unreadCount} Unread
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Stay updated on crop risks, services, orders, and important agricultural information.
           </p>
         </div>
@@ -266,9 +266,9 @@ export const Notifications = () => {
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllRead}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition self-start sm:self-auto shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-hairline bg-white hover:bg-canvas text-slate-700 text-xs font-semibold transition self-start sm:self-auto shadow-2xs"
           >
-            <CheckCheck className="w-3.5 h-3.5 text-emerald-700" />
+            <CheckCheck className="w-3.5 h-3.5 text-botanical-600" />
             <span>Mark all as read</span>
           </button>
         )}
@@ -303,7 +303,7 @@ export const Notifications = () => {
           </div>
 
           <div className="space-y-1">
-            <h3 className="text-sm sm:text-base font-bold text-slate-900">
+            <h3 className="text-sm sm:text-base font-bold text-botanical">
               {weatherAlert.title}
             </h3>
             <p className="text-xs text-slate-700 leading-relaxed">
@@ -317,7 +317,7 @@ export const Notifications = () => {
             </span>
             <Link
               to="/advisor"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-botanical hover:bg-botanical-600 text-white font-semibold text-xs transition shadow-2xs"
             >
               <span>View Agronomic Advisory</span>
               <ArrowRight className="w-3 h-3" />
@@ -343,8 +343,8 @@ export const Notifications = () => {
             onClick={() => setFilterCategory(tab.key)}
             className={`px-3 py-1.5 rounded-xl font-semibold transition shrink-0 flex items-center gap-1.5 border ${
               filterCategory === tab.key
-                ? 'bg-emerald-800 text-white border-emerald-800 shadow-2xs'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                ? 'bg-botanical text-white border-emerald-800 shadow-2xs'
+                : 'bg-white text-ink-muted border-hairline hover:bg-canvas'
             }`}
           >
             <span>{tab.label}</span>
@@ -352,7 +352,7 @@ export const Notifications = () => {
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                   filterCategory === tab.key
-                    ? 'bg-emerald-700 text-white'
+                    ? 'bg-botanical text-white'
                     : 'bg-slate-100 text-slate-700'
                 }`}
               >
@@ -371,10 +371,10 @@ export const Notifications = () => {
           /* 13. EMPTY STATES */
           <div className="agri-card p-12 bg-white text-center space-y-3">
             <CheckCircle2 className="w-8 h-8 mx-auto text-emerald-600" />
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-botanical">
               {filterCategory === 'UNREAD' ? 'No unread notifications.' : "You're all caught up."}
             </h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            <p className="text-xs text-ink-muted max-w-sm mx-auto">
               {filterCategory === 'UNREAD'
                 ? 'All pending alerts and activity have been acknowledged.'
                 : 'No new alerts or updates right now.'}
@@ -382,7 +382,7 @@ export const Notifications = () => {
             {filterCategory !== 'ALL' && (
               <button
                 onClick={() => setFilterCategory('ALL')}
-                className="text-xs text-emerald-800 font-semibold hover:underline"
+                className="text-xs text-botanical-700 font-semibold hover:underline"
               >
                 View all notifications
               </button>
@@ -403,7 +403,7 @@ export const Notifications = () => {
                 }}
                 className={`agri-card p-4 sm:p-5 transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                   notif.read
-                    ? 'bg-white border-slate-200/80 opacity-90'
+                    ? 'bg-white border-hairline opacity-90'
                     : 'bg-emerald-50/20 border-emerald-300/80 shadow-2xs'
                 }`}
               >
@@ -421,26 +421,26 @@ export const Notifications = () => {
                       {/* Unread dot indicator + type badge */}
                       {!notif.read && (
                         <span
-                          className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"
+                          className="w-2 h-2 rounded-full bg-botanical shrink-0"
                           title="Unread notification"
                         />
                       )}
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${conf.badgeClass}`}>
                         {conf.label}
                       </span>
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-ink-subtle font-medium">
                         {notif.timestamp}
                       </span>
                     </div>
 
                     <h3
                       className={`text-xs sm:text-sm tracking-tight truncate ${
-                        notif.read ? 'font-medium text-slate-800' : 'font-bold text-slate-950'
+                        notif.read ? 'font-medium text-ink' : 'font-bold text-slate-950'
                       }`}
                     >
                       {notif.title}
                     </h3>
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
                       {notif.message}
                     </p>
                   </div>
@@ -451,17 +451,17 @@ export const Notifications = () => {
                   <Link
                     to={conf.defaultAction.to}
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-2xs"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-hairline bg-white hover:bg-canvas text-slate-700 text-xs font-semibold transition shadow-2xs"
                   >
                     <span>{conf.defaultAction.label}</span>
-                    <ArrowRight className="w-3 h-3 text-slate-400" />
+                    <ArrowRight className="w-3 h-3 text-ink-subtle" />
                   </Link>
 
                   {!notif.read && (
                     <button
                       onClick={(e) => handleMarkRead(notif.id, e)}
                       disabled={isMarking}
-                      className="text-slate-400 hover:text-emerald-700 p-1 rounded-lg transition"
+                      className="text-ink-subtle hover:text-botanical-600 p-1 rounded-lg transition"
                       title="Mark as read"
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -483,47 +483,47 @@ export const Notifications = () => {
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fade-in">
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4">
-              <div className="flex items-start justify-between pb-3 border-b border-slate-100">
+            <div className="bg-white rounded-2xl border border-hairline shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4">
+              <div className="flex items-start justify-between pb-3 border-b border-hairline">
                 <div className="flex items-center gap-2.5">
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center border ${conf.badgeClass}`}>
                     <IconComponent className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-ink-subtle block">
                       {conf.label}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900 mt-0.5">
+                    <h3 className="text-base font-bold text-botanical mt-0.5">
                       {selectedNotification.title}
                     </h3>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedNotification(null)}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition"
+                  className="p-1 rounded-lg hover:bg-slate-100 text-ink-subtle hover:text-slate-700 transition"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 leading-relaxed text-slate-700">
+                <div className="p-3 bg-canvas rounded-xl border border-hairline leading-relaxed text-slate-700">
                   {selectedNotification.message}
                 </div>
 
-                <div className="flex justify-between py-1.5 border-b border-slate-100 text-slate-600">
-                  <span className="text-slate-400">Timestamp:</span>
-                  <span className="font-semibold text-slate-800">{selectedNotification.timestamp}</span>
+                <div className="flex justify-between py-1.5 border-b border-hairline text-ink-muted">
+                  <span className="text-ink-subtle">Timestamp:</span>
+                  <span className="font-semibold text-ink">{selectedNotification.timestamp}</span>
                 </div>
 
-                <div className="flex justify-between py-1.5 border-b border-slate-100 text-slate-600">
-                  <span className="text-slate-400">Reference ID:</span>
+                <div className="flex justify-between py-1.5 border-b border-hairline text-ink-muted">
+                  <span className="text-ink-subtle">Reference ID:</span>
                   <span className="font-mono text-slate-700">{selectedNotification.id}</span>
                 </div>
 
-                <div className="flex justify-between py-1.5 border-b border-slate-100 text-slate-600">
-                  <span className="text-slate-400">Status:</span>
-                  <span className="font-semibold text-emerald-800">
+                <div className="flex justify-between py-1.5 border-b border-hairline text-ink-muted">
+                  <span className="text-ink-subtle">Status:</span>
+                  <span className="font-semibold text-botanical-700">
                     {selectedNotification.read ? 'Acknowledged' : 'Unread'}
                   </span>
                 </div>
@@ -532,14 +532,14 @@ export const Notifications = () => {
               <div className="flex items-center gap-3 pt-2">
                 <Link
                   to={conf.defaultAction.to}
-                  className="flex-1 py-2.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs rounded-xl shadow-xs text-center transition flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 px-4 bg-botanical hover:bg-botanical-600 text-white font-semibold text-xs rounded-xl shadow-xs text-center transition flex items-center justify-center gap-1.5"
                 >
                   <span>{conf.defaultAction.label}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <button
                   onClick={() => setSelectedNotification(null)}
-                  className="py-2.5 px-4 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl transition"
+                  className="py-2.5 px-4 border border-hairline hover:bg-canvas text-slate-700 font-semibold text-xs rounded-xl transition"
                 >
                   Close
                 </button>

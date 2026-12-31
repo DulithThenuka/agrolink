@@ -402,29 +402,29 @@ export const EquipmentRental = () => {
     });
 
   return (
-    <div className="min-h-screen bg-[#FBFBFA] py-8 px-4 sm:px-6 lg:px-8 text-slate-800 font-sans">
+    <div className="min-h-screen bg-canvas py-8 px-4 sm:px-6 lg:px-8 text-ink font-sans">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* ─── 1. BREADCRUMB & COMPACT HEADER ─── */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link to="/dashboard" className="hover:text-emerald-700 transition flex items-center gap-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
+            <Link to="/dashboard" className="hover:text-botanical-600 transition flex items-center gap-1">
               <span>← Back to Farmer Dashboard</span>
             </Link>
             <span>/</span>
-            <span className="text-slate-800">Equipment &amp; Driver Services</span>
+            <span className="text-ink">Equipment &amp; Driver Services</span>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-botanical-50 text-botanical-700 text-xs font-bold border border-botanical-200">
                 <Truck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>AGRICULTURAL MACHINERY &amp; OPERATORS</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-botanical tracking-tight">
                 Find Equipment &amp; Agricultural Services
               </h1>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 Book tractors, combined harvesters, and spraying drones — with equipment-only, equipment + certified driver, or driver-only options.
               </p>
             </div>
@@ -433,7 +433,7 @@ export const EquipmentRental = () => {
               <button
                 type="button"
                 onClick={() => setShowAddModal(!showAddModal)}
-                className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 bg-white hover:bg-canvas text-slate-700 font-bold text-xs rounded-xl border border-hairline shadow-xs transition flex items-center gap-2 cursor-pointer"
               >
                 <PlusCircle className="w-4 h-4 text-emerald-600" />
                 <span>{showAddModal ? 'Close Listing Form' : 'List Equipment for Rent'}</span>
@@ -444,36 +444,36 @@ export const EquipmentRental = () => {
 
         {/* ─── NOTIFICATIONS (SUCCESS / ERROR) ─── */}
         {msg && (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-botanical-50 border border-botanical-200 text-xs text-emerald-900 font-semibold flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{msg}</span>
             </div>
-            <button onClick={() => setMsg('')} className="text-emerald-700 hover:text-emerald-900 font-bold">
+            <button onClick={() => setMsg('')} className="text-botanical-600 hover:text-emerald-900 font-bold">
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* ─── 2. SEARCH & SERVICE TYPE FILTER PANEL ─── */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div className="bg-white rounded-2xl border border-hairline p-5 shadow-xs space-y-4">
           
           {/* Top Row: Search Input + Location Selector + Sort */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div className="md:col-span-5 relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tractors, harvesters, drivers, or hubs..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-600 focus:border-emerald-600"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-hairline text-xs font-semibold text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-1 focus:ring-emerald-600 focus:border-emerald-600"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -486,7 +486,7 @@ export const EquipmentRental = () => {
                 <select
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-hairline text-xs font-bold text-ink bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-600"
                 >
                   {locations.map((loc) => (
                     <option key={loc} value={loc}>
@@ -499,11 +499,11 @@ export const EquipmentRental = () => {
 
             <div className="md:col-span-3 flex items-center gap-2">
               <div className="relative w-full">
-                <SlidersHorizontal className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <SlidersHorizontal className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-hairline text-xs font-bold text-ink bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-600"
                 >
                   <option value="recommended">Recommended</option>
                   <option value="price-low">Price: Low to High</option>
@@ -515,8 +515,8 @@ export const EquipmentRental = () => {
           </div>
 
           {/* Service Inclusion Filter Bar (Equipment Only / Equipment + Driver / Driver Only) */}
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-            <span className="text-xs font-bold text-slate-400 shrink-0 mr-1">Service Mode:</span>
+          <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
+            <span className="text-xs font-bold text-ink-subtle shrink-0 mr-1">Service Mode:</span>
             {[
               { id: 'ALL', label: 'All Services' },
               { id: 'EQUIPMENT_AND_DRIVER', label: 'Equipment + Driver' },
@@ -529,8 +529,8 @@ export const EquipmentRental = () => {
                 onClick={() => setSelectedServiceType(mode.id)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
                   selectedServiceType === mode.id
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-botanical-50 text-botanical-700 border-emerald-300'
+                    : 'bg-white text-ink-muted border-hairline hover:bg-canvas'
                 }`}
               >
                 {mode.label}
@@ -539,8 +539,8 @@ export const EquipmentRental = () => {
           </div>
 
           {/* Quick Category Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 border-t border-slate-100 pt-3">
-            <span className="text-xs font-bold text-slate-400 shrink-0 mr-1">Category:</span>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 border-t border-hairline pt-3">
+            <span className="text-xs font-bold text-ink-subtle shrink-0 mr-1">Category:</span>
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -548,8 +548,8 @@ export const EquipmentRental = () => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-botanical text-white shadow-xs'
+                    : 'bg-slate-100 text-ink-muted hover:bg-slate-200'
                 }`}
               >
                 {cat === 'ALL' ? 'All Equipment' : cat}
@@ -561,15 +561,15 @@ export const EquipmentRental = () => {
 
         {/* ─── 3. LIST NEW MACHINERY COLLAPSIBLE FORM ─── */}
         {showAddModal && (
-          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <div className="p-6 bg-white rounded-2xl border border-hairline shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-hairline pb-3">
+              <h3 className="text-sm font-bold text-botanical flex items-center gap-2">
                 <PlusCircle className="w-4 h-4 text-emerald-600" /> List Machinery for Rent
               </h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-ink-subtle hover:text-ink-muted"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -577,23 +577,23 @@ export const EquipmentRental = () => {
 
             <form onSubmit={handleCreateMachinery} className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-semibold">
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Equipment / Service Name</label>
+                <label className="block text-ink-muted font-bold mb-1">Equipment / Service Name</label>
                 <input
                   type="text"
                   value={newMachinery.name}
                   onChange={(e) => setNewMachinery({ ...newMachinery, name: e.target.value })}
                   placeholder="e.g. Kubota 45HP 4WD Tractor"
                   required
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs"
+                  className="w-full p-2.5 rounded-xl border border-hairline text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Category</label>
+                <label className="block text-ink-muted font-bold mb-1">Category</label>
                 <select
                   value={newMachinery.category}
                   onChange={(e) => setNewMachinery({ ...newMachinery, category: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-bold bg-white"
+                  className="w-full p-2.5 rounded-xl border border-hairline text-xs font-bold bg-white"
                 >
                   <option value="Tractor">Tractor</option>
                   <option value="Harvester">Harvester</option>
@@ -604,11 +604,11 @@ export const EquipmentRental = () => {
               </div>
 
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Location District</label>
+                <label className="block text-ink-muted font-bold mb-1">Location District</label>
                 <select
                   value={newMachinery.location}
                   onChange={(e) => setNewMachinery({ ...newMachinery, location: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-bold bg-white"
+                  className="w-full p-2.5 rounded-xl border border-hairline text-xs font-bold bg-white"
                 >
                   {locations.filter(l => l !== 'ALL').map(loc => (
                     <option key={loc} value={loc}>{loc}</option>
@@ -617,34 +617,34 @@ export const EquipmentRental = () => {
               </div>
 
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Daily Rate (Rs. / Day)</label>
+                <label className="block text-ink-muted font-bold mb-1">Daily Rate (Rs. / Day)</label>
                 <input
                   type="number"
                   value={newMachinery.dailyRateLkr}
                   onChange={(e) => setNewMachinery({ ...newMachinery, dailyRateLkr: Number(e.target.value) })}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-bold text-emerald-700"
+                  className="w-full p-2.5 rounded-xl border border-hairline text-xs font-bold text-botanical-600"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Available Period</label>
+                <label className="block text-ink-muted font-bold mb-1">Available Period</label>
                 <input
                   type="text"
                   value={newMachinery.availableFrom}
                   onChange={(e) => setNewMachinery({ ...newMachinery, availableFrom: e.target.value })}
                   placeholder="e.g. 25 Aug – 10 Sep"
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs"
+                  className="w-full p-2.5 rounded-xl border border-hairline text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Image URL</label>
+                <label className="block text-ink-muted font-bold mb-1">Image URL</label>
                 <input
                   type="url"
                   value={newMachinery.imageUrl}
                   onChange={(e) => setNewMachinery({ ...newMachinery, imageUrl: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs"
+                  className="w-full p-2.5 rounded-xl border border-hairline text-xs"
                 />
               </div>
 
@@ -652,7 +652,7 @@ export const EquipmentRental = () => {
                 <button
                   type="submit"
                   disabled={processingBooking}
-                  className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {processingBooking ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlusCircle className="w-4 h-4" />}
                   <span>Publish Rental Listing</span>
@@ -666,16 +666,16 @@ export const EquipmentRental = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-botanical">
                 Available Equipment &amp; Services ({filteredEquipment.length} units)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 {selectedLocation === 'ALL' ? 'Across all districts' : `In ${selectedLocation} district`} • {selectedCategory === 'ALL' ? 'All machinery' : selectedCategory} • {selectedServiceType === 'ALL' ? 'All Service Types' : selectedServiceType.replace(/_/g, ' ')}
               </p>
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-slate-500">
-              <span className="flex items-center gap-1 font-semibold text-emerald-800">
+            <div className="flex items-center gap-3 text-xs text-ink-muted">
+              <span className="flex items-center gap-1 font-semibold text-botanical-700">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Verified Machinery
               </span>
               <span>•</span>
@@ -686,18 +686,18 @@ export const EquipmentRental = () => {
           </div>
 
           {loading ? (
-            <div className="py-16 text-center text-slate-400 space-y-2 bg-white rounded-2xl border border-slate-200">
+            <div className="py-16 text-center text-ink-subtle space-y-2 bg-white rounded-2xl border border-hairline">
               <Loader2 className="w-6 h-6 animate-spin mx-auto text-emerald-600" />
               <p className="text-xs font-semibold">Loading available machinery...</p>
             </div>
           ) : filteredEquipment.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
+            <div className="text-center py-16 bg-white rounded-2xl border border-hairline space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-slate-100 text-ink-muted flex items-center justify-center mx-auto">
                 <Truck className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-slate-800">No equipment or driver services found</h3>
-                <p className="text-xs text-slate-500">Try choosing another district or clearing your search filters.</p>
+                <h3 className="text-sm font-bold text-ink">No equipment or driver services found</h3>
+                <p className="text-xs text-ink-muted">Try choosing another district or clearing your search filters.</p>
               </div>
               <button
                 type="button"
@@ -721,7 +721,7 @@ export const EquipmentRental = () => {
                 return (
                   <div
                     key={item.id}
-                    className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between"
+                    className="bg-white border border-hairline rounded-2xl overflow-hidden shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between"
                   >
                     <div>
                       {/* Image Area */}
@@ -737,21 +737,21 @@ export const EquipmentRental = () => {
                         
                         {/* Service Type Pill Badge */}
                         <div className="absolute top-3 left-3 flex flex-col gap-1">
-                          <span className="px-2.5 py-1 bg-white/95 backdrop-blur-sm text-slate-800 text-[10px] font-bold rounded-full border border-slate-200 shadow-xs">
+                          <span className="px-2.5 py-1 bg-white/95 backdrop-blur-sm text-ink text-[10px] font-bold rounded-full border border-hairline shadow-xs">
                             {item.category}
                           </span>
                           <span className={`px-2 py-0.5 text-[9px] font-bold rounded-full border shadow-xs ${
                             isDriverOnly
                               ? 'bg-sky-50 text-sky-800 border-sky-200'
                               : hasDriver
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : 'bg-slate-50 text-slate-700 border-slate-200'
+                              ? 'bg-botanical-50 text-botanical-700 border-botanical-200'
+                              : 'bg-canvas text-slate-700 border-hairline'
                           }`}>
                             {isDriverOnly ? 'Driver Service Only' : hasDriver ? 'Driver Option Available' : 'Equipment Only (No Driver)'}
                           </span>
                         </div>
 
-                        <div className="absolute top-3 right-3 px-2 py-0.5 bg-white/95 backdrop-blur-sm text-slate-900 text-xs font-bold rounded-full flex items-center gap-1 shadow-xs border border-slate-200">
+                        <div className="absolute top-3 right-3 px-2 py-0.5 bg-white/95 backdrop-blur-sm text-botanical text-xs font-bold rounded-full flex items-center gap-1 shadow-xs border border-hairline">
                           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {item.rating || 4.9}
                         </div>
                       </div>
@@ -760,43 +760,43 @@ export const EquipmentRental = () => {
                       <div className="p-5 space-y-3">
                         <div className="space-y-1">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-emerald-800 flex items-center gap-1">
+                            <span className="font-bold text-botanical-700 flex items-center gap-1">
                               <MapPin className="w-3.5 h-3.5 text-emerald-600" /> {item.location}
                             </span>
-                            <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                            <span className="text-[11px] font-medium text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded border border-botanical-200">
                               {item.availabilityStatus || 'Available'}
                             </span>
                           </div>
 
-                          <h3 className="font-bold text-slate-900 text-sm leading-snug">{item.name}</h3>
-                          <p className="text-xs text-slate-500 line-clamp-2">{item.description}</p>
+                          <h3 className="font-bold text-botanical text-sm leading-snug">{item.name}</h3>
+                          <p className="text-xs text-ink-muted line-clamp-2">{item.description}</p>
                         </div>
 
                         {/* Provider / Driver Info Strip */}
-                        <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] space-y-1">
+                        <div className="p-2.5 bg-canvas rounded-xl border border-hairline text-[11px] space-y-1">
                           <div className="flex justify-between items-center">
-                            <span className="text-slate-500">Fleet Hub:</span>
-                            <span className="font-semibold text-slate-800">{item.ownerName}</span>
+                            <span className="text-ink-muted">Fleet Hub:</span>
+                            <span className="font-semibold text-ink">{item.ownerName}</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="text-slate-500">Assigned Operator:</span>
-                            <span className="font-semibold text-emerald-800">{item.assignedDriver || 'Driver included on request'}</span>
+                            <span className="text-ink-muted">Assigned Operator:</span>
+                            <span className="font-semibold text-botanical-700">{item.assignedDriver || 'Driver included on request'}</span>
                           </div>
                         </div>
 
-                        <div className="pt-1 flex flex-wrap gap-1.5 text-[10px] font-semibold text-slate-600">
+                        <div className="pt-1 flex flex-wrap gap-1.5 text-[10px] font-semibold text-ink-muted">
                           {hasDriver ? (
-                            <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded bg-botanical-50 text-botanical-700 border border-botanical-200 flex items-center gap-1">
                               <UserCheck className="w-3 h-3 text-emerald-600" /> Certified Driver
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded bg-slate-50 text-slate-600 border border-slate-200 flex items-center gap-1">
-                              <User className="w-3 h-3 text-slate-400" /> Self-Operated
+                            <span className="px-2 py-0.5 rounded bg-canvas text-ink-muted border border-hairline flex items-center gap-1">
+                              <User className="w-3 h-3 text-ink-subtle" /> Self-Operated
                             </span>
                           )}
                           {!isDriverOnly && (
-                            <span className="px-2 py-0.5 rounded bg-slate-50 border border-slate-200 flex items-center gap-1">
-                              <Navigation className="w-3 h-3 text-slate-500" /> Flatbed Transport
+                            <span className="px-2 py-0.5 rounded bg-canvas border border-hairline flex items-center gap-1">
+                              <Navigation className="w-3 h-3 text-ink-muted" /> Flatbed Transport
                             </span>
                           )}
                         </div>
@@ -805,13 +805,13 @@ export const EquipmentRental = () => {
 
                     {/* Card Footer */}
                     <div className="p-5 pt-0">
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-hairline flex items-center justify-between gap-2">
                         <div>
-                          <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                          <span className="text-[10px] font-bold uppercase text-ink-subtle block">
                             {isDriverOnly ? 'Operator Daily Fee' : 'Daily Base Rate'}
                           </span>
-                          <span className="text-lg font-bold text-slate-900">
-                            Rs. {Number(isDriverOnly ? item.driverDailyRateLkr : item.dailyRateLkr).toLocaleString()} <span className="text-xs text-slate-500 font-normal">/ day</span>
+                          <span className="text-lg font-bold text-botanical">
+                            Rs. {Number(isDriverOnly ? item.driverDailyRateLkr : item.dailyRateLkr).toLocaleString()} <span className="text-xs text-ink-muted font-normal">/ day</span>
                           </span>
                         </div>
 
@@ -819,14 +819,14 @@ export const EquipmentRental = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedDetailsItem(item)}
-                            className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition cursor-pointer"
+                            className="px-3 py-2 bg-canvas hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-hairline transition cursor-pointer"
                           >
                             Details
                           </button>
                           <button
                             type="button"
                             onClick={() => startBookingFlow(item)}
-                            className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer"
+                            className="px-3.5 py-2 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer"
                           >
                             Book Service
                           </button>
@@ -841,23 +841,23 @@ export const EquipmentRental = () => {
         </div>
 
         {/* ─── 5. MY RENTAL & DRIVER RESERVATIONS TABLE ─── */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="bg-white rounded-2xl border border-hairline p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-hairline pb-3">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">My Machinery &amp; Driver Bookings</h3>
-              <p className="text-xs text-slate-500">History of rented machinery, harvesters, and assigned drivers</p>
+              <h3 className="text-sm font-bold text-botanical">My Machinery &amp; Driver Bookings</h3>
+              <p className="text-xs text-ink-muted">History of rented machinery, harvesters, and assigned drivers</p>
             </div>
-            <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+            <span className="text-xs font-bold text-botanical-700 bg-botanical-50 px-2.5 py-1 rounded-full border border-botanical-200">
               {bookings.length} Bookings
             </span>
           </div>
 
           {bookings.length === 0 ? (
-            <p className="text-xs text-slate-400 py-4 text-center">No active machinery or driver bookings recorded yet.</p>
+            <p className="text-xs text-ink-subtle py-4 text-center">No active machinery or driver bookings recorded yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-50 text-slate-500 uppercase font-bold text-[10px]">
+                <thead className="bg-canvas text-ink-muted uppercase font-bold text-[10px]">
                   <tr>
                     <th className="p-3">Booking ID</th>
                     <th className="p-3">Machinery / Service</th>
@@ -869,22 +869,22 @@ export const EquipmentRental = () => {
                     <th className="p-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                <tbody className="divide-y divide-hairline font-medium text-slate-700">
                   {bookings.map((b) => (
                     <tr key={b.id} className="hover:bg-slate-50/70">
-                      <td className="p-3 font-mono font-bold text-slate-900">{b.refId || `#RENT-${b.id}`}</td>
-                      <td className="p-3 font-bold text-slate-900">{b.equipmentName}</td>
+                      <td className="p-3 font-mono font-bold text-botanical">{b.refId || `#RENT-${b.id}`}</td>
+                      <td className="p-3 font-bold text-botanical">{b.equipmentName}</td>
                       <td className="p-3">
                         <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">
                           {b.serviceTypeLabel || 'Equipment + Driver'}
                         </span>
                       </td>
-                      <td className="p-3 font-semibold text-emerald-800">{b.driverName || 'Operator Included'}</td>
-                      <td className="p-3 text-slate-600">{b.location}</td>
+                      <td className="p-3 font-semibold text-botanical-700">{b.driverName || 'Operator Included'}</td>
+                      <td className="p-3 text-ink-muted">{b.location}</td>
                       <td className="p-3">{b.startDate} → {b.endDate}</td>
-                      <td className="p-3 font-bold text-slate-900">Rs. {Number(b.totalCost).toLocaleString()}</td>
+                      <td className="p-3 font-bold text-botanical">Rs. {Number(b.totalCost).toLocaleString()}</td>
                       <td className="p-3">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-botanical-50 text-botanical-700 border border-botanical-200">
                           {b.status}
                         </span>
                       </td>
@@ -906,16 +906,16 @@ export const EquipmentRental = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="bg-white rounded-2xl shadow-xl max-w-lg w-full border border-slate-200 p-6 space-y-5 relative max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-2xl shadow-xl max-w-lg w-full border border-hairline p-6 space-y-5 relative max-h-[90vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-base font-bold text-slate-900">
+              <div className="flex items-center justify-between border-b border-hairline pb-3">
+                <h3 className="text-base font-bold text-botanical">
                   Service Details &amp; Specifications
                 </h3>
                 <button
                   type="button"
                   onClick={() => setSelectedDetailsItem(null)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                  className="p-1 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -931,40 +931,40 @@ export const EquipmentRental = () => {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-xs font-bold text-botanical-700 bg-botanical-50 px-2 py-0.5 rounded border border-botanical-200">
                     {selectedDetailsItem.category}
                   </span>
                   <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {selectedDetailsItem.rating || 4.9} Rating
                   </span>
                 </div>
-                <h4 className="text-lg font-bold text-slate-900">{selectedDetailsItem.name}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{selectedDetailsItem.description}</p>
+                <h4 className="text-lg font-bold text-botanical">{selectedDetailsItem.name}</h4>
+                <p className="text-xs text-ink-muted leading-relaxed">{selectedDetailsItem.description}</p>
               </div>
 
               {/* Service & Operator Inclusions */}
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
+              <div className="p-3.5 bg-canvas rounded-xl border border-hairline text-xs space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Service Type:</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-ink-muted">Service Type:</span>
+                  <span className="font-bold text-botanical">
                     {selectedDetailsItem.serviceType === 'DRIVER_ONLY' ? 'Driver Service Only' : selectedDetailsItem.operatorAvailable ? 'Equipment + Driver Option' : 'Equipment Only'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Assigned Driver:</span>
-                  <span className="font-bold text-emerald-800">{selectedDetailsItem.assignedDriver || 'Driver optional'}</span>
+                  <span className="text-ink-muted">Assigned Driver:</span>
+                  <span className="font-bold text-botanical-700">{selectedDetailsItem.assignedDriver || 'Driver optional'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Fleet Hub / Owner:</span>
-                  <span className="font-bold text-slate-800">{selectedDetailsItem.ownerName}</span>
+                  <span className="text-ink-muted">Fleet Hub / Owner:</span>
+                  <span className="font-bold text-ink">{selectedDetailsItem.ownerName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Service District:</span>
-                  <span className="font-bold text-slate-800">{selectedDetailsItem.location}</span>
+                  <span className="text-ink-muted">Service District:</span>
+                  <span className="font-bold text-ink">{selectedDetailsItem.location}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Daily Base Rate:</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-ink-muted">Daily Base Rate:</span>
+                  <span className="font-bold text-botanical">
                     Rs. {Number(selectedDetailsItem.serviceType === 'DRIVER_ONLY' ? selectedDetailsItem.driverDailyRateLkr : selectedDetailsItem.dailyRateLkr).toLocaleString()} / day
                   </span>
                 </div>
@@ -985,7 +985,7 @@ export const EquipmentRental = () => {
                     setSelectedDetailsItem(null);
                     startBookingFlow(item);
                   }}
-                  className="w-1/2 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition"
+                  className="w-1/2 py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition"
                 >
                   Book Service
                 </button>
@@ -1006,19 +1006,19 @@ export const EquipmentRental = () => {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="bg-white rounded-2xl shadow-xl max-w-lg w-full border border-slate-200 p-6 space-y-5 relative max-h-[90vh] overflow-y-auto"
+                className="bg-white rounded-2xl shadow-xl max-w-lg w-full border border-hairline p-6 space-y-5 relative max-h-[90vh] overflow-y-auto"
               >
                 
                 {/* Modal Header */}
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center justify-between border-b border-hairline pb-3">
                   <div className="space-y-0.5">
-                    <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <h3 className="text-base font-bold text-botanical flex items-center gap-2">
                       <Truck className="w-4 h-4 text-emerald-600" />
                       {bookingStep === 'CONFIGURE' && '1. Configure Service & Duration'}
                       {bookingStep === 'REVIEW' && '2. Review & Confirm Booking'}
                       {bookingStep === 'CONFIRMED' && 'Booking Confirmed!'}
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-ink-muted">
                       {bookingEquipment.name} ({bookingEquipment.location})
                     </p>
                   </div>
@@ -1028,7 +1028,7 @@ export const EquipmentRental = () => {
                       setBookingEquipment(null);
                       setBookingStep('CONFIGURE');
                     }}
-                    className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                    className="p-1 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-slate-100"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1049,12 +1049,12 @@ export const EquipmentRental = () => {
                             onClick={() => setServiceOption('WITH_DRIVER')}
                             className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                               serviceOption === 'WITH_DRIVER'
-                                ? 'bg-emerald-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600'
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                ? 'bg-botanical-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600'
+                                : 'bg-white border-hairline text-slate-700 hover:bg-canvas'
                             }`}
                           >
                             <span className="font-bold block text-xs">Equipment + Driver</span>
-                            <span className="text-[10px] text-slate-500">Includes licensed operator</span>
+                            <span className="text-[10px] text-ink-muted">Includes licensed operator</span>
                           </button>
 
                           <button
@@ -1062,12 +1062,12 @@ export const EquipmentRental = () => {
                             onClick={() => setServiceOption('WITHOUT_DRIVER')}
                             className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                               serviceOption === 'WITHOUT_DRIVER'
-                                ? 'bg-emerald-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600'
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                ? 'bg-botanical-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600'
+                                : 'bg-white border-hairline text-slate-700 hover:bg-canvas'
                             }`}
                           >
                             <span className="font-bold block text-xs">Equipment Only</span>
-                            <span className="text-[10px] text-slate-500">Self-operated machinery</span>
+                            <span className="text-[10px] text-ink-muted">Self-operated machinery</span>
                           </button>
                         </div>
                       </div>
@@ -1075,15 +1075,15 @@ export const EquipmentRental = () => {
 
                     {/* Assigned Driver Badge */}
                     {serviceOption !== 'WITHOUT_DRIVER' && bookingEquipment.assignedDriver && (
-                      <div className="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200 text-xs flex items-center justify-between">
+                      <div className="p-3 bg-emerald-50/70 rounded-xl border border-botanical-200 text-xs flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <UserCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                          <UserCheck className="w-4 h-4 text-botanical-600 shrink-0" />
                           <div>
                             <span className="font-bold text-emerald-900 block">Assigned Driver / Operator:</span>
-                            <span className="text-[11px] text-emerald-800">{bookingEquipment.assignedDriver}</span>
+                            <span className="text-[11px] text-botanical-700">{bookingEquipment.assignedDriver}</span>
                           </div>
                         </div>
-                        <span className="text-[10px] font-bold text-emerald-800 bg-white px-2 py-0.5 rounded border border-emerald-200 shrink-0">
+                        <span className="text-[10px] font-bold text-botanical-700 bg-white px-2 py-0.5 rounded border border-botanical-200 shrink-0">
                           +Rs. {bookingEquipment.driverDailyRateLkr || OPERATOR_DAILY_RATE}/day
                         </span>
                       </div>
@@ -1097,22 +1097,22 @@ export const EquipmentRental = () => {
                       
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="block font-semibold text-slate-600 mb-1">Start Date</label>
+                          <label className="block font-semibold text-ink-muted mb-1">Start Date</label>
                           <input
                             type="date"
                             value={startDate}
                             onChange={(e) => setStartDate(e.target.value)}
-                            className="w-full p-2.5 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs"
+                            className="w-full p-2.5 rounded-xl border border-hairline font-semibold text-ink text-xs"
                           />
                         </div>
 
                         <div>
-                          <label className="block font-semibold text-slate-600 mb-1">End Date</label>
+                          <label className="block font-semibold text-ink-muted mb-1">End Date</label>
                           <input
                             type="date"
                             value={endDate}
                             onChange={(e) => setEndDate(e.target.value)}
-                            className="w-full p-2.5 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs"
+                            className="w-full p-2.5 rounded-xl border border-hairline font-semibold text-ink text-xs"
                           />
                         </div>
                       </div>
@@ -1131,8 +1131,8 @@ export const EquipmentRental = () => {
                             onClick={() => handlePresetDays(p.days)}
                             className={`py-1.5 rounded-lg border font-bold text-center transition cursor-pointer ${
                               totalDays === p.days
-                                ? 'bg-emerald-700 text-white border-emerald-700'
-                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                                ? 'bg-botanical text-white border-emerald-700'
+                                : 'bg-canvas text-slate-700 border-hairline hover:bg-slate-100'
                             }`}
                           >
                             {p.label}
@@ -1143,12 +1143,12 @@ export const EquipmentRental = () => {
 
                     {/* Delivery Slider */}
                     {serviceOption !== 'DRIVER_ONLY' && (
-                      <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                      <div className="p-3.5 bg-canvas rounded-xl border border-hairline space-y-2">
                         <div className="flex justify-between items-center text-xs">
-                          <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                          <span className="font-bold text-botanical flex items-center gap-1.5">
                             <Navigation className="w-4 h-4 text-emerald-600" /> Flatbed Transport Distance:
                           </span>
-                          <span className="font-bold text-emerald-800">
+                          <span className="font-bold text-botanical-700">
                             {deliveryDistanceKm} km ({deliveryDistanceKm === 0 ? 'Self Pickup' : `Rs. ${costCalc.deliveryCost.toLocaleString()}`})
                           </span>
                         </div>
@@ -1161,7 +1161,7 @@ export const EquipmentRental = () => {
                           onChange={(e) => setDeliveryDistanceKm(parseInt(e.target.value, 10))}
                           className="w-full accent-emerald-700 cursor-pointer"
                         />
-                        <div className="flex justify-between text-[10px] text-slate-400 font-semibold">
+                        <div className="flex justify-between text-[10px] text-ink-subtle font-semibold">
                           <span>0 km (Pickup)</span>
                           <span>30 km</span>
                           <span>60 km (Farm Direct)</span>
@@ -1171,12 +1171,12 @@ export const EquipmentRental = () => {
 
                     {/* Damage Waiver */}
                     {serviceOption !== 'DRIVER_ONLY' && (
-                      <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+                      <div className="p-3 bg-canvas rounded-xl border border-hairline flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Shield className="w-4 h-4 text-emerald-600" />
                           <div>
-                            <span className="text-xs font-bold text-slate-900 block">Damage Protection Waiver</span>
-                            <span className="text-[10px] text-slate-500">+Rs. {DAMAGE_WAIVER_DAILY_RATE.toLocaleString()} / day (Zero breakdown liability)</span>
+                            <span className="text-xs font-bold text-botanical block">Damage Protection Waiver</span>
+                            <span className="text-[10px] text-ink-muted">+Rs. {DAMAGE_WAIVER_DAILY_RATE.toLocaleString()} / day (Zero breakdown liability)</span>
                           </div>
                         </div>
                         <input
@@ -1199,7 +1199,7 @@ export const EquipmentRental = () => {
                       <button
                         type="button"
                         onClick={() => setBookingStep('REVIEW')}
-                        className="w-1/2 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5"
+                        className="w-1/2 py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5"
                       >
                         <span>Review Booking</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1211,76 +1211,76 @@ export const EquipmentRental = () => {
                 {/* ── STEP 2: BOOKING REVIEW ── */}
                 {bookingStep === 'REVIEW' && (
                   <div className="space-y-4">
-                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
-                      <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">Booking Summary</h4>
+                    <div className="p-4 bg-canvas rounded-xl border border-hairline space-y-2 text-xs">
+                      <h4 className="font-bold text-botanical text-xs uppercase tracking-wider">Booking Summary</h4>
                       <div className="space-y-1 text-slate-700">
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Service:</span>
-                          <span className="font-bold text-slate-900">
+                          <span className="text-ink-muted">Service:</span>
+                          <span className="font-bold text-botanical">
                             {serviceOption === 'DRIVER_ONLY' ? 'Driver Service Only' : serviceOption === 'WITH_DRIVER' ? 'Equipment + Certified Driver' : 'Equipment Only'}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Machinery:</span>
-                          <span className="font-bold text-slate-900">{bookingEquipment.name}</span>
+                          <span className="text-ink-muted">Machinery:</span>
+                          <span className="font-bold text-botanical">{bookingEquipment.name}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Assigned Driver:</span>
-                          <span className="font-bold text-emerald-800">
+                          <span className="text-ink-muted">Assigned Driver:</span>
+                          <span className="font-bold text-botanical-700">
                             {serviceOption !== 'WITHOUT_DRIVER' ? bookingEquipment.assignedDriver : 'None (Self-Operated)'}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Period:</span>
+                          <span className="text-ink-muted">Period:</span>
                           <span>{startDate} → {endDate} ({totalDays} Days)</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Service Location:</span>
+                          <span className="text-ink-muted">Service Location:</span>
                           <span>{bookingEquipment.location} District</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Cost Breakdown */}
-                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+                    <div className="p-4 bg-canvas rounded-xl border border-hairline space-y-1.5 text-xs">
                       {serviceOption !== 'DRIVER_ONLY' && (
-                        <div className="flex justify-between text-slate-600">
+                        <div className="flex justify-between text-ink-muted">
                           <span>Base Machinery ({totalDays} Days @ Rs. {bookingEquipment.dailyRateLkr.toLocaleString()}):</span>
                           <span>Rs. {costCalc.baseRental.toLocaleString()}</span>
                         </div>
                       )}
 
                       {costCalc.discountPct > 0 && (
-                        <div className="flex justify-between text-emerald-700 font-bold">
+                        <div className="flex justify-between text-botanical-600 font-bold">
                           <span>Duration Savings ({costCalc.discountPct}% Discount):</span>
                           <span>- Rs. {costCalc.discountAmount.toLocaleString()}</span>
                         </div>
                       )}
 
                       {serviceOption !== 'WITHOUT_DRIVER' && (
-                        <div className="flex justify-between text-slate-600">
+                        <div className="flex justify-between text-ink-muted">
                           <span>Certified Driver Fee ({totalDays} Days):</span>
                           <span>+ Rs. {costCalc.operatorCost.toLocaleString()}</span>
                         </div>
                       )}
 
                       {deliveryDistanceKm > 0 && serviceOption !== 'DRIVER_ONLY' && (
-                        <div className="flex justify-between text-slate-600">
+                        <div className="flex justify-between text-ink-muted">
                           <span>Flatbed Transport ({deliveryDistanceKm} km):</span>
                           <span>+ Rs. {costCalc.deliveryCost.toLocaleString()}</span>
                         </div>
                       )}
 
                       {includeDamageWaiver && serviceOption !== 'DRIVER_ONLY' && (
-                        <div className="flex justify-between text-slate-600">
+                        <div className="flex justify-between text-ink-muted">
                           <span>Damage Protection Waiver:</span>
                           <span>+ Rs. {costCalc.damageWaiverCost.toLocaleString()}</span>
                         </div>
                       )}
 
-                      <div className="pt-2 border-t border-slate-200 flex justify-between items-baseline font-bold">
-                        <span className="text-slate-900 text-sm">Guaranteed Total:</span>
-                        <span className="text-xl text-emerald-800">
+                      <div className="pt-2 border-t border-hairline flex justify-between items-baseline font-bold">
+                        <span className="text-botanical text-sm">Guaranteed Total:</span>
+                        <span className="text-xl text-botanical-700">
                           Rs. {costCalc.finalTotal.toLocaleString()}
                         </span>
                       </div>
@@ -1298,7 +1298,7 @@ export const EquipmentRental = () => {
                         type="button"
                         onClick={handleConfirmBooking}
                         disabled={processingBooking}
-                        className="w-1/2 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        className="w-1/2 py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 disabled:opacity-50"
                       >
                         {processingBooking ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm Booking'}
                       </button>
@@ -1309,33 +1309,33 @@ export const EquipmentRental = () => {
                 {/* ── STEP 3: BOOKING CONFIRMED ── */}
                 {bookingStep === 'CONFIRMED' && bookingConfirmationData && (
                   <div className="space-y-4 text-center py-2">
-                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-full bg-botanical-50 text-botanical-600 border border-botanical-200 flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
 
                     <div className="space-y-1">
-                      <h4 className="text-base font-bold text-slate-900">Booking Confirmed!</h4>
-                      <p className="text-xs text-slate-500">
-                        Reference ID: <strong className="text-slate-800">{bookingConfirmationData.refId}</strong>
+                      <h4 className="text-base font-bold text-botanical">Booking Confirmed!</h4>
+                      <p className="text-xs text-ink-muted">
+                        Reference ID: <strong className="text-ink">{bookingConfirmationData.refId}</strong>
                       </p>
                     </div>
 
-                    <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-left text-xs space-y-1 text-slate-700">
+                    <div className="p-3.5 bg-canvas rounded-xl border border-hairline text-left text-xs space-y-1 text-slate-700">
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Service:</span>
-                        <span className="font-bold text-slate-900">{bookingConfirmationData.serviceTypeLabel}</span>
+                        <span className="text-ink-muted">Service:</span>
+                        <span className="font-bold text-botanical">{bookingConfirmationData.serviceTypeLabel}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Driver:</span>
-                        <span className="font-bold text-emerald-800">{bookingConfirmationData.driverName}</span>
+                        <span className="text-ink-muted">Driver:</span>
+                        <span className="font-bold text-botanical-700">{bookingConfirmationData.driverName}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Dates:</span>
+                        <span className="text-ink-muted">Dates:</span>
                         <span>{bookingConfirmationData.startDate} → {bookingConfirmationData.endDate}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Total Paid:</span>
-                        <span className="font-bold text-slate-900">Rs. {bookingConfirmationData.totalCost.toLocaleString()}</span>
+                        <span className="text-ink-muted">Total Paid:</span>
+                        <span className="font-bold text-botanical">Rs. {bookingConfirmationData.totalCost.toLocaleString()}</span>
                       </div>
                     </div>
 
@@ -1345,7 +1345,7 @@ export const EquipmentRental = () => {
                         setBookingEquipment(null);
                         setBookingStep('CONFIGURE');
                       }}
-                      className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition"
+                      className="w-full py-2.5 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition"
                     >
                       Back to Equipment &amp; Services
                     </button>

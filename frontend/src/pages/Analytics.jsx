@@ -586,13 +586,13 @@ export const Analytics = () => {
         <div className="w-14 h-14 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center border border-red-200">
           <AlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900">Unable to load analytics.</h2>
-        <p className="text-sm text-slate-500 max-w-md mx-auto">
+        <h2 className="text-2xl font-bold text-botanical">Unable to load analytics.</h2>
+        <p className="text-sm text-ink-muted max-w-md mx-auto">
           We encountered an issue retrieving real-time agricultural telemetry. Please check your network connection and try again.
         </p>
         <button
           onClick={loadData}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow-sm transition"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical-600 text-white text-sm font-semibold shadow-sm transition"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Try Again</span>
@@ -602,30 +602,30 @@ export const Analytics = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-slate-900 animate-fade-in font-sans">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-botanical animate-fade-in font-sans">
       {/* ==================================================================== */}
       {/* 5. HEADER                                                            */}
       {/* ==================================================================== */}
-      <header className="relative bg-gradient-to-br from-white via-emerald-50/20 to-slate-50/60 rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden">
+      <header className="relative bg-gradient-to-br from-white via-emerald-50/20 to-slate-50/60 rounded-2xl border border-hairline p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-100/35 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
 
         <div className="space-y-2 relative z-10">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50/90 text-emerald-800 border border-emerald-200/90 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50/90 text-botanical-700 border border-emerald-200/90 shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <BarChart2 className="w-3.5 h-3.5 text-emerald-700" />
+              <BarChart2 className="w-3.5 h-3.5 text-botanical-600" />
               <span>National Agrarian Telemetry</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shadow-2xs">
-              <Clock className="w-3 h-3 text-slate-400" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-ink-muted border border-hairline shadow-2xs">
+              <Clock className="w-3 h-3 text-ink-subtle" />
               <span>Yala 2026 Active Season</span>
             </span>
           </div>
 
-          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-botanical tracking-tight">
             Analytics &amp; Market Intelligence
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-ink-muted font-medium max-w-2xl leading-relaxed">
             Real-time farmgate commodity rates, direct escrow benchmark spreads, and supply performance across Sri Lankan agricultural zones.
           </p>
         </div>
@@ -634,18 +634,18 @@ export const Analytics = () => {
         <div className="flex items-center gap-2.5 self-start md:self-auto relative z-10 shrink-0">
           <button
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs active:scale-95 transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-hairline bg-white hover:bg-canvas hover:border-slate-300 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs active:scale-95 transition-all"
             title="Download analytics data in CSV format"
           >
-            <Download className="w-3.5 h-3.5 text-slate-500" />
+            <Download className="w-3.5 h-3.5 text-ink-muted" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs active:scale-95 transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-hairline bg-white hover:bg-canvas hover:border-slate-300 text-slate-700 text-xs font-semibold shadow-2xs hover:shadow-xs active:scale-95 transition-all"
             title="Print analytics report"
           >
-            <Printer className="w-3.5 h-3.5 text-slate-500" />
+            <Printer className="w-3.5 h-3.5 text-ink-muted" />
             <span>Print Report</span>
           </button>
         </div>
@@ -654,15 +654,15 @@ export const Analytics = () => {
       {/* ==================================================================== */}
       {/* 6. FILTERS (Desktop Bar & Mobile Controls)                           */}
       {/* ==================================================================== */}
-      <section aria-label="Analytics Filters" className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+      <section aria-label="Analytics Filters" className="bg-white rounded-2xl border border-hairline p-4 shadow-2xs">
         {/* Mobile Filter Toggle */}
         <div className="flex sm:hidden items-center justify-between">
           <span className="text-xs font-bold text-slate-700">Filter Telemetry</span>
           <button
             onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-hairline text-xs font-semibold text-slate-700 bg-canvas"
           >
-            <Filter className="w-3.5 h-3.5 text-slate-500" />
+            <Filter className="w-3.5 h-3.5 text-ink-muted" />
             <span>{mobileFilterOpen ? 'Close Filters' : 'Adjust Filters'}</span>
           </button>
         </div>
@@ -670,7 +670,7 @@ export const Analytics = () => {
         {/* Filters Container */}
         <div className={`${mobileFilterOpen ? 'block' : 'hidden'} sm:flex flex-wrap items-center justify-between gap-4 mt-3 sm:mt-0`}>
           {/* Time Range Selector */}
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100/80 rounded-xl border border-slate-200/80">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100/80 rounded-xl border border-hairline">
             {[
               { key: '7D', label: '7 Days' },
               { key: '30D', label: '30 Days' },
@@ -683,8 +683,8 @@ export const Analytics = () => {
                 onClick={() => handleFilterChange(setTimeRange, t.key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   timeRange === t.key
-                    ? 'bg-white text-emerald-950 shadow-xs border border-slate-200/90 font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-emerald-950 shadow-xs border border-hairline font-bold'
+                    : 'text-ink-muted hover:text-botanical'
                 }`}
               >
                 {t.label}
@@ -695,12 +695,12 @@ export const Analytics = () => {
           {/* Category & Region Dropdowns */}
           <div className="flex flex-wrap items-center gap-3 pt-2 sm:pt-0">
             {/* Category Filter */}
-            <div className="flex items-center gap-1.5 text-xs text-slate-600">
-              <span className="text-slate-400 font-bold uppercase text-[10px] tracking-wider">Category:</span>
+            <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+              <span className="text-ink-subtle font-bold uppercase text-[10px] tracking-wider">Category:</span>
               <select
                 value={selectedCategory}
                 onChange={(e) => handleFilterChange(setSelectedCategory, e.target.value)}
-                className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all shadow-2xs"
+                className="bg-canvas border border-hairline rounded-xl px-3 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all shadow-2xs"
               >
                 <option value="ALL">All Categories</option>
                 <option value="Vegetables">Vegetables</option>
@@ -710,12 +710,12 @@ export const Analytics = () => {
             </div>
 
             {/* Region Filter */}
-            <div className="flex items-center gap-1.5 text-xs text-slate-600">
-              <span className="text-slate-400 font-bold uppercase text-[10px] tracking-wider">Region:</span>
+            <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+              <span className="text-ink-subtle font-bold uppercase text-[10px] tracking-wider">Region:</span>
               <select
                 value={selectedRegion}
                 onChange={(e) => handleFilterChange(setSelectedRegion, e.target.value)}
-                className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all shadow-2xs"
+                className="bg-canvas border border-hairline rounded-xl px-3 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all shadow-2xs"
               >
                 <option value="ALL">All Sri Lanka</option>
                 <option value="Central Province">Central Province</option>
@@ -732,7 +732,7 @@ export const Analytics = () => {
                   setSelectedCategory('ALL');
                   setSelectedRegion('ALL');
                 }}
-                className="text-xs text-emerald-800 hover:text-emerald-950 font-bold underline ml-1 cursor-pointer"
+                className="text-xs text-botanical-700 hover:text-emerald-950 font-bold underline ml-1 cursor-pointer"
               >
                 Reset
               </button>
@@ -752,29 +752,29 @@ export const Analytics = () => {
             return (
               <div
                 key={idx}
-                className="agri-card bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs hover:shadow-xs hover:border-emerald-300 transition-all flex flex-col justify-between space-y-4 group"
+                className="agri-card bg-white rounded-2xl border border-hairline p-5 shadow-2xs hover:shadow-xs hover:border-emerald-300 transition-all flex flex-col justify-between space-y-4 group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
                     {kpi.label}
                   </span>
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-botanical-50 text-botanical-600 border border-emerald-100 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <IconComponent className="w-5 h-5" />
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-botanical tracking-tight">
                     {kpi.value}
                   </h3>
-                  <p className="text-xs text-slate-500 font-medium mt-1">
+                  <p className="text-xs text-ink-muted font-medium mt-1">
                     {kpi.subtext}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs">
-                    {kpi.isUp ? <TrendingUp className="w-3.5 h-3.5 text-emerald-600" /> : <Activity className="w-3.5 h-3.5 text-slate-500" />}
+                <div className="pt-3 border-t border-hairline flex items-center gap-1.5 text-xs font-semibold text-botanical-700">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-botanical-50 text-botanical-700 border border-emerald-200/80 shadow-2xs">
+                    {kpi.isUp ? <TrendingUp className="w-3.5 h-3.5 text-emerald-600" /> : <Activity className="w-3.5 h-3.5 text-ink-muted" />}
                     <span>{kpi.trend}</span>
                   </span>
                 </div>
@@ -789,13 +789,13 @@ export const Analytics = () => {
       {/* ==================================================================== */}
       {filteredCommodities.length === 0 ? (
         /* EMPTY STATE */
-        <div className="agri-card bg-white rounded-2xl border border-slate-200/90 p-12 text-center space-y-4 shadow-2xs">
-          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+        <div className="agri-card bg-white rounded-2xl border border-hairline p-12 text-center space-y-4 shadow-2xs">
+          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-ink-subtle flex items-center justify-center mx-auto">
             <Info className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h3 className="font-display font-bold text-lg text-slate-900">No telemetry available for selected filter</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto font-medium">
+            <h3 className="font-display font-bold text-lg text-botanical">No telemetry available for selected filter</h3>
+            <p className="text-xs text-ink-muted max-w-sm mx-auto font-medium">
               Try adjusting your date range or provincial category to view real-time crop performance.
             </p>
           </div>
@@ -805,7 +805,7 @@ export const Analytics = () => {
               setSelectedRegion('ALL');
               setTimeRange('30D');
             }}
-            className="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition-all shadow-xs"
+            className="px-4 py-2 rounded-xl bg-botanical hover:bg-botanical-600 text-white text-xs font-bold transition-all shadow-xs"
           >
             Reset All Filters
           </button>
@@ -813,28 +813,28 @@ export const Analytics = () => {
       ) : (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           {/* MAIN CHART CONTAINER */}
-          <div className="lg:col-span-8 agri-card bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div className="lg:col-span-8 agri-card bg-white rounded-2xl border border-hairline p-5 sm:p-6 shadow-2xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
               <div>
-                <h2 className="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
-                  <BarChart2 className="w-5 h-5 text-emerald-700" />
+                <h2 className="font-display font-bold text-lg text-botanical flex items-center gap-2">
+                  <BarChart2 className="w-5 h-5 text-botanical-600" />
                   <span>Commodity Price &amp; Farmgate Benchmark</span>
                 </h2>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">
+                <p className="text-xs text-ink-muted font-medium mt-0.5">
                   Direct AgroLink farmgate rate vs. Pettah &amp; Dambulla wholesale market benchmark
                 </p>
               </div>
 
               {/* Crop Selector Tabs within filtered items */}
-              <div className="flex flex-wrap gap-1 p-1 bg-slate-100/90 rounded-xl border border-slate-200/80">
+              <div className="flex flex-wrap gap-1 p-1 bg-slate-100/90 rounded-xl border border-hairline">
                 {filteredCommodities.map((c) => (
                   <button
                     key={c.id}
                     onClick={() => setActiveCropKey(c.id)}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                       activeCropKey === c.id
-                        ? 'bg-emerald-800 text-white shadow-xs font-bold'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-botanical text-white shadow-xs font-bold'
+                        : 'text-ink-muted hover:text-botanical'
                     }`}
                   >
                     {c.shortName}
@@ -844,34 +844,34 @@ export const Analytics = () => {
             </div>
 
             {/* Benchmark Comparison Summary Strip */}
-            <div className="p-4 bg-gradient-to-r from-slate-50 via-emerald-50/30 to-slate-50 rounded-xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div className="p-4 bg-gradient-to-r from-slate-50 via-emerald-50/30 to-slate-50 rounded-xl border border-hairline flex flex-wrap items-center justify-between gap-4 text-xs">
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">{activeSeries.category}</span>
-                <span className="font-display font-bold text-slate-900 text-base">{activeSeries.name}</span>
-                <span className="text-[11px] text-slate-500 block font-medium">Growing Zone: {activeSeries.region} ({activeSeries.districts})</span>
+                <span className="text-[10px] uppercase font-bold text-ink-subtle block tracking-wider">{activeSeries.category}</span>
+                <span className="font-display font-bold text-botanical text-base">{activeSeries.name}</span>
+                <span className="text-[11px] text-ink-muted block font-medium">Growing Zone: {activeSeries.region} ({activeSeries.districts})</span>
               </div>
 
               <div className="flex items-center gap-6">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">AgroLink Direct</span>
-                  <span className="font-display text-lg font-bold text-emerald-800">
+                  <span className="text-[10px] uppercase font-bold text-ink-subtle block tracking-wider">AgroLink Direct</span>
+                  <span className="font-display text-lg font-bold text-botanical-700">
                     <span className="text-xs font-semibold font-sans mr-0.5">Rs.</span>
                     {activeSeries.directPrice.toFixed(2)}
-                    <span className="text-xs font-normal text-slate-500">/kg</span>
+                    <span className="text-xs font-normal text-ink-muted">/kg</span>
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Traditional Wholesale</span>
-                  <span className="font-display text-sm font-semibold text-slate-400 line-through">
+                  <span className="text-[10px] uppercase font-bold text-ink-subtle block tracking-wider">Traditional Wholesale</span>
+                  <span className="font-display text-sm font-semibold text-ink-subtle line-through">
                     <span className="text-xs font-sans mr-0.5">Rs.</span>
                     {activeSeries.wholesalePrice.toFixed(2)}
                     <span className="text-xs font-normal">/kg</span>
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Grower Premium</span>
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 text-xs font-bold border border-emerald-200 shadow-2xs">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+                  <span className="text-[10px] uppercase font-bold text-ink-subtle block tracking-wider">Grower Premium</span>
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-900 text-xs font-bold border border-botanical-200 shadow-2xs">
+                    <Sparkles className="w-3.5 h-3.5 text-botanical-600" />
                     <span>+Rs. {(activeSeries.directPrice - activeSeries.wholesalePrice).toFixed(2)}/kg</span>
                   </span>
                 </div>
@@ -880,7 +880,7 @@ export const Analytics = () => {
 
             {/* SVG Interactive Line Chart */}
             <div className="space-y-3">
-              <div className="relative w-full overflow-hidden bg-slate-50/50 rounded-xl p-2 border border-slate-100">
+              <div className="relative w-full overflow-hidden bg-slate-50/50 rounded-xl p-2 border border-hairline">
                 <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-56 select-none">
                   <defs>
                     <linearGradient id="directGradient" x1="0" y1="0" x2="0" y2="1">
@@ -963,37 +963,37 @@ export const Analytics = () => {
               </div>
 
               {/* Chart Legend & Live Hover Tooltip */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs border-t border-slate-100">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs border-t border-hairline">
                 <div className="flex items-center gap-4 text-xs font-semibold">
                   <span className="flex items-center gap-1.5 text-emerald-900">
-                    <span className="w-3 h-3 rounded-full bg-emerald-700 inline-block shadow-2xs"></span>
+                    <span className="w-3 h-3 rounded-full bg-botanical inline-block shadow-2xs"></span>
                     AgroLink Direct Escrow Rate
                   </span>
-                  <span className="flex items-center gap-1.5 text-slate-500 font-medium">
+                  <span className="flex items-center gap-1.5 text-ink-muted font-medium">
                     <span className="w-3.5 h-0.5 bg-slate-400 inline-block border-t border-dashed"></span>
                     Traditional Wholesale (Dambulla/Pettah)
                   </span>
                 </div>
 
                 {hoveredPointIdx !== null ? (
-                  <div className="px-3 py-1 bg-emerald-50 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900 shadow-2xs animate-in fade-in duration-100">
-                    {points[hoveredPointIdx].date}: Direct <span className="text-emerald-700">Rs. {points[hoveredPointIdx].direct}</span> | Wholesale <span className="text-slate-500">Rs. {points[hoveredPointIdx].wholesale}</span>
+                  <div className="px-3 py-1 bg-botanical-50 rounded-xl border border-botanical-200 text-xs font-bold text-emerald-900 shadow-2xs animate-in fade-in duration-100">
+                    {points[hoveredPointIdx].date}: Direct <span className="text-botanical-600">Rs. {points[hoveredPointIdx].direct}</span> | Wholesale <span className="text-ink-muted">Rs. {points[hoveredPointIdx].wholesale}</span>
                   </div>
                 ) : (
-                  <span className="text-[11px] text-slate-400 font-medium">Hover chart data points for comparative rates</span>
+                  <span className="text-[11px] text-ink-subtle font-medium">Hover chart data points for comparative rates</span>
                 )}
               </div>
             </div>
           </div>
 
           {/* 9. PERFORMANCE BREAKDOWN CONTAINER */}
-          <div className="lg:col-span-4 agri-card bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
-            <div className="pb-3 border-b border-slate-100">
-              <h3 className="font-display font-bold text-base text-slate-900 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-800" />
+          <div className="lg:col-span-4 agri-card bg-white rounded-2xl border border-hairline p-5 sm:p-6 shadow-2xs space-y-4">
+            <div className="pb-3 border-b border-hairline">
+              <h3 className="font-display font-bold text-base text-botanical flex items-center gap-2">
+                <Layers className="w-4 h-4 text-botanical-700" />
                 <span>Commodity Performance</span>
               </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
+              <p className="text-xs text-ink-muted font-medium mt-0.5">
                 Market status evaluated from recent transaction data
               </p>
             </div>
@@ -1003,34 +1003,34 @@ export const Analytics = () => {
                 <div
                   key={item.id}
                   onClick={() => setDetailItem(item)}
-                  className="p-3.5 rounded-xl border border-slate-200/90 hover:border-emerald-400 hover:bg-emerald-50/20 transition-all cursor-pointer flex items-center justify-between gap-2 group shadow-2xs"
+                  className="p-3.5 rounded-xl border border-hairline hover:border-emerald-400 hover:bg-emerald-50/20 transition-all cursor-pointer flex items-center justify-between gap-2 group shadow-2xs"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">{item.shortName}</span>
+                      <span className="text-xs font-bold text-botanical group-hover:text-botanical-700 transition-colors">{item.shortName}</span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-2xs ${
                           item.status === 'Good'
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200/90'
+                            ? 'bg-botanical-50 text-botanical-700 border-emerald-200/90'
                             : item.status === 'Watch'
                             ? 'bg-amber-50 text-amber-800 border-amber-200/90'
-                            : 'bg-slate-100 text-slate-700 border-slate-200'
+                            : 'bg-slate-100 text-slate-700 border-hairline'
                         }`}
                       >
                         {item.status}
                       </span>
                     </div>
-                    <span className="text-[11px] text-slate-400 font-medium block">{item.category}</span>
+                    <span className="text-[11px] text-ink-subtle font-medium block">{item.category}</span>
                   </div>
 
                   <div className="text-right">
-                    <span className="font-display text-xs font-bold text-slate-900 block">
-                      <span className="text-[10px] font-sans font-semibold text-slate-400 mr-0.5">Rs.</span>
+                    <span className="font-display text-xs font-bold text-botanical block">
+                      <span className="text-[10px] font-sans font-semibold text-ink-subtle mr-0.5">Rs.</span>
                       {item.directPrice.toFixed(0)}/kg
                     </span>
                     <span
                       className={`text-[11px] font-bold inline-flex items-center justify-end gap-0.5 ${
-                        item.changePct >= 0 ? 'text-emerald-700' : 'text-amber-700'
+                        item.changePct >= 0 ? 'text-botanical-600' : 'text-amber-700'
                       }`}
                     >
                       {item.changePct >= 0 ? '+' : ''}{item.changePct}%
@@ -1042,8 +1042,8 @@ export const Analytics = () => {
 
             {/* Disintermediation ROI Helper Box */}
             <div className="p-4 bg-gradient-to-br from-emerald-50/90 via-emerald-50/60 to-white rounded-xl border border-emerald-200/90 text-xs text-emerald-950 space-y-1.5 shadow-2xs">
-              <span className="font-bold text-[11px] uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+              <span className="font-bold text-[11px] uppercase tracking-wider text-botanical-700 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-botanical-600" />
                 <span>Grower Margin Retention</span>
               </span>
               <p className="text-[12px] leading-relaxed text-emerald-900/90 font-medium">
@@ -1057,57 +1057,57 @@ export const Analytics = () => {
       {/* ==================================================================== */}
       {/* 10. TREND INSIGHTS                                                   */}
       {/* ==================================================================== */}
-      <section aria-labelledby="insights-heading" className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
-        <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
+      <section aria-labelledby="insights-heading" className="bg-white rounded-2xl border border-hairline p-5 sm:p-6 shadow-2xs space-y-4">
+        <div className="pb-3 border-b border-hairline flex items-center justify-between">
           <div>
-            <h3 id="insights-heading" className="font-display font-bold text-base text-slate-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-800" />
+            <h3 id="insights-heading" className="font-display font-bold text-base text-botanical flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-botanical-700" />
               <span>Key Agrarian Insights</span>
             </h3>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <p className="text-xs text-ink-muted font-medium mt-0.5">
               Calculated shifts in commodity trade velocity and provincial harvests
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
-            <Clock className="w-3 h-3 text-slate-400" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-ink-subtle bg-slate-100 px-2.5 py-1 rounded-full">
+            <Clock className="w-3 h-3 text-ink-subtle" />
             <span>Updated Today</span>
           </span>
         </div>
 
         <div className="grid md:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/80 hover:border-emerald-300 hover:shadow-2xs transition-all space-y-2">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+          <div className="p-5 rounded-2xl border border-hairline bg-gradient-to-b from-white to-slate-50/80 hover:border-emerald-300 hover:shadow-2xs transition-all space-y-2">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-botanical-50 text-botanical-700 border border-emerald-200/80">
               01 • Price Momentum
             </span>
-            <h4 className="font-display font-bold text-sm text-slate-900">
+            <h4 className="font-display font-bold text-sm text-botanical">
               Chillies &amp; Tomatoes Gaining Momentum
             </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              Jaffna Green Chillies observed an <strong className="text-slate-900 font-semibold">+8.3%</strong> farmgate price rise due to high demand from Colombo supermarkets and food processors.
+            <p className="text-xs text-ink-muted leading-relaxed font-normal">
+              Jaffna Green Chillies observed an <strong className="text-botanical font-semibold">+8.3%</strong> farmgate price rise due to high demand from Colombo supermarkets and food processors.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/80 hover:border-emerald-300 hover:shadow-2xs transition-all space-y-2">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+          <div className="p-5 rounded-2xl border border-hairline bg-gradient-to-b from-white to-slate-50/80 hover:border-emerald-300 hover:shadow-2xs transition-all space-y-2">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-botanical-50 text-botanical-700 border border-emerald-200/80">
               02 • Yield &amp; Supply Influx
             </span>
-            <h4 className="font-display font-bold text-sm text-slate-900">
+            <h4 className="font-display font-bold text-sm text-botanical">
               Samba Paddy Harvest Stable
             </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              North Central certified Samba Rice reached <strong className="text-slate-900 font-semibold">Rs. 220/kg</strong> with steady volume dispatched from Polonnaruwa irrigation zones.
+            <p className="text-xs text-ink-muted leading-relaxed font-normal">
+              North Central certified Samba Rice reached <strong className="text-botanical font-semibold">Rs. 220/kg</strong> with steady volume dispatched from Polonnaruwa irrigation zones.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/80 hover:border-amber-300 hover:shadow-2xs transition-all space-y-2">
+          <div className="p-5 rounded-2xl border border-hairline bg-gradient-to-b from-white to-slate-50/80 hover:border-amber-300 hover:shadow-2xs transition-all space-y-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200/80">
               03 • Operational Risk Watch
             </span>
-            <h4 className="font-display font-bold text-sm text-slate-900">
+            <h4 className="font-display font-bold text-sm text-botanical">
               Upcountry Potato Price Pressure
             </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              Red Potatoes dipped <strong className="text-slate-900 font-semibold">-1.2%</strong> as secondary harvest influx entered Dambulla Economic Centre. Direct escrow listing advised.
+            <p className="text-xs text-ink-muted leading-relaxed font-normal">
+              Red Potatoes dipped <strong className="text-botanical font-semibold">-1.2%</strong> as secondary harvest influx entered Dambulla Economic Centre. Direct escrow listing advised.
             </p>
           </div>
         </div>
@@ -1116,17 +1116,17 @@ export const Analytics = () => {
       {/* ==================================================================== */}
       {/* 13. DATA TABLE (Desktop) & CARD LIST (Mobile)                        */}
       {/* ==================================================================== */}
-      <section aria-labelledby="commodity-matrix-heading" className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
-        <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section aria-labelledby="commodity-matrix-heading" className="bg-white rounded-2xl border border-hairline overflow-hidden shadow-2xs">
+        <div className="p-5 sm:p-6 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 id="commodity-matrix-heading" className="font-display font-bold text-base text-slate-900">
+            <h3 id="commodity-matrix-heading" className="font-display font-bold text-base text-botanical">
               Detailed Commodity Matrix
             </h3>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <p className="text-xs text-ink-muted font-medium mt-0.5">
               Comparative benchmark rates across major tracked commodities
             </p>
           </div>
-          <span className="text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1 rounded-full">
+          <span className="text-xs text-ink-muted font-semibold bg-slate-100 px-3 py-1 rounded-full">
             Showing {filteredCommodities.length} items
           </span>
         </div>
@@ -1135,7 +1135,7 @@ export const Analytics = () => {
         <div className="hidden sm:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/80 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-hairline bg-slate-50/80 text-ink-muted font-bold uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-5">Commodity &amp; Variety</th>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4">AgroLink Direct</th>
@@ -1145,7 +1145,7 @@ export const Analytics = () => {
                 <th className="py-3 px-5 text-right">Drill Down</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+            <tbody className="divide-y divide-hairline font-medium text-slate-700">
               {filteredCommodities.map((item) => (
                 <tr
                   key={item.id}
@@ -1153,22 +1153,22 @@ export const Analytics = () => {
                   onClick={() => setDetailItem(item)}
                 >
                   <td className="py-3.5 px-5">
-                    <span className="font-bold text-slate-900 group-hover:text-emerald-800 transition-colors block text-xs">{item.name}</span>
-                    <span className="text-[11px] text-slate-400 font-normal">{item.districts}</span>
+                    <span className="font-bold text-botanical group-hover:text-botanical-700 transition-colors block text-xs">{item.name}</span>
+                    <span className="text-[11px] text-ink-subtle font-normal">{item.districts}</span>
                   </td>
-                  <td className="py-3.5 px-4 text-slate-600 font-medium">{item.category}</td>
+                  <td className="py-3.5 px-4 text-ink-muted font-medium">{item.category}</td>
                   <td className="py-3.5 px-4">
-                    <span className="font-display font-bold text-emerald-800 text-sm">
+                    <span className="font-display font-bold text-botanical-700 text-sm">
                       <span className="text-xs font-sans font-semibold mr-0.5">Rs.</span>
                       {item.directPrice.toFixed(2)}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-normal">/kg</span>
+                    <span className="text-[10px] text-ink-subtle font-normal">/kg</span>
                   </td>
-                  <td className="py-3.5 px-4 text-slate-400 line-through font-display text-xs">
+                  <td className="py-3.5 px-4 text-ink-subtle line-through font-display text-xs">
                     Rs. {item.wholesalePrice.toFixed(2)}/kg
                   </td>
                   <td className="py-3.5 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/90 text-xs shadow-2xs">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-botanical-50 text-botanical-700 font-bold border border-emerald-200/90 text-xs shadow-2xs">
                       +Rs. {(item.directPrice - item.wholesalePrice).toFixed(2)}/kg
                     </span>
                   </td>
@@ -1176,7 +1176,7 @@ export const Analytics = () => {
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border shadow-2xs ${
                         item.changePct >= 0 
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
+                          ? 'bg-botanical-50 text-botanical-700 border-botanical-200' 
                           : 'bg-amber-50 text-amber-800 border-amber-200'
                       }`}
                     >
@@ -1190,7 +1190,7 @@ export const Analytics = () => {
                         e.stopPropagation();
                         setDetailItem(item);
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold text-emerald-800 hover:text-emerald-950 hover:bg-emerald-50 transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold text-botanical-700 hover:text-emerald-950 hover:bg-botanical-50 transition-colors"
                     >
                       <span>Inspect</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -1203,39 +1203,39 @@ export const Analytics = () => {
         </div>
 
         {/* Mobile Card List */}
-        <div className="block sm:hidden divide-y divide-slate-100">
+        <div className="block sm:hidden divide-y divide-hairline">
           {filteredCommodities.map((item) => (
             <div
               key={item.id}
               onClick={() => setDetailItem(item)}
-              className="p-4 space-y-2.5 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="p-4 space-y-2.5 hover:bg-canvas transition-colors cursor-pointer"
             >
               <div className="flex justify-between items-start gap-2">
                 <div>
-                  <h4 className="font-bold text-slate-900 text-sm">{item.name}</h4>
-                  <span className="text-[11px] text-slate-400 font-medium">{item.category} • {item.region}</span>
+                  <h4 className="font-bold text-botanical text-sm">{item.name}</h4>
+                  <span className="text-[11px] text-ink-subtle font-medium">{item.category} • {item.region}</span>
                 </div>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-2xs shrink-0 ${
-                    item.changePct >= 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+                    item.changePct >= 0 ? 'bg-botanical-50 text-botanical-700 border-botanical-200' : 'bg-amber-50 text-amber-800 border-amber-200'
                   }`}
                 >
                   {item.changePct >= 0 ? '+' : ''}{item.changePct}%
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
+              <div className="flex items-center justify-between text-xs pt-1 border-t border-hairline">
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">Direct Gate</span>
-                  <span className="font-display font-bold text-emerald-800 text-sm">Rs. {item.directPrice.toFixed(0)}/kg</span>
+                  <span className="text-ink-subtle text-[10px] uppercase font-bold block">Direct Gate</span>
+                  <span className="font-display font-bold text-botanical-700 text-sm">Rs. {item.directPrice.toFixed(0)}/kg</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">Wholesale</span>
-                  <span className="font-display font-semibold text-slate-400 line-through">Rs. {item.wholesalePrice.toFixed(0)}/kg</span>
+                  <span className="text-ink-subtle text-[10px] uppercase font-bold block">Wholesale</span>
+                  <span className="font-display font-semibold text-ink-subtle line-through">Rs. {item.wholesalePrice.toFixed(0)}/kg</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block">Grower Gain</span>
-                  <span className="font-bold text-emerald-700">+Rs. {(item.directPrice - item.wholesalePrice).toFixed(0)}/kg</span>
+                  <span className="text-ink-subtle text-[10px] uppercase font-bold block">Grower Gain</span>
+                  <span className="font-bold text-botanical-600">+Rs. {(item.directPrice - item.wholesalePrice).toFixed(0)}/kg</span>
                 </div>
               </div>
             </div>
@@ -1253,19 +1253,19 @@ export const Analytics = () => {
           aria-modal="true"
           aria-labelledby="drilldown-modal-title"
         >
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-start justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white rounded-2xl border border-hairline shadow-xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-start justify-between pb-3 border-b border-hairline">
               <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-botanical-50 text-botanical-700 border border-emerald-200/80">
                   {detailItem.category} • {detailItem.region}
                 </span>
-                <h3 id="drilldown-modal-title" className="font-display font-bold text-xl text-slate-900">
+                <h3 id="drilldown-modal-title" className="font-display font-bold text-xl text-botanical">
                   {detailItem.name}
                 </h3>
               </div>
               <button
                 onClick={() => setDetailItem(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-ink-subtle hover:text-slate-700 transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -1274,16 +1274,16 @@ export const Analytics = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3.5 bg-emerald-50/40 rounded-xl border border-emerald-100 space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">AgroLink Escrow Rate</span>
-                <span className="font-display text-xl font-bold text-emerald-800">
+                <span className="text-[10px] text-ink-subtle font-bold uppercase tracking-wider block">AgroLink Escrow Rate</span>
+                <span className="font-display text-xl font-bold text-botanical-700">
                   <span className="text-xs font-sans font-semibold mr-0.5">Rs.</span>
                   {detailItem.directPrice.toFixed(2)}
-                  <span className="text-xs font-normal text-slate-500">/kg</span>
+                  <span className="text-xs font-normal text-ink-muted">/kg</span>
                 </span>
               </div>
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Wholesale Middleman</span>
-                <span className="font-display text-xl font-bold text-slate-400 line-through">
+              <div className="p-3.5 bg-canvas rounded-xl border border-hairline space-y-0.5">
+                <span className="text-[10px] text-ink-subtle font-bold uppercase tracking-wider block">Wholesale Middleman</span>
+                <span className="font-display text-xl font-bold text-ink-subtle line-through">
                   <span className="text-xs font-sans font-semibold mr-0.5">Rs.</span>
                   {detailItem.wholesalePrice.toFixed(2)}
                   <span className="text-xs font-normal">/kg</span>
@@ -1291,20 +1291,20 @@ export const Analytics = () => {
               </div>
             </div>
 
-            <div className="space-y-2.5 text-xs text-slate-600">
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-500 font-medium">Primary Producing Districts:</span>
-                <span className="font-semibold text-slate-800">{detailItem.districts}</span>
+            <div className="space-y-2.5 text-xs text-ink-muted">
+              <div className="flex justify-between py-1.5 border-b border-hairline">
+                <span className="text-ink-muted font-medium">Primary Producing Districts:</span>
+                <span className="font-semibold text-ink">{detailItem.districts}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-500 font-medium">Performance Status:</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <div className="flex justify-between py-1.5 border-b border-hairline">
+                <span className="text-ink-muted font-medium">Performance Status:</span>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-botanical-50 text-botanical-700 border border-botanical-200">
                   {detailItem.status}
                 </span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-500 font-medium">Net Grower Margin Bonus:</span>
-                <span className="font-bold text-emerald-700">
+              <div className="flex justify-between py-1.5 border-b border-hairline">
+                <span className="text-ink-muted font-medium">Net Grower Margin Bonus:</span>
+                <span className="font-bold text-botanical-600">
                   +{Math.round(((detailItem.directPrice - detailItem.wholesalePrice) / detailItem.wholesalePrice) * 100)}% Extra Take-Home
                 </span>
               </div>
@@ -1313,14 +1313,14 @@ export const Analytics = () => {
             <div className="flex items-center gap-3 pt-2">
               <Link
                 to="/crops"
-                className="flex-1 py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs text-center transition-colors inline-flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 px-4 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs text-center transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <span>Browse Marketplace Listings</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <button
                 onClick={() => setDetailItem(null)}
-                className="py-2.5 px-4 border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl transition-colors"
+                className="py-2.5 px-4 border border-hairline hover:bg-canvas text-slate-700 font-semibold text-xs rounded-xl transition-colors"
               >
                 Close
               </button>

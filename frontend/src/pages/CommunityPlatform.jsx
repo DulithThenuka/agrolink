@@ -130,7 +130,7 @@ const TOP_CONTRIBUTORS = [
     points: 418,
     solvedCount: 52,
     badge: '⭐ Extension Officer of the Month',
-    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    badgeColor: 'bg-emerald-100 text-botanical-700 border-emerald-300',
     avatar: '👨‍🔬',
     specialty: 'Highland Vegetable Pathology'
   },
@@ -446,7 +446,7 @@ export const CommunityPlatform = () => {
   });
 
   return (
-    <div className="relative min-h-screen py-8 px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in text-slate-800">
+    <div className="relative min-h-screen py-8 px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in text-ink">
       
       {/* AMBIENT FROSTED GLASS BACKGROUND REFRACTION ORBS */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -464,21 +464,21 @@ export const CommunityPlatform = () => {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/90 backdrop-blur-md text-emerald-800 text-xs font-extrabold uppercase tracking-wider border border-emerald-200/80 shadow-xs">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/90 backdrop-blur-md text-botanical-700 text-xs font-extrabold uppercase tracking-wider border border-emerald-200/80 shadow-xs">
                   <Users className="w-3.5 h-3.5 text-emerald-600" />
                   <span>National Farmer Peer Knowledge Exchange &amp; Pest Radar</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-hairline">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                   <span className="w-2 h-2 rounded-full bg-emerald-500 -ml-3.5" />
                   <span>1,840 Growers Online</span>
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight font-display text-slate-900">
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight font-display text-botanical">
                 Farmer Community &amp; Pest Network 👥🌾
               </h1>
-              <p className="text-slate-500 text-xs sm:text-sm max-w-3xl font-medium leading-relaxed">
+              <p className="text-ink-muted text-xs sm:text-sm max-w-3xl font-medium leading-relaxed">
                 Peer-to-peer agricultural intelligence hub. Connect with fellow growers, track localized pest pressure radars, synthesize verified remedies with AI, and access certified masterclasses.
               </p>
             </div>
@@ -503,7 +503,7 @@ export const CommunityPlatform = () => {
                   setShowCreateForm(!showCreateForm);
                   setActiveMainTab('feed');
                 }}
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-xs rounded-2xl shadow-md hover:shadow-lg shadow-emerald-600/25 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 bg-botanical hover:bg-botanical active:scale-95 text-white font-extrabold text-xs rounded-2xl shadow-md hover:shadow-lg shadow-emerald-600/25 transition-all flex items-center gap-2 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>{showCreateForm ? 'Close Studio' : 'Start Discussion Thread ✍️'}</span>
@@ -514,31 +514,31 @@ export const CommunityPlatform = () => {
           {/* COMMUNITY KEY IMPACT STATS */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3 border-t border-slate-100/90">
             <div className="p-3 bg-slate-50/80 backdrop-blur-md rounded-2xl border border-slate-200/70 space-y-0.5">
-              <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-black uppercase text-ink-subtle tracking-wider flex items-center gap-1">
                 <Users className="w-3 h-3 text-emerald-600" /> Active Peer Network
               </span>
-              <p className="text-xs sm:text-sm font-black text-slate-900 font-display">1,840 Verified Growers</p>
+              <p className="text-xs sm:text-sm font-black text-botanical font-display">1,840 Verified Growers</p>
             </div>
 
             <div className="p-3 bg-slate-50/80 backdrop-blur-md rounded-2xl border border-slate-200/70 space-y-0.5">
-              <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-black uppercase text-ink-subtle tracking-wider flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-sky-600" /> Containment Rate
               </span>
-              <p className="text-xs sm:text-sm font-black text-slate-900 font-display">14 Outbreaks Flagged</p>
+              <p className="text-xs sm:text-sm font-black text-botanical font-display">14 Outbreaks Flagged</p>
             </div>
 
             <div className="p-3 bg-slate-50/80 backdrop-blur-md rounded-2xl border border-slate-200/70 space-y-0.5">
-              <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-black uppercase text-ink-subtle tracking-wider flex items-center gap-1">
                 <BadgeCheck className="w-3 h-3 text-teal-600" /> DOA Verified Advice
               </span>
               <p className="text-xs sm:text-sm font-black text-emerald-600 font-display">98.4% Efficacy SLA</p>
             </div>
 
             <div className="p-3 bg-slate-50/80 backdrop-blur-md rounded-2xl border border-slate-200/70 space-y-0.5">
-              <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-black uppercase text-ink-subtle tracking-wider flex items-center gap-1">
                 <Radio className="w-3 h-3 text-rose-600" /> Radar Coverage
               </span>
-              <p className="text-xs sm:text-sm font-black text-slate-900 font-display">15km Proximity Alert</p>
+              <p className="text-xs sm:text-sm font-black text-botanical font-display">15km Proximity Alert</p>
             </div>
           </div>
         </div>
@@ -550,8 +550,8 @@ export const CommunityPlatform = () => {
             onClick={() => setActiveMainTab('feed')}
             className={`flex-1 min-w-[170px] py-3 px-4 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
               activeMainTab === 'feed'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
-                : 'text-slate-600 hover:bg-slate-100/80'
+                ? 'bg-botanical text-white shadow-md shadow-emerald-600/25'
+                : 'text-ink-muted hover:bg-slate-100/80'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
@@ -563,8 +563,8 @@ export const CommunityPlatform = () => {
             onClick={() => setActiveMainTab('radar')}
             className={`flex-1 min-w-[170px] py-3 px-4 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
               activeMainTab === 'radar'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
-                : 'text-slate-600 hover:bg-slate-100/80'
+                ? 'bg-botanical text-white shadow-md shadow-emerald-600/25'
+                : 'text-ink-muted hover:bg-slate-100/80'
             }`}
           >
             <Radio className="w-4 h-4 text-rose-400" />
@@ -576,8 +576,8 @@ export const CommunityPlatform = () => {
             onClick={() => setActiveMainTab('videos')}
             className={`flex-1 min-w-[170px] py-3 px-4 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
               activeMainTab === 'videos'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
-                : 'text-slate-600 hover:bg-slate-100/80'
+                ? 'bg-botanical text-white shadow-md shadow-emerald-600/25'
+                : 'text-ink-muted hover:bg-slate-100/80'
             }`}
           >
             <Video className="w-4 h-4" />
@@ -589,8 +589,8 @@ export const CommunityPlatform = () => {
             onClick={() => setActiveMainTab('leaderboard')}
             className={`flex-1 min-w-[170px] py-3 px-4 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
               activeMainTab === 'leaderboard'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
-                : 'text-slate-600 hover:bg-slate-100/80'
+                ? 'bg-botanical text-white shadow-md shadow-emerald-600/25'
+                : 'text-ink-muted hover:bg-slate-100/80'
             }`}
           >
             <Award className="w-4 h-4 text-amber-500" />
@@ -603,13 +603,13 @@ export const CommunityPlatform = () => {
           <motion.div
             initial={{ opacity: 0, y: -5 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold text-xs flex items-center justify-between shadow-xs"
+            className="p-4 rounded-2xl bg-botanical-50 border border-botanical-200 text-emerald-900 font-extrabold text-xs flex items-center justify-between shadow-xs"
           >
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{escalationMsg}</span>
             </div>
-            <Link to="/experts" className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition">
+            <Link to="/experts" className="px-3 py-1 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition">
               View Expert Queue →
             </Link>
           </motion.div>
@@ -640,10 +640,10 @@ export const CommunityPlatform = () => {
                         </span>
                         <span className="text-xs text-rose-800 font-bold">Galewela Corridor</span>
                       </div>
-                      <h3 className="text-sm font-black text-slate-900 font-display">
+                      <h3 className="text-sm font-black text-botanical font-display">
                         Fall Armyworm Infestation Detected in Maize &amp; Paddy
                       </h3>
-                      <p className="text-xs text-slate-600 font-medium">
+                      <p className="text-xs text-ink-muted font-medium">
                         Inspect leaf whorls. Apply biological <em>Bt</em> @ 2g/L or 10,000 PPM Neem extract.
                       </p>
                     </div>
@@ -660,7 +660,7 @@ export const CommunityPlatform = () => {
                     <button
                       type="button"
                       onClick={() => setAlertDismissed(true)}
-                      className="px-2.5 py-1.5 bg-white/80 hover:bg-white text-slate-600 text-xs font-bold rounded-xl border border-rose-200 transition cursor-pointer"
+                      className="px-2.5 py-1.5 bg-white/80 hover:bg-white text-ink-muted text-xs font-bold rounded-xl border border-rose-200 transition cursor-pointer"
                     >
                       ✕
                     </button>
@@ -672,13 +672,13 @@ export const CommunityPlatform = () => {
               <div className="p-4 bg-white/85 backdrop-blur-xl border border-white/90 shadow-lg shadow-slate-200/40 ring-1 ring-slate-900/5 rounded-3xl space-y-3">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search topics, symptoms, remedies, or growers..."
-                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50/80 rounded-2xl border border-slate-200 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50/80 rounded-2xl border border-hairline text-xs font-semibold text-botanical placeholder:text-ink-subtle focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                     />
                   </div>
 
@@ -687,7 +687,7 @@ export const CommunityPlatform = () => {
                     <select
                       value={selectedDistrict}
                       onChange={(e) => setSelectedDistrict(e.target.value)}
-                      className="p-2 rounded-xl border border-slate-200 font-bold bg-white text-slate-800 cursor-pointer focus:outline-none focus:border-emerald-500"
+                      className="p-2 rounded-xl border border-hairline font-bold bg-white text-ink cursor-pointer focus:outline-none focus:border-emerald-500"
                     >
                       {districts.map((dist) => (
                         <option key={dist} value={dist}>
@@ -707,8 +707,8 @@ export const CommunityPlatform = () => {
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                         selectedCategory === cat
-                          ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30'
-                          : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 border border-slate-200/60'
+                          ? 'bg-botanical text-white shadow-sm shadow-emerald-600/30'
+                          : 'bg-slate-100/90 text-ink-muted hover:bg-slate-200/80 border border-slate-200/60'
                       }`}
                     >
                       {cat === 'ALL' ? '🌟 All Topics' : cat}
@@ -727,13 +727,13 @@ export const CommunityPlatform = () => {
                     className="overflow-hidden"
                   >
                     <div className="p-6 bg-white/90 backdrop-blur-xl rounded-3xl border border-white/90 shadow-xl shadow-slate-200/50 ring-1 ring-slate-900/5 space-y-4">
-                      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h3 className="text-base font-extrabold text-slate-900 font-display flex items-center gap-2">
+                      <div className="flex items-center justify-between border-b border-hairline pb-3">
+                        <h3 className="text-base font-extrabold text-botanical font-display flex items-center gap-2">
                           <PlusCircle className="w-4 h-4 text-emerald-600" /> Start Community Discussion or Broadcast Pest Alert
                         </h3>
                         <button
                           onClick={() => setShowCreateForm(false)}
-                          className="w-7 h-7 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition cursor-pointer"
+                          className="w-7 h-7 rounded-full bg-slate-100 text-ink-muted hover:bg-slate-200 flex items-center justify-center transition cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -741,23 +741,23 @@ export const CommunityPlatform = () => {
 
                       <form onSubmit={handleCreatePost} className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs font-semibold">
                         <div className="md:col-span-2 space-y-1">
-                          <label className="block text-[10px] font-black uppercase text-slate-500">Thread Title</label>
+                          <label className="block text-[10px] font-black uppercase text-ink-muted">Thread Title</label>
                           <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="e.g. How to prevent blossom end rot in tomatoes during dry spell?"
                             required
-                            className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-emerald-500"
+                            className="w-full p-2.5 rounded-xl border border-hairline text-xs font-semibold text-botanical focus:outline-none focus:border-emerald-500"
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="block text-[10px] font-black uppercase text-slate-500">Category</label>
+                          <label className="block text-[10px] font-black uppercase text-ink-muted">Category</label>
                           <select
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full p-2.5 rounded-xl border border-slate-200 font-bold bg-white text-slate-800"
+                            className="w-full p-2.5 rounded-xl border border-hairline font-bold bg-white text-ink"
                           >
                             <option value="Questions">❓ Questions</option>
                             <option value="Discussion">💬 Discussion</option>
@@ -767,11 +767,11 @@ export const CommunityPlatform = () => {
                         </div>
 
                         <div className="md:col-span-3 space-y-1">
-                          <label className="block text-[10px] font-black uppercase text-slate-500">District Geo-Tag</label>
+                          <label className="block text-[10px] font-black uppercase text-ink-muted">District Geo-Tag</label>
                           <select
                             value={district}
                             onChange={(e) => setDistrict(e.target.value)}
-                            className="w-full p-2.5 rounded-xl border border-slate-200 font-bold bg-white text-slate-800"
+                            className="w-full p-2.5 rounded-xl border border-hairline font-bold bg-white text-ink"
                           >
                             {districts.filter((d) => d !== 'ALL').map((dist) => (
                               <option key={dist} value={dist}>📍 {dist} District</option>
@@ -780,14 +780,14 @@ export const CommunityPlatform = () => {
                         </div>
 
                         <div className="md:col-span-3 space-y-1">
-                          <label className="block text-[10px] font-black uppercase text-slate-500">Symptoms &amp; Advice</label>
+                          <label className="block text-[10px] font-black uppercase text-ink-muted">Symptoms &amp; Advice</label>
                           <textarea
                             rows="3"
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
                             placeholder="Detail symptoms, dosage, or pest observations..."
                             required
-                            className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:border-emerald-500"
+                            className="w-full p-2.5 rounded-xl border border-hairline text-xs font-semibold text-botanical focus:outline-none focus:border-emerald-500"
                           />
                         </div>
 
@@ -812,7 +812,7 @@ export const CommunityPlatform = () => {
                 <motion.div
                   initial={{ opacity: 0, y: -5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold text-xs flex items-center gap-2 shadow-xs"
+                  className="p-4 rounded-2xl bg-botanical-50 border border-botanical-200 text-emerald-900 font-extrabold text-xs flex items-center gap-2 shadow-xs"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{postSuccessMsg}</span>
@@ -822,17 +822,17 @@ export const CommunityPlatform = () => {
               {/* POSTS LIST FEED */}
               <div className="space-y-5">
                 {loading ? (
-                  <div className="py-16 text-center text-slate-400 space-y-2">
+                  <div className="py-16 text-center text-ink-subtle space-y-2">
                     <Loader2 className="w-8 h-8 animate-spin mx-auto text-emerald-600" />
                     <p className="text-xs font-bold">Synchronizing community discussions...</p>
                   </div>
                 ) : filteredPosts.length === 0 ? (
                   <div className="text-center py-16 bg-slate-50/80 rounded-3xl border border-slate-200/70 space-y-3 p-6">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto text-2xl">
+                    <div className="w-12 h-12 rounded-2xl bg-botanical-50 text-botanical-600 flex items-center justify-center mx-auto text-2xl">
                       🌾
                     </div>
-                    <h4 className="text-sm font-black text-slate-900 font-display">No Discussions Found</h4>
-                    <p className="text-xs text-slate-500 max-w-sm mx-auto font-medium">
+                    <h4 className="text-sm font-black text-botanical font-display">No Discussions Found</h4>
+                    <p className="text-xs text-ink-muted max-w-sm mx-auto font-medium">
                       No threads matching this filter. Click "Start Discussion Thread" above to begin one.
                     </p>
                   </div>
@@ -842,10 +842,10 @@ export const CommunityPlatform = () => {
                       key={post.id}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="bg-white/85 backdrop-blur-xl p-6 sm:p-7 rounded-3xl border border-white/90 shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5 space-y-4 hover:shadow-2xl hover:border-emerald-200 transition-all duration-200"
+                      className="bg-white/85 backdrop-blur-xl p-6 sm:p-7 rounded-3xl border border-white/90 shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5 space-y-4 hover:shadow-2xl hover:border-botanical-200 transition-all duration-200"
                     >
                       {/* POST HEADER */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span
                             className={`px-2.5 py-0.5 rounded-full font-black text-[10px] uppercase border ${
@@ -853,25 +853,25 @@ export const CommunityPlatform = () => {
                                 ? 'bg-rose-50 text-rose-800 border-rose-200'
                                 : post.category === 'Tips'
                                 ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                : 'bg-botanical-50 text-botanical-700 border-botanical-200'
                             }`}
                           >
                             {post.category}
                           </span>
                           <span className="text-xs font-extrabold text-slate-700">• 📍 {post.district}</span>
-                          <span className="text-xs font-semibold text-slate-400">• By {post.authorName}</span>
+                          <span className="text-xs font-semibold text-ink-subtle">• By {post.authorName}</span>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] text-slate-400 font-semibold flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-slate-400" /> {post.createdAt}
+                          <span className="text-[11px] text-ink-subtle font-semibold flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-ink-subtle" /> {post.createdAt}
                           </span>
 
                           <button
                             type="button"
                             onClick={() => handleEscalateToOfficer(post)}
                             title="Escalate directly to Agricultural Officer queue"
-                            className="px-2.5 py-1 bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-800 text-[10px] font-black rounded-lg transition flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1 bg-slate-100 hover:bg-emerald-100 text-ink-muted hover:text-botanical-700 text-[10px] font-black rounded-lg transition flex items-center gap-1 cursor-pointer"
                           >
                             <ShieldCheck className="w-3 h-3 text-emerald-600" />
                             <span>Escalate to Officer</span>
@@ -881,22 +881,22 @@ export const CommunityPlatform = () => {
 
                       {/* POST BODY */}
                       <div className="space-y-2">
-                        <h3 className="text-base sm:text-lg font-black text-slate-900 font-display leading-snug">
+                        <h3 className="text-base sm:text-lg font-black text-botanical font-display leading-snug">
                           {post.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+                        <p className="text-xs sm:text-sm text-ink-muted font-medium leading-relaxed">
                           {post.content}
                         </p>
                       </div>
 
                       {/* BEFORE / AFTER PHOTO PROOF */}
                       {post.hasPhotoProof && (
-                        <div className="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 space-y-2.5">
+                        <div className="p-4 bg-slate-50/90 rounded-2xl border border-hairline space-y-2.5">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-extrabold text-slate-800 flex items-center gap-1.5">
+                            <span className="font-extrabold text-ink flex items-center gap-1.5">
                               <Split className="w-3.5 h-3.5 text-emerald-600" /> Verified Photo Treatment Proof:
                             </span>
-                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                            <span className="text-[10px] font-bold text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded-full border border-botanical-200">
                               Day 1 vs Day 5 Recovery
                             </span>
                           </div>
@@ -912,7 +912,7 @@ export const CommunityPlatform = () => {
                               <div className="rounded-xl overflow-hidden h-32 bg-slate-200">
                                 <img src={post.photoAfter} alt="Day 5 Post Treatment" className="w-full h-full object-cover" />
                               </div>
-                              <span className="text-[10px] font-black text-emerald-700 block">🟢 Day 5: Post-Neem Recovery</span>
+                              <span className="text-[10px] font-black text-botanical-600 block">🟢 Day 5: Post-Neem Recovery</span>
                             </div>
                           </div>
                         </div>
@@ -925,7 +925,7 @@ export const CommunityPlatform = () => {
                             <button
                               type="button"
                               onClick={() => handleToggleAudio(post.id)}
-                              className="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer"
+                              className="w-8 h-8 rounded-xl bg-botanical hover:bg-botanical text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer"
                             >
                               {playingAudioId === post.id ? <Pause className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                             </button>
@@ -933,20 +933,20 @@ export const CommunityPlatform = () => {
                               <span className="font-extrabold text-emerald-950 block">
                                 🎙️ Listen to Audio Advisory ({audioLanguage.toUpperCase()})
                               </span>
-                              <span className="text-[10px] text-slate-500 font-medium italic">
+                              <span className="text-[10px] text-ink-muted font-medium italic">
                                 "{post.voiceAudio[audioLanguage]}"
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-emerald-200 self-end sm:self-auto">
+                          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-botanical-200 self-end sm:self-auto">
                             {['sinhala', 'tamil', 'english'].map((lang) => (
                               <button
                                 key={lang}
                                 type="button"
                                 onClick={() => setAudioLanguage(lang)}
                                 className={`px-2 py-0.5 rounded-lg text-[10px] font-extrabold uppercase transition cursor-pointer ${
-                                  audioLanguage === lang ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                                  audioLanguage === lang ? 'bg-botanical text-white' : 'text-ink-muted hover:bg-slate-100'
                                 }`}
                               >
                                 {lang.slice(0, 3)}
@@ -962,7 +962,7 @@ export const CommunityPlatform = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleAiSummary(post.id)}
-                            className="text-xs font-extrabold text-emerald-700 hover:text-emerald-900 flex items-center gap-1.5 cursor-pointer bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-emerald-200"
+                            className="text-xs font-extrabold text-botanical-600 hover:text-emerald-900 flex items-center gap-1.5 cursor-pointer bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-botanical-200"
                           >
                             <Bot className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{expandedAiSummary[post.id] ? 'Hide AI Consensus Summary' : '✨ View AI Consensus Summary'}</span>
@@ -973,7 +973,7 @@ export const CommunityPlatform = () => {
                             <motion.div
                               initial={{ opacity: 0, y: -5 }}
                               animate={{ opacity: 1, y: 0 }}
-                              className="p-4 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent rounded-2xl border border-emerald-300 text-xs text-slate-800 space-y-1"
+                              className="p-4 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent rounded-2xl border border-emerald-300 text-xs text-ink space-y-1"
                             >
                               <div className="flex items-center gap-1.5 text-emerald-900 font-extrabold font-display">
                                 <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
@@ -993,7 +993,7 @@ export const CommunityPlatform = () => {
                               <ShieldCheck className="w-4 h-4 text-emerald-600" />
                               <span>Official Extension Recommendation ({post.verifiedAnswer.author}):</span>
                             </div>
-                            <span className="text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <span className="text-[10px] font-black bg-botanical text-white px-2 py-0.5 rounded-full flex items-center gap-1">
                               <BadgeCheck className="w-3 h-3" /> SLAgS Approved
                             </span>
                           </div>
@@ -1004,19 +1004,19 @@ export const CommunityPlatform = () => {
                       )}
 
                       {/* FOOTER: UPVOTES & COMMENTS */}
-                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100">
+                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-hairline">
                         <div className="flex items-center gap-3">
                           <button
                             type="button"
                             onClick={() => handleLikePost(post.id)}
-                            className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                            className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-botanical-50 text-slate-700 hover:text-botanical-700 border border-hairline text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
                           >
                             <ArrowUp className="w-3.5 h-3.5 text-emerald-600" />
                             <span>{post.upvotes || 0} Upvotes</span>
                           </button>
 
-                          <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                            <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
+                          <span className="text-xs font-semibold text-ink-muted flex items-center gap-1">
+                            <MessageSquare className="w-3.5 h-3.5 text-ink-subtle" />
                             {(post.comments || []).length} Replies
                           </span>
                         </div>
@@ -1027,7 +1027,7 @@ export const CommunityPlatform = () => {
                             value={commentInputs[post.id] || ''}
                             onChange={(e) => setCommentInputs({ ...commentInputs, [post.id]: e.target.value })}
                             placeholder="Write advice or reply..."
-                            className="w-full p-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none focus:border-emerald-500"
+                            className="w-full p-2 rounded-xl border border-hairline text-xs font-semibold bg-white focus:outline-none focus:border-emerald-500"
                             onKeyDown={(e) => {
                               if (e.key === 'Enter') handleAddComment(post.id);
                             }}
@@ -1035,7 +1035,7 @@ export const CommunityPlatform = () => {
                           <button
                             type="button"
                             onClick={() => handleAddComment(post.id)}
-                            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-xs rounded-xl shadow-xs transition cursor-pointer shrink-0"
+                            className="px-3.5 py-2 bg-botanical hover:bg-botanical active:scale-95 text-white font-extrabold text-xs rounded-xl shadow-xs transition cursor-pointer shrink-0"
                           >
                             Reply
                           </button>
@@ -1046,9 +1046,9 @@ export const CommunityPlatform = () => {
                       {post.comments && post.comments.length > 0 && (
                         <div className="space-y-2 pt-2 pl-4 border-l-2 border-emerald-300/60 text-xs">
                           {post.comments.map((c, i) => (
-                            <div key={i} className="p-3 bg-slate-50/90 rounded-2xl border border-slate-100 space-y-0.5">
-                              <strong className="text-slate-900 block text-[11px] font-extrabold">{c.authorName}:</strong>
-                              <span className="text-slate-600 font-medium leading-relaxed">{c.text}</span>
+                            <div key={i} className="p-3 bg-slate-50/90 rounded-2xl border border-hairline space-y-0.5">
+                              <strong className="text-botanical block text-[11px] font-extrabold">{c.authorName}:</strong>
+                              <span className="text-ink-muted font-medium leading-relaxed">{c.text}</span>
                             </div>
                           ))}
                         </div>
@@ -1068,7 +1068,7 @@ export const CommunityPlatform = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Radio className="w-4 h-4 text-rose-600 animate-pulse" />
-                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 font-display">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-ink font-display">
                       Live Pest Radar Feed
                     </h4>
                   </div>
@@ -1077,12 +1077,12 @@ export const CommunityPlatform = () => {
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1.5">
+                <div className="p-3.5 bg-canvas rounded-2xl border border-hairline space-y-1.5">
                   <span className="text-[10px] font-extrabold uppercase text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full inline-block">
                     {selectedHotspot.severity} • {selectedHotspot.distanceKm}
                   </span>
-                  <h5 className="text-xs font-black text-slate-900">{selectedHotspot.pest}</h5>
-                  <p className="text-[11px] text-slate-500 font-medium">{selectedHotspot.location}</p>
+                  <h5 className="text-xs font-black text-botanical">{selectedHotspot.pest}</h5>
+                  <p className="text-[11px] text-ink-muted font-medium">{selectedHotspot.location}</p>
                 </div>
 
                 <button
@@ -1099,7 +1099,7 @@ export const CommunityPlatform = () => {
               <div className="bg-white/85 backdrop-blur-xl p-5 rounded-3xl border border-white/90 shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5 space-y-3">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-emerald-600" />
-                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 font-display">
+                  <h4 className="text-xs font-black uppercase tracking-wider text-ink font-display">
                     Quick Topic Templates
                   </h4>
                 </div>
@@ -1110,10 +1110,10 @@ export const CommunityPlatform = () => {
                       key={i}
                       type="button"
                       onClick={() => handleApplyTemplate(tmpl)}
-                      className="w-full p-3 bg-slate-50/80 hover:bg-emerald-50/80 border border-slate-200 hover:border-emerald-300 rounded-2xl text-left transition shadow-xs cursor-pointer space-y-0.5"
+                      className="w-full p-3 bg-slate-50/80 hover:bg-emerald-50/80 border border-hairline hover:border-emerald-300 rounded-2xl text-left transition shadow-xs cursor-pointer space-y-0.5"
                     >
-                      <span className="text-xs font-extrabold text-slate-900 block truncate">{tmpl.label}</span>
-                      <span className="text-[10px] font-medium text-slate-400 line-clamp-1">{tmpl.content}</span>
+                      <span className="text-xs font-extrabold text-botanical block truncate">{tmpl.label}</span>
+                      <span className="text-[10px] font-medium text-ink-subtle line-clamp-1">{tmpl.content}</span>
                     </button>
                   ))}
                 </div>
@@ -1124,14 +1124,14 @@ export const CommunityPlatform = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-amber-500" />
-                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 font-display">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-ink font-display">
                       Top Sentinels
                     </h4>
                   </div>
                   <button
                     type="button"
                     onClick={() => setActiveMainTab('leaderboard')}
-                    className="text-[10px] font-extrabold text-emerald-700 hover:underline cursor-pointer"
+                    className="text-[10px] font-extrabold text-botanical-600 hover:underline cursor-pointer"
                   >
                     View All →
                   </button>
@@ -1139,15 +1139,15 @@ export const CommunityPlatform = () => {
 
                 <div className="space-y-2.5">
                   {TOP_CONTRIBUTORS.slice(0, 3).map((c) => (
-                    <div key={c.rank} className="flex items-center justify-between p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div key={c.rank} className="flex items-center justify-between p-2.5 bg-canvas rounded-2xl border border-hairline">
                       <div className="flex items-center gap-2">
                         <span className="text-lg">{c.avatar}</span>
                         <div>
-                          <p className="text-xs font-extrabold text-slate-900">{c.name}</p>
-                          <p className="text-[10px] text-slate-400 font-medium">{c.district}</p>
+                          <p className="text-xs font-extrabold text-botanical">{c.name}</p>
+                          <p className="text-[10px] text-ink-subtle font-medium">{c.district}</p>
                         </div>
                       </div>
-                      <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-black text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded-full">
                         {c.points} pts
                       </span>
                     </div>
@@ -1158,17 +1158,17 @@ export const CommunityPlatform = () => {
               {/* 4. DIRECT LINK TO EXPERT EXTENSION OFFICERS */}
               <div className="p-5 bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-white backdrop-blur-xl rounded-3xl border border-emerald-300 shadow-md space-y-3">
                 <div className="flex items-center gap-2">
-                  <BadgeCheck className="w-4 h-4 text-emerald-700" />
+                  <BadgeCheck className="w-4 h-4 text-botanical-600" />
                   <h4 className="text-xs font-black text-emerald-950 font-display">
                     Need Direct Officer Triage?
                   </h4>
                 </div>
-                <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
+                <p className="text-[11px] text-ink-muted font-medium leading-relaxed">
                   Connect with certified Department of Agriculture agronomists and soil chemists for precision lab diagnostics.
                 </p>
                 <Link
                   to="/experts"
-                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 bg-botanical hover:bg-botanical text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5"
                 >
                   <span>Consult Verified Officers →</span>
                 </Link>
@@ -1182,15 +1182,15 @@ export const CommunityPlatform = () => {
         {/* 🌟 4. TAB VIEW 2: FULL-SCREEN PEST RADAR & HEATMAP */}
         {activeMainTab === 'radar' && (
           <div className="bg-white/85 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/90 shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <Radio className="w-5 h-5 text-rose-600 animate-pulse" />
-                  <h2 className="text-xl font-black text-slate-900 font-display">
+                  <h2 className="text-xl font-black text-botanical font-display">
                     National Real-Time Pest Outbreak Radar &amp; Heatmap 🗺️
                   </h2>
                 </div>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-ink-muted font-medium">
                   Live geo-fenced pest pressure telemetry reported by verified farmers &amp; Department of Agriculture extension scouts
                 </p>
               </div>
@@ -1211,7 +1211,7 @@ export const CommunityPlatform = () => {
                   <span className="font-mono text-emerald-400 flex items-center gap-1.5 font-bold">
                     <Activity className="w-4 h-4 text-emerald-400" /> GPS RADAR FREQ: 433 MHz
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">SRI LANKA AGRI-GRID</span>
+                  <span className="text-[10px] text-ink-subtle font-mono">SRI LANKA AGRI-GRID</span>
                 </div>
 
                 <div className="relative h-64 my-2">
@@ -1236,20 +1236,20 @@ export const CommunityPlatform = () => {
                   })}
                 </div>
 
-                <div className="flex justify-between items-center relative z-10 text-[10px] text-slate-400 font-mono">
+                <div className="flex justify-between items-center relative z-10 text-[10px] text-ink-subtle font-mono">
                   <span>RADAR RADIUS: 15.0 KM</span>
                   <span>DATA REFRESH: REAL-TIME TLS 1.3</span>
                 </div>
               </div>
 
               {/* SELECTED HOTSPOT TELEMETRY */}
-              <div className="lg:col-span-5 p-6 bg-slate-50/90 rounded-3xl border border-slate-200/80 space-y-4 shadow-xs">
+              <div className="lg:col-span-5 p-6 bg-slate-50/90 rounded-3xl border border-hairline space-y-4 shadow-xs">
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider block">
+                    <span className="text-[10px] font-black uppercase text-ink-subtle tracking-wider block">
                       Selected Radar Cluster
                     </span>
-                    <h3 className="text-lg font-black text-slate-900 font-display">
+                    <h3 className="text-lg font-black text-botanical font-display">
                       {selectedHotspot.location}
                     </h3>
                     <p className="text-xs font-bold text-rose-700">{selectedHotspot.pest}</p>
@@ -1265,28 +1265,28 @@ export const CommunityPlatform = () => {
 
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="p-3 bg-white rounded-2xl border border-slate-200/70">
-                    <span className="text-[10px] font-black uppercase text-slate-400 block">Reports Filed</span>
-                    <span className="font-extrabold text-slate-800">{selectedHotspot.reportedCount} Verified Growers</span>
+                    <span className="text-[10px] font-black uppercase text-ink-subtle block">Reports Filed</span>
+                    <span className="font-extrabold text-ink">{selectedHotspot.reportedCount} Verified Growers</span>
                   </div>
                   <div className="p-3 bg-white rounded-2xl border border-slate-200/70">
-                    <span className="text-[10px] font-black uppercase text-slate-400 block">Outbreak Time</span>
-                    <span className="font-extrabold text-slate-800">{selectedHotspot.timeline}</span>
+                    <span className="text-[10px] font-black uppercase text-ink-subtle block">Outbreak Time</span>
+                    <span className="font-extrabold text-ink">{selectedHotspot.timeline}</span>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[10px] font-black uppercase text-slate-400 block">Affected Crops</span>
+                  <span className="text-[10px] font-black uppercase text-ink-subtle block">Affected Crops</span>
                   <div className="flex flex-wrap gap-1">
                     {selectedHotspot.affectedCrops.map((c, i) => (
-                      <span key={i} className="px-2.5 py-1 bg-white border border-slate-200 text-slate-700 font-extrabold text-[10px] rounded-xl">
+                      <span key={i} className="px-2.5 py-1 bg-white border border-hairline text-slate-700 font-extrabold text-[10px] rounded-xl">
                         🌿 {c}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs text-emerald-950 space-y-1">
-                  <span className="font-black text-[10px] uppercase text-emerald-800 flex items-center gap-1">
+                <div className="p-3.5 bg-botanical-50 rounded-2xl border border-botanical-200 text-xs text-emerald-950 space-y-1">
+                  <span className="font-black text-[10px] uppercase text-botanical-700 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Recommended DOA Countermeasure:
                   </span>
                   <p className="font-medium leading-relaxed">{selectedHotspot.countermeasure}</p>
@@ -1300,26 +1300,26 @@ export const CommunityPlatform = () => {
         {/* 🌟 5. TAB VIEW 3: FULL VIDEO MASTERCLASSES */}
         {activeMainTab === 'videos' && (
           <div className="bg-white/85 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/90 shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="flex items-center justify-between border-b border-hairline pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <Video className="w-5 h-5 text-emerald-600" />
-                  <h2 className="text-xl font-black text-slate-900 font-display">
+                  <h2 className="text-xl font-black text-botanical font-display">
                     Certified Agronomy Video Masterclasses 🎬
                   </h2>
                 </div>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-ink-muted font-medium">
                   Practical step-by-step video guides created by Department of Agriculture officers and master organic growers
                 </p>
               </div>
-              <span className="text-xs font-bold text-slate-400">DOA Verified</span>
+              <span className="text-xs font-bold text-ink-subtle">DOA Verified</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {VIDEO_TUTORIALS.map((vid) => (
                 <div
                   key={vid.id}
-                  className="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden flex flex-col justify-between group hover:shadow-xl transition"
+                  className="bg-white rounded-3xl border border-hairline shadow-md overflow-hidden flex flex-col justify-between group hover:shadow-xl transition"
                 >
                   <div className="relative h-48 bg-slate-950 overflow-hidden">
                     <img
@@ -1331,7 +1331,7 @@ export const CommunityPlatform = () => {
                       <button
                         type="button"
                         onClick={() => setActiveVideoModal(vid)}
-                        className="w-12 h-12 rounded-full bg-white/95 text-emerald-700 flex items-center justify-center shadow-xl group-hover:scale-110 transition cursor-pointer"
+                        className="w-12 h-12 rounded-full bg-white/95 text-botanical-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition cursor-pointer"
                       >
                         <Play className="w-5 h-5 fill-emerald-700 ml-0.5" />
                       </button>
@@ -1345,14 +1345,14 @@ export const CommunityPlatform = () => {
                   </div>
 
                   <div className="p-5 space-y-2">
-                    <h4 className="font-black text-slate-900 text-sm leading-snug font-display">{vid.title}</h4>
-                    <p className="text-xs text-slate-500 font-medium">{vid.author}</p>
-                    <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">{vid.description}</p>
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[10px] font-bold text-slate-400">
+                    <h4 className="font-black text-botanical text-sm leading-snug font-display">{vid.title}</h4>
+                    <p className="text-xs text-ink-muted font-medium">{vid.author}</p>
+                    <p className="text-[11px] text-ink-subtle line-clamp-2 leading-relaxed">{vid.description}</p>
+                    <div className="flex items-center justify-between pt-2 border-t border-hairline text-[10px] font-bold text-ink-subtle">
                       <span>{vid.views}</span>
                       <button
                         onClick={() => setActiveVideoModal(vid)}
-                        className="text-emerald-700 font-black hover:underline cursor-pointer flex items-center gap-1"
+                        className="text-botanical-600 font-black hover:underline cursor-pointer flex items-center gap-1"
                       >
                         Watch Tutorial →
                       </button>
@@ -1367,52 +1367,52 @@ export const CommunityPlatform = () => {
         {/* 🌟 6. TAB VIEW 4: FULL LEADERBOARD & SENTINELS */}
         {activeMainTab === 'leaderboard' && (
           <div className="bg-white/85 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/90 shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="flex items-center justify-between border-b border-hairline pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <Award className="w-5 h-5 text-amber-500" />
-                  <h2 className="text-xl font-black text-slate-900 font-display">
+                  <h2 className="text-xl font-black text-botanical font-display">
                     Community Sentinels &amp; Knowledge Leaderboard 🏆
                   </h2>
                 </div>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-ink-muted font-medium">
                   Recognizing peer farmers and extension officers who resolve questions and maintain regional pest surveillance
                 </p>
               </div>
-              <span className="text-xs font-bold text-slate-400">Updated Monthly</span>
+              <span className="text-xs font-bold text-ink-subtle">Updated Monthly</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {TOP_CONTRIBUTORS.map((c) => (
                 <div
                   key={c.rank}
-                  className="p-5 bg-slate-50/90 rounded-3xl border border-slate-200/80 space-y-3.5 shadow-xs hover:border-emerald-300 transition"
+                  className="p-5 bg-slate-50/90 rounded-3xl border border-hairline space-y-3.5 shadow-xs hover:border-emerald-300 transition"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-white text-2xl flex items-center justify-center border border-slate-200 shadow-inner">
+                      <div className="w-12 h-12 rounded-2xl bg-white text-2xl flex items-center justify-center border border-hairline shadow-inner">
                         {c.avatar}
                       </div>
                       <div>
-                        <h4 className="font-black text-slate-900 text-sm font-display">{c.name}</h4>
-                        <p className="text-xs font-bold text-emerald-700">{c.role} • 📍 {c.district}</p>
+                        <h4 className="font-black text-botanical text-sm font-display">{c.name}</h4>
+                        <p className="text-xs font-bold text-botanical-600">{c.role} • 📍 {c.district}</p>
                       </div>
                     </div>
-                    <span className="text-sm font-black text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300">
+                    <span className="text-sm font-black text-botanical-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300">
                       Rank #{c.rank}
                     </span>
                   </div>
 
                   <div className="p-3 bg-white rounded-2xl border border-slate-200/70 text-xs flex justify-between items-center font-semibold">
-                    <span className="text-slate-500">Specialty: <strong className="text-slate-800">{c.specialty}</strong></span>
-                    <span className="text-emerald-700 font-extrabold">{c.solvedCount} Solutions Verified</span>
+                    <span className="text-ink-muted">Specialty: <strong className="text-ink">{c.specialty}</strong></span>
+                    <span className="text-botanical-600 font-extrabold">{c.solvedCount} Solutions Verified</span>
                   </div>
 
                   <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60">
                     <span className={`text-[10px] font-black py-1 px-3 rounded-xl border ${c.badgeColor}`}>
                       {c.badge}
                     </span>
-                    <span className="font-black text-slate-900 font-display">{c.points} Total Reputation Pts</span>
+                    <span className="font-black text-botanical font-display">{c.points} Total Reputation Pts</span>
                   </div>
                 </div>
               ))}
@@ -1430,24 +1430,24 @@ export const CommunityPlatform = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-4 relative"
+              className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-hairline space-y-4 relative"
             >
-              <div className="flex justify-between items-start border-b border-slate-100 pb-3">
+              <div className="flex justify-between items-start border-b border-hairline pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-botanical-600 flex items-center justify-center">
                     <Video className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-slate-900 font-display">
+                    <h3 className="text-base font-black text-botanical font-display">
                       {activeVideoModal.title}
                     </h3>
-                    <p className="text-xs text-slate-400">{activeVideoModal.author}</p>
+                    <p className="text-xs text-ink-subtle">{activeVideoModal.author}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveVideoModal(null)}
-                  className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-slate-100 text-ink-muted hover:bg-slate-200 flex items-center justify-center transition cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1460,7 +1460,7 @@ export const CommunityPlatform = () => {
                   className="w-full h-full object-cover opacity-70"
                 />
                 <div className="absolute inset-0 bg-slate-950/40 flex flex-col items-center justify-center space-y-3 p-6 text-center text-white">
-                  <div className="w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-2xl shadow-emerald-600/40 animate-pulse">
+                  <div className="w-16 h-16 rounded-full bg-botanical text-white flex items-center justify-center shadow-2xl shadow-emerald-600/40 animate-pulse">
                     <Play className="w-7 h-7 fill-white ml-1" />
                   </div>
                   <p className="text-xs font-bold bg-slate-900/80 px-3 py-1 rounded-full border border-emerald-400/40 text-emerald-300">
@@ -1469,7 +1469,7 @@ export const CommunityPlatform = () => {
                 </div>
               </div>
 
-              <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs text-emerald-950 font-medium">
+              <div className="p-3.5 bg-botanical-50 rounded-2xl border border-botanical-200 text-xs text-emerald-950 font-medium">
                 <strong>Course Summary:</strong> {activeVideoModal.description}
               </div>
 

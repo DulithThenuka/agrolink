@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { cropsAPI } from '../services/api';
 import { BuyCropModal } from '../components/BuyCropModal';
 import { MarketPriceTicker } from '../components/MarketPriceTicker';
@@ -162,6 +163,7 @@ export const Home = () => {
 
   const navigate = useNavigate();
   const { user, isFarmer, isAuthenticated } = useAuth();
+  const { t } = useLanguage();
 
   const isCropOwner = (c) =>
     Boolean(
@@ -220,10 +222,10 @@ export const Home = () => {
             <div className="lg:col-span-6 space-y-7 text-left">
               <div data-reveal="hero" className="flex items-center gap-3">
                 <Badge tone="botanical" dot>
-                  Sri Lanka Agrarian Exchange
+                  {t.hero.badge}
                 </Badge>
                 <span className="font-mono text-[11px] text-ink-subtle hidden sm:inline">
-                  24 Districts &middot; Live Telemetry
+                  {t.hero.meta}
                 </span>
               </div>
 
@@ -231,16 +233,16 @@ export const Home = () => {
                 data-reveal="hero"
                 className="font-display text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold tracking-tight text-botanical leading-[1.06]"
               >
-                Protect your harvest{' '}
-                <HandDrawnAccent color="#B85D2B">before losses</HandDrawnAccent>{' '}
-                take root.
+                {t.hero.titleBefore}{' '}
+                <HandDrawnAccent color="#B85D2B">{t.hero.titleAccent}</HandDrawnAccent>{' '}
+                {t.hero.titleAfter}
               </h1>
 
               <p
                 data-reveal="hero"
                 className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl"
               >
-                AgroLink unifies AI leaf-disease diagnostics, regional weather risk, verified farm machinery, and escrow-backed wholesale produce trade in one field-ready platform.
+                {t.hero.subtitle}
               </p>
 
               <div data-reveal="hero" className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -248,7 +250,7 @@ export const Home = () => {
                   onClick={() => smartNavigate('/disease-detection')}
                   className="agri-btn-primary px-6 py-3.5 text-sm cursor-pointer"
                 >
-                  <span>Run Crop Risk Check</span>
+                  <span>{t.hero.ctaPrimary}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -256,7 +258,7 @@ export const Home = () => {
                   to="/crops"
                   className="agri-btn-secondary px-6 py-3.5 text-sm"
                 >
-                  <span>Browse Live Harvests</span>
+                  <span>{t.hero.ctaSecondary}</span>
                   <ArrowUpRight className="w-4 h-4 text-ink-subtle" />
                 </Link>
               </div>
@@ -268,15 +270,15 @@ export const Home = () => {
               >
                 <div>
                   <span className="font-mono text-sm font-semibold text-botanical tabular-nums">0%</span>
-                  <p className="text-[11px] text-ink-muted mt-0.5">Middleman markup</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">{t.hero.stat1Label}</p>
                 </div>
                 <div className="border-l border-hairline pl-4">
                   <span className="font-mono text-sm font-semibold text-botanical tabular-nums">24h</span>
-                  <p className="text-[11px] text-ink-muted mt-0.5">Early blight alerts</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">{t.hero.stat2Label}</p>
                 </div>
                 <div className="border-l border-hairline pl-4">
                   <span className="font-mono text-sm font-semibold text-botanical tabular-nums">Escrow</span>
-                  <p className="text-[11px] text-ink-muted mt-0.5">Protected settlement</p>
+                  <p className="text-[11px] text-ink-muted mt-0.5">{t.hero.stat3Label}</p>
                 </div>
               </div>
             </div>
@@ -347,11 +349,11 @@ export const Home = () => {
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-botanical-600" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical">
-                Today&rsquo;s Agriculture Snapshot
+                {t.snapshot.heading}
               </span>
             </div>
             <span className="font-mono text-[11px] text-ink-subtle">
-              Regional Telemetry &middot; Synced 15m ago
+              {t.snapshot.synced}
             </span>
           </div>
 

@@ -70,12 +70,12 @@ export const Profile = () => {
 
   const roleBadgeColor =
     isAdmin ? 'bg-purple-100 text-purple-800 border-purple-200' :
-    isFarmer ? 'bg-emerald-100 text-emerald-800 border-emerald-200' :
+    isFarmer ? 'bg-emerald-100 text-botanical-700 border-botanical-200' :
     isSupplier ? 'bg-blue-100 text-blue-800 border-blue-200' :
     isLogistics ? 'bg-amber-100 text-amber-800 border-amber-200' :
     isExpert ? 'bg-teal-100 text-teal-800 border-teal-200' :
     isBusinessBuyer ? 'bg-indigo-100 text-indigo-800 border-indigo-200' :
-    'bg-emerald-100 text-emerald-800 border-emerald-200';
+    'bg-emerald-100 text-botanical-700 border-botanical-200';
 
   // Role Capabilities
   const roleCapabilities =
@@ -329,22 +329,22 @@ export const Profile = () => {
       {/* ==================================================================== */}
       {/* 1. TOP NAV & BREADCRUMB                                              */}
       {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-botanical">
               Profile &amp; Settings
             </h1>
             <span className="text-lg" title={roleTitle}>{roleEmoji}</span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Manage your account credentials, regional preferences, and security protocols.
           </p>
         </div>
 
         <Link
           to="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-botanical-600 hover:text-botanical-700 transition self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Dashboard</span>
@@ -353,7 +353,7 @@ export const Profile = () => {
 
       {/* Global feedback message if profile updated */}
       {profileSaveSuccess && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2 shadow-2xs">
+        <div className="p-3.5 rounded-xl bg-botanical-50 border border-botanical-200 text-botanical-700 text-xs font-semibold flex items-center gap-2 shadow-2xs">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>Profile information successfully updated!</span>
         </div>
@@ -366,12 +366,12 @@ export const Profile = () => {
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           {/* Avatar Container */}
           <div className="relative shrink-0">
-            <div className="w-22 h-22 sm:w-24 sm:h-24 rounded-2xl bg-emerald-800 text-white flex items-center justify-center text-2xl sm:text-3xl font-bold tracking-tight shadow-md border-2 border-emerald-700/20">
+            <div className="w-22 h-22 sm:w-24 sm:h-24 rounded-2xl bg-botanical text-white flex items-center justify-center text-2xl sm:text-3xl font-bold tracking-tight shadow-md border-2 border-emerald-700/20">
               {getInitials(user?.name, user?.email)}
             </div>
             <div
               title={roleTitle}
-              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-white shadow-xs border border-slate-200 flex items-center justify-center text-base"
+              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-white shadow-xs border border-hairline flex items-center justify-center text-base"
             >
               {roleEmoji}
             </div>
@@ -382,15 +382,15 @@ export const Profile = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 capitalize">
+                  <h2 className="text-xl sm:text-2xl font-bold text-botanical capitalize">
                     {user?.name || (user?.email ? user.email.split('@')[0] : 'Platform User')}
                   </h2>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-botanical-50 text-botanical-600 text-[11px] font-semibold border border-botanical-200">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>Verified</span>
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5">
+                <p className="text-xs sm:text-sm text-ink-muted font-normal mt-0.5">
                   {user?.email}
                 </p>
               </div>
@@ -400,9 +400,9 @@ export const Profile = () => {
                 <button
                   type="button"
                   onClick={() => setIsEditingProfile(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition self-center sm:self-start shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-semibold transition self-center sm:self-start shadow-2xs"
                 >
-                  <Edit3 className="w-3.5 h-3.5 text-slate-600" />
+                  <Edit3 className="w-3.5 h-3.5 text-ink-muted" />
                   <span>Edit Profile</span>
                 </button>
               )}
@@ -415,20 +415,20 @@ export const Profile = () => {
               </span>
 
               {(user?.location || profileData?.district) && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                  <MapPin className="w-3 h-3 text-slate-500" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-hairline">
+                  <MapPin className="w-3 h-3 text-ink-muted" />
                   <span>{user?.location || profileData?.district}</span>
                 </span>
               )}
 
               {user?.phone && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                  <Phone className="w-3 h-3 text-slate-500" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-hairline">
+                  <Phone className="w-3 h-3 text-ink-muted" />
                   <span>{user.phone}</span>
                 </span>
               )}
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-botanical-50 text-botanical-700 border border-botanical-200">
                 <Shield className="w-3 h-3 text-emerald-600" />
                 <span>JWT Encrypted Session Active</span>
               </span>
@@ -441,60 +441,60 @@ export const Profile = () => {
       {/* 3. PERSONAL INFORMATION                                              */}
       {/* ==================================================================== */}
       <section className="agri-card p-6 sm:p-7 bg-white space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3 border-b border-hairline">
           <div className="flex items-center gap-2">
-            <UserIcon className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-base font-bold text-slate-900">Personal Information</h3>
+            <UserIcon className="w-4 h-4 text-botanical-600" />
+            <h3 className="text-base font-bold text-botanical">Personal Information</h3>
           </div>
           {isEditingProfile ? (
-            <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+            <span className="text-[11px] font-medium text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded-md border border-botanical-200">
               Editing Mode
             </span>
           ) : (
-            <span className="text-xs text-slate-400 font-medium">Standard Account Records</span>
+            <span className="text-xs text-ink-subtle font-medium">Standard Account Records</span>
           )}
         </div>
 
         {!isEditingProfile ? (
           /* View Mode: Label & Current Value */
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
-            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">
+            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">
                 Full Legal Name
               </span>
-              <p className="text-sm font-semibold text-slate-900 capitalize">
+              <p className="text-sm font-semibold text-botanical capitalize">
                 {user?.name || 'Not provided'}
               </p>
             </div>
 
-            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">
+            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">
                 Email Address
               </span>
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-slate-900">
+                <p className="text-sm font-semibold text-botanical">
                   {user?.email || 'Not provided'}
                 </p>
-                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100/60 px-2 py-0.2 rounded">
+                <span className="text-[10px] font-semibold text-botanical-600 bg-emerald-100/60 px-2 py-0.2 rounded">
                   Primary
                 </span>
               </div>
             </div>
 
-            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">
+            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">
                 Phone Contact
               </span>
-              <p className="text-sm font-semibold text-slate-900">
+              <p className="text-sm font-semibold text-botanical">
                 {user?.phone || 'Not provided'}
               </p>
             </div>
 
-            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">
+            <div className="space-y-1 bg-slate-50/60 p-3.5 rounded-xl border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">
                 Registered Province / Location
               </span>
-              <p className="text-sm font-semibold text-slate-900">
+              <p className="text-sm font-semibold text-botanical">
                 {user?.location || 'Sri Lanka'}
               </p>
             </div>
@@ -504,7 +504,7 @@ export const Profile = () => {
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Full Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -513,24 +513,24 @@ export const Profile = () => {
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   placeholder="e.g., Nimal Jayawardena"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white shadow-2xs"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white shadow-2xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                  Email Address <span className="text-slate-400 font-normal">(Primary Auth Identifier)</span>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                  Email Address <span className="text-ink-subtle font-normal">(Primary Auth Identifier)</span>
                 </label>
                 <input
                   type="email"
                   disabled
                   value={user?.email || ''}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-100 text-slate-500 cursor-not-allowed"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-hairline bg-slate-100 text-ink-muted cursor-not-allowed"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Phone Number
                 </label>
                 <input
@@ -538,12 +538,12 @@ export const Profile = () => {
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
                   placeholder="e.g., +94 77 123 4567"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white shadow-2xs"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white shadow-2xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Operating Location / District
                 </label>
                 <input
@@ -551,7 +551,7 @@ export const Profile = () => {
                   value={editLocation}
                   onChange={(e) => setEditLocation(e.target.value)}
                   placeholder="e.g., Nuwara Eliya, Central Province"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white shadow-2xs"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white shadow-2xs"
                 />
               </div>
             </div>
@@ -559,7 +559,7 @@ export const Profile = () => {
             <div className="flex items-center gap-2 pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-botanical hover:bg-botanical-600 text-white text-xs font-semibold transition shadow-2xs"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Changes</span>
@@ -568,7 +568,7 @@ export const Profile = () => {
               <button
                 type="button"
                 onClick={handleCancelProfileEdit}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-hairline hover:bg-canvas text-slate-700 text-xs font-semibold transition shadow-2xs"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Cancel</span>
@@ -582,10 +582,10 @@ export const Profile = () => {
       {/* 4. ROLE / ACCOUNT INFORMATION                                        */}
       {/* ==================================================================== */}
       <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3 border-b border-hairline">
           <div className="flex items-center gap-2">
-            <Award className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-base font-bold text-slate-900">Role &amp; Account Information</h3>
+            <Award className="w-4 h-4 text-botanical-600" />
+            <h3 className="text-base font-bold text-botanical">Role &amp; Account Information</h3>
           </div>
           <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${roleBadgeColor}`}>
             {roleTitle}
@@ -593,12 +593,12 @@ export const Profile = () => {
         </div>
 
         <div className="space-y-3">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-900">
+              <span className="text-xs font-bold text-botanical">
                 Assigned Platform Capabilities
               </span>
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-[11px] font-mono text-ink-muted">
                 Role: {user?.role || 'BUYER'}
               </span>
             </div>
@@ -629,14 +629,14 @@ export const Profile = () => {
       {/* ==================================================================== */}
       {isFarmer && (
         <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-hairline">
             <div className="flex items-center gap-2">
-              <Sprout className="w-4 h-4 text-emerald-700" />
-              <h3 className="text-base font-bold text-slate-900">Farmer Operational Profile</h3>
+              <Sprout className="w-4 h-4 text-botanical-600" />
+              <h3 className="text-base font-bold text-botanical">Farmer Operational Profile</h3>
             </div>
             <Link
               to="/crops"
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+              className="text-xs font-semibold text-botanical-600 hover:text-botanical-700 flex items-center gap-1"
             >
               <span>Manage My Crops</span>
               <ChevronRight className="w-3 h-3" />
@@ -644,29 +644,29 @@ export const Profile = () => {
           </div>
 
           {loadingProfile ? (
-            <div className="flex items-center gap-2 text-xs text-slate-500 py-3">
-              <Loader2 className="w-4 h-4 animate-spin text-emerald-700" />
+            <div className="flex items-center gap-2 text-xs text-ink-muted py-3">
+              <Loader2 className="w-4 h-4 animate-spin text-botanical-600" />
               <span>Loading farm statistics and primary crops...</span>
             </div>
           ) : (
             <div className="space-y-4">
               {/* Farmer Metrics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Farm District</span>
-                  <p className="text-sm font-bold text-slate-900 mt-0.5">{profileData?.district || user?.location || 'Central'}</p>
+                <div className="p-3 rounded-xl bg-canvas border border-hairline">
+                  <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">Farm District</span>
+                  <p className="text-sm font-bold text-botanical mt-0.5">{profileData?.district || user?.location || 'Central'}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Completed Orders</span>
-                  <p className="text-sm font-bold text-slate-900 mt-0.5">{profileData?.completedOrdersCount || 482}</p>
+                <div className="p-3 rounded-xl bg-canvas border border-hairline">
+                  <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">Completed Orders</span>
+                  <p className="text-sm font-bold text-botanical mt-0.5">{profileData?.completedOrdersCount || 482}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">On-Time Delivery</span>
-                  <p className="text-sm font-bold text-emerald-700 mt-0.5">{profileData?.onTimeDeliveryRate || 96.0}%</p>
+                <div className="p-3 rounded-xl bg-canvas border border-hairline">
+                  <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">On-Time Delivery</span>
+                  <p className="text-sm font-bold text-botanical-600 mt-0.5">{profileData?.onTimeDeliveryRate || 96.0}%</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Satisfaction</span>
-                  <p className="text-sm font-bold text-emerald-700 mt-0.5">{profileData?.buyerSatisfactionRate || 97.0}%</p>
+                <div className="p-3 rounded-xl bg-canvas border border-hairline">
+                  <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">Satisfaction</span>
+                  <p className="text-sm font-bold text-botanical-600 mt-0.5">{profileData?.buyerSatisfactionRate || 97.0}%</p>
                 </div>
               </div>
 
@@ -678,23 +678,23 @@ export const Profile = () => {
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {profileData.crops.slice(0, 3).map((crop) => (
-                      <div key={crop.id} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between">
+                      <div key={crop.id} className="p-3 rounded-xl border border-hairline bg-slate-50/50 flex flex-col justify-between">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-900">{crop.name}</span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                          <span className="text-xs font-bold text-botanical">{crop.name}</span>
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-botanical-700">
                             {crop.category}
                           </span>
                         </div>
-                        <div className="flex justify-between items-center mt-2 text-[11px] text-slate-500">
+                        <div className="flex justify-between items-center mt-2 text-[11px] text-ink-muted">
                           <span>{crop.quantityKg || 0} kg available</span>
-                          <span className="font-bold text-emerald-700">LKR {crop.pricePerKg}/kg</span>
+                          <span className="font-bold text-botanical-600">LKR {crop.pricePerKg}/kg</span>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="p-3 bg-slate-50 rounded-xl text-center text-xs text-slate-500">
+                <div className="p-3 bg-canvas rounded-xl text-center text-xs text-ink-muted">
                   No active crop listings currently published. You can add new harvests via the crops registry.
                 </div>
               )}
@@ -705,14 +705,14 @@ export const Profile = () => {
 
       {(isBuyer || isBusinessBuyer) && (
         <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-hairline">
             <div className="flex items-center gap-2">
-              <Store className="w-4 h-4 text-emerald-700" />
-              <h3 className="text-base font-bold text-slate-900">Buyer Procurement Profile</h3>
+              <Store className="w-4 h-4 text-botanical-600" />
+              <h3 className="text-base font-bold text-botanical">Buyer Procurement Profile</h3>
             </div>
             <Link
               to="/orders"
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+              className="text-xs font-semibold text-botanical-600 hover:text-botanical-700 flex items-center gap-1"
             >
               <span>View Escrow Orders</span>
               <ChevronRight className="w-3 h-3" />
@@ -720,21 +720,21 @@ export const Profile = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Trust Score</span>
-              <p className="text-sm font-bold text-slate-900 mt-0.5">{profileData?.buyerTrustScore || 4.9} / 5.0</p>
+            <div className="p-3 rounded-xl bg-canvas border border-hairline">
+              <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">Trust Score</span>
+              <p className="text-sm font-bold text-botanical mt-0.5">{profileData?.buyerTrustScore || 4.9} / 5.0</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">On-Time Payment</span>
-              <p className="text-sm font-bold text-emerald-700 mt-0.5">{profileData?.onTimePaymentRate || 99.1}%</p>
+            <div className="p-3 rounded-xl bg-canvas border border-hairline">
+              <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">On-Time Payment</span>
+              <p className="text-sm font-bold text-botanical-600 mt-0.5">{profileData?.onTimePaymentRate || 99.1}%</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Cancellation Rate</span>
-              <p className="text-sm font-bold text-slate-900 mt-0.5">{profileData?.orderCancellationRate || 1.2}%</p>
+            <div className="p-3 rounded-xl bg-canvas border border-hairline">
+              <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">Cancellation Rate</span>
+              <p className="text-sm font-bold text-botanical mt-0.5">{profileData?.orderCancellationRate || 1.2}%</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Fulfillment Satisfaction</span>
-              <p className="text-sm font-bold text-emerald-700 mt-0.5">{profileData?.farmerSatisfactionRate || 98.0}%</p>
+            <div className="p-3 rounded-xl bg-canvas border border-hairline">
+              <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">Fulfillment Satisfaction</span>
+              <p className="text-sm font-bold text-botanical-600 mt-0.5">{profileData?.farmerSatisfactionRate || 98.0}%</p>
             </div>
           </div>
         </section>
@@ -742,14 +742,14 @@ export const Profile = () => {
 
       {isLogistics && (
         <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-hairline">
             <div className="flex items-center gap-2">
-              <Truck className="w-4 h-4 text-emerald-700" />
-              <h3 className="text-base font-bold text-slate-900">Logistics &amp; Fleet Profile</h3>
+              <Truck className="w-4 h-4 text-botanical-600" />
+              <h3 className="text-base font-bold text-botanical">Logistics &amp; Fleet Profile</h3>
             </div>
             <Link
               to="/logistics"
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+              className="text-xs font-semibold text-botanical-600 hover:text-botanical-700 flex items-center gap-1"
             >
               <span>Dispatch Board</span>
               <ChevronRight className="w-3 h-3" />
@@ -757,17 +757,17 @@ export const Profile = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">Service Coverage</span>
-              <p className="font-semibold text-slate-900 mt-1">Western, Central &amp; Southern Corridors</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">Service Coverage</span>
+              <p className="font-semibold text-botanical mt-1">Western, Central &amp; Southern Corridors</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">Vehicle Fleet Types</span>
-              <p className="font-semibold text-slate-900 mt-1">Refrigerated Vans &amp; Open Bed Trucks</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">Vehicle Fleet Types</span>
+              <p className="font-semibold text-botanical mt-1">Refrigerated Vans &amp; Open Bed Trucks</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">Transit Safety Protocol</span>
-              <p className="font-semibold text-emerald-700 mt-1">Temperature Monitored &amp; GPS Tracked</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">Transit Safety Protocol</span>
+              <p className="font-semibold text-botanical-600 mt-1">Temperature Monitored &amp; GPS Tracked</p>
             </div>
           </div>
         </section>
@@ -775,14 +775,14 @@ export const Profile = () => {
 
       {isSupplier && (
         <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-hairline">
             <div className="flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-emerald-700" />
-              <h3 className="text-base font-bold text-slate-900">Agricultural Supplier Profile</h3>
+              <Briefcase className="w-4 h-4 text-botanical-600" />
+              <h3 className="text-base font-bold text-botanical">Agricultural Supplier Profile</h3>
             </div>
             <Link
               to="/supplier-marketplace"
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+              className="text-xs font-semibold text-botanical-600 hover:text-botanical-700 flex items-center gap-1"
             >
               <span>Supplier Marketplace</span>
               <ChevronRight className="w-3 h-3" />
@@ -790,13 +790,13 @@ export const Profile = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">Catalog Focus</span>
-              <p className="font-semibold text-slate-900 mt-1">Certified Seeds, Organic Fertilizers &amp; Drip Irrigation</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">Catalog Focus</span>
+              <p className="font-semibold text-botanical mt-1">Certified Seeds, Organic Fertilizers &amp; Drip Irrigation</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">Service Territory</span>
-              <p className="font-semibold text-slate-900 mt-1">{user?.location || 'Island-wide Sri Lanka'}</p>
+            <div className="p-3.5 rounded-xl bg-canvas border border-hairline">
+              <span className="text-ink-subtle font-bold uppercase tracking-wider text-[10px] block">Service Territory</span>
+              <p className="font-semibold text-botanical mt-1">{user?.location || 'Island-wide Sri Lanka'}</p>
             </div>
           </div>
         </section>
@@ -806,13 +806,13 @@ export const Profile = () => {
       {/* 6. PREFERENCES                                                       */}
       {/* ==================================================================== */}
       <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3 border-b border-hairline">
           <div className="flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-base font-bold text-slate-900">Preferences</h3>
+            <Sliders className="w-4 h-4 text-botanical-600" />
+            <h3 className="text-base font-bold text-botanical">Preferences</h3>
           </div>
           {prefSaveMsg && (
-            <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            <span className="text-xs font-semibold text-botanical-600 bg-botanical-50 px-2.5 py-0.5 rounded-full border border-botanical-200">
               {prefSaveMsg}
             </span>
           )}
@@ -822,13 +822,13 @@ export const Profile = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             {/* Language */}
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Interface Language
               </label>
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
+                className="w-full px-3 py-2 rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
               >
                 <option value="en">English (Official System Default)</option>
                 <option value="si">Sinhala (සිංහල)</option>
@@ -838,13 +838,13 @@ export const Profile = () => {
 
             {/* Measurement Units */}
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Measurement Units
               </label>
               <select
                 value={units}
                 onChange={(e) => setUnits(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
+                className="w-full px-3 py-2 rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
               >
                 <option value="metric">Metric (Kilograms, Hectares, Litres)</option>
                 <option value="imperial">Imperial (Pounds, Acres, Gallons)</option>
@@ -853,13 +853,13 @@ export const Profile = () => {
 
             {/* Theme */}
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Visual Theme
               </label>
               <select
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
+                className="w-full px-3 py-2 rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
               >
                 <option value="light">AgroLink Pristine Light</option>
                 <option value="system">System Synchronized</option>
@@ -868,13 +868,13 @@ export const Profile = () => {
 
             {/* Regional Focus */}
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Regional Market Focus
               </label>
               <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
+                className="w-full px-3 py-2 rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs font-medium"
               >
                 <option value="Central">Central Province (Kandy, Nuwara Eliya, Matale)</option>
                 <option value="Western">Western Province (Colombo, Gampaha, Kalutara)</option>
@@ -905,20 +905,20 @@ export const Profile = () => {
       {/* 7. NOTIFICATION SETTINGS                                             */}
       {/* ==================================================================== */}
       <section className="agri-card p-6 sm:p-7 bg-white space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3 border-b border-hairline">
           <div className="flex items-center gap-2">
-            <Bell className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-base font-bold text-slate-900">Notification Settings</h3>
+            <Bell className="w-4 h-4 text-botanical-600" />
+            <h3 className="text-base font-bold text-botanical">Notification Settings</h3>
           </div>
           <div className="flex items-center gap-3">
             {notifSaveMsg && (
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              <span className="text-xs font-semibold text-botanical-600 bg-botanical-50 px-2 py-0.5 rounded-full border border-botanical-200">
                 {notifSaveMsg}
               </span>
             )}
             <Link
               to="/notifications"
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+              className="text-xs font-semibold text-botanical-600 hover:text-botanical-700 flex items-center gap-1"
             >
               <span>View Inbox</span>
               <ChevronRight className="w-3 h-3" />
@@ -926,12 +926,12 @@ export const Profile = () => {
           </div>
         </div>
 
-        <div className="divide-y divide-slate-100 text-xs">
+        <div className="divide-y divide-hairline text-xs">
           {/* Channel 1: In-App Alerts */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className="font-bold text-slate-900 block">In-App Platform Alerts</span>
-              <span className="text-slate-500 text-[11px]">
+              <span className="font-bold text-botanical block">In-App Platform Alerts</span>
+              <span className="text-ink-muted text-[11px]">
                 Receive instant toast badges for incoming orders, status changes, and logistics updates.
               </span>
             </div>
@@ -939,7 +939,7 @@ export const Profile = () => {
               type="button"
               onClick={() => handleToggleNotif('inAppAlerts')}
               className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-200 ease-in-out shrink-0 ${
-                notifPrefs.inAppAlerts ? 'bg-emerald-700 justify-end' : 'bg-slate-200 justify-start'
+                notifPrefs.inAppAlerts ? 'bg-botanical justify-end' : 'bg-slate-200 justify-start'
               }`}
             >
               <div className="bg-white w-4 h-4 rounded-full shadow-md"></div>
@@ -949,8 +949,8 @@ export const Profile = () => {
           {/* Channel 2: Order & Escrow Updates */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className="font-bold text-slate-900 block">Order &amp; Escrow Milestones</span>
-              <span className="text-slate-500 text-[11px]">
+              <span className="font-bold text-botanical block">Order &amp; Escrow Milestones</span>
+              <span className="text-ink-muted text-[11px]">
                 Direct alerts when payments enter escrow, shipments are verified, or funds release.
               </span>
             </div>
@@ -958,7 +958,7 @@ export const Profile = () => {
               type="button"
               onClick={() => handleToggleNotif('orderUpdates')}
               className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-200 ease-in-out shrink-0 ${
-                notifPrefs.orderUpdates ? 'bg-emerald-700 justify-end' : 'bg-slate-200 justify-start'
+                notifPrefs.orderUpdates ? 'bg-botanical justify-end' : 'bg-slate-200 justify-start'
               }`}
             >
               <div className="bg-white w-4 h-4 rounded-full shadow-md"></div>
@@ -968,8 +968,8 @@ export const Profile = () => {
           {/* Channel 3: Weather & Agronomic Advisories */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className="font-bold text-slate-900 block">Agronomic &amp; Weather Advisories</span>
-              <span className="text-slate-500 text-[11px]">
+              <span className="font-bold text-botanical block">Agronomic &amp; Weather Advisories</span>
+              <span className="text-ink-muted text-[11px]">
                 Early warnings for extreme regional rainfall, pest alerts, and post-harvest advisories.
               </span>
             </div>
@@ -977,7 +977,7 @@ export const Profile = () => {
               type="button"
               onClick={() => handleToggleNotif('weatherAdvisories')}
               className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-200 ease-in-out shrink-0 ${
-                notifPrefs.weatherAdvisories ? 'bg-emerald-700 justify-end' : 'bg-slate-200 justify-start'
+                notifPrefs.weatherAdvisories ? 'bg-botanical justify-end' : 'bg-slate-200 justify-start'
               }`}
             >
               <div className="bg-white w-4 h-4 rounded-full shadow-md"></div>
@@ -987,8 +987,8 @@ export const Profile = () => {
           {/* Channel 4: Email Digests */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className="font-bold text-slate-900 block">Email Transaction Summaries</span>
-              <span className="text-slate-500 text-[11px]">
+              <span className="font-bold text-botanical block">Email Transaction Summaries</span>
+              <span className="text-ink-muted text-[11px]">
                 Receive periodic transaction digests and official receipt confirmations via {user?.email}.
               </span>
             </div>
@@ -996,7 +996,7 @@ export const Profile = () => {
               type="button"
               onClick={() => handleToggleNotif('emailDigests')}
               className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-200 ease-in-out shrink-0 ${
-                notifPrefs.emailDigests ? 'bg-emerald-700 justify-end' : 'bg-slate-200 justify-start'
+                notifPrefs.emailDigests ? 'bg-botanical justify-end' : 'bg-slate-200 justify-start'
               }`}
             >
               <div className="bg-white w-4 h-4 rounded-full shadow-md"></div>
@@ -1009,33 +1009,33 @@ export const Profile = () => {
       {/* 8. SECURITY & PASSWORD                                               */}
       {/* ==================================================================== */}
       <section className="agri-card p-6 sm:p-7 bg-white space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3 border-b border-hairline">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-base font-bold text-slate-900">Security &amp; Authentication</h3>
+            <Lock className="w-4 h-4 text-botanical-600" />
+            <h3 className="text-base font-bold text-botanical">Security &amp; Authentication</h3>
           </div>
-          <span className="text-xs text-slate-400 font-medium">Bcrypt Encrypted</span>
+          <span className="text-xs text-ink-subtle font-medium">Bcrypt Encrypted</span>
         </div>
 
         {/* Security Session Overview */}
-        <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 bg-canvas rounded-xl border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-emerald-100 text-botanical-700 flex items-center justify-center font-bold">
               <Shield className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 block">JWT Session Active</span>
-              <span className="text-slate-500 text-[11px]">HMAC-SHA256 Token Protocol with Role Verification</span>
+              <span className="font-bold text-botanical block">JWT Session Active</span>
+              <span className="text-ink-muted text-[11px]">HMAC-SHA256 Token Protocol with Role Verification</span>
             </div>
           </div>
-          <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 self-start sm:self-auto">
+          <span className="text-[11px] font-semibold text-botanical-600 bg-botanical-50 px-2.5 py-1 rounded-md border border-botanical-200 self-start sm:self-auto">
             Session Protected
           </span>
         </div>
 
         {/* Password Feedback */}
         {passwordSuccessMsg && (
-          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+          <div className="p-3 rounded-xl bg-botanical-50 border border-botanical-200 text-botanical-700 text-xs font-semibold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{passwordSuccessMsg}</span>
           </div>
@@ -1051,7 +1051,7 @@ export const Profile = () => {
         {/* Password Change Form */}
         <form onSubmit={handlePasswordChange} className="space-y-4">
           <div className="space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
               Current Password <span className="text-rose-500">*</span>
             </label>
             <input
@@ -1060,13 +1060,13 @@ export const Profile = () => {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Enter current password"
-              className="w-full sm:max-w-md px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs"
+              className="w-full sm:max-w-md px-3 py-2 text-xs rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 New Password (minimum 6 characters) <span className="text-rose-500">*</span>
               </label>
               <input
@@ -1075,12 +1075,12 @@ export const Profile = () => {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new secure password"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Confirm New Password <span className="text-rose-500">*</span>
               </label>
               <input
@@ -1089,7 +1089,7 @@ export const Profile = () => {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-hairline focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white shadow-2xs"
               />
             </div>
           </div>
@@ -1098,7 +1098,7 @@ export const Profile = () => {
             <button
               type="submit"
               disabled={savingPassword}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition disabled:opacity-50 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-botanical hover:bg-botanical-600 text-white text-xs font-semibold transition disabled:opacity-50 shadow-2xs"
             >
               {savingPassword ? (
                 <>
@@ -1123,7 +1123,7 @@ export const Profile = () => {
         <div className="flex items-center justify-between pb-3 border-b border-rose-100">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-rose-700" />
-            <h3 className="text-base font-bold text-slate-900">Danger Zone</h3>
+            <h3 className="text-base font-bold text-botanical">Danger Zone</h3>
           </div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100/60 px-2 py-0.5 rounded">
             Sensitive Session Actions
@@ -1132,19 +1132,19 @@ export const Profile = () => {
 
         <div className="space-y-3 text-xs">
           {/* Reset Device Cache Option */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-hairline">
             <div>
-              <span className="font-bold text-slate-900 block">Reset Local Preferences &amp; Cache</span>
-              <span className="text-slate-500 text-[11px]">
+              <span className="font-bold text-botanical block">Reset Local Preferences &amp; Cache</span>
+              <span className="text-ink-muted text-[11px]">
                 Clears device-stored language, units, and notification toggle defaults.
               </span>
             </div>
             <button
               type="button"
               onClick={handleClearLocalCache}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition self-start sm:self-auto shrink-0 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-hairline hover:bg-slate-100 text-slate-700 text-xs font-semibold transition self-start sm:self-auto shrink-0 shadow-2xs"
             >
-              <Trash2 className="w-3.5 h-3.5 text-slate-500" />
+              <Trash2 className="w-3.5 h-3.5 text-ink-muted" />
               <span>Reset Cache</span>
             </button>
           </div>
@@ -1152,8 +1152,8 @@ export const Profile = () => {
           {/* Logout Action */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-rose-200">
             <div>
-              <span className="font-bold text-slate-900 block">Sign Out of AgroLink</span>
-              <span className="text-slate-500 text-[11px]">
+              <span className="font-bold text-botanical block">Sign Out of AgroLink</span>
+              <span className="text-ink-muted text-[11px]">
                 Terminates current session token on this device. You will need to re-authenticate with your password.
               </span>
             </div>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sprout,
@@ -175,7 +175,7 @@ function buildLocalPlanningData(crop, location, landSize) {
 
 function RiskBadge({ level }) {
   const styles = {
-    LOW: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    LOW: 'bg-botanical-50 text-botanical-700 border-botanical-200',
     MODERATE: 'bg-amber-50 text-amber-800 border-amber-200',
     HIGH: 'bg-red-50 text-red-800 border-red-200',
   };
@@ -194,8 +194,8 @@ function RiskBadge({ level }) {
 function SectionHeader({ title, subtitle }) {
   return (
     <div className="mb-4">
-      <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">{title}</h2>
-      {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+      <h2 className="text-sm font-bold text-botanical uppercase tracking-wider">{title}</h2>
+      {subtitle && <p className="text-xs text-ink-muted mt-0.5">{subtitle}</p>}
     </div>
   );
 }
@@ -379,13 +379,13 @@ export const CropAdvisor = () => {
   // â”€â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   return (
-    <div className="bg-[#FBFBFA] min-h-screen text-slate-900 font-sans p-4 sm:p-6 lg:p-8 space-y-6 text-left overflow-x-hidden">
+    <div className="bg-canvas min-h-screen text-botanical font-sans p-4 sm:p-6 lg:p-8 space-y-6 text-left overflow-x-hidden">
 
       {/* â”€â”€ PAGE HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-hairline">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Crop Advisor</h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-xl">
+          <h1 className="text-2xl font-bold text-botanical tracking-tight">Crop Advisor</h1>
+          <p className="text-sm text-ink-muted mt-1 max-w-xl">
             Build a farm plan using your location, land, soil, water availability and budget.
           </p>
         </div>
@@ -397,7 +397,7 @@ export const CropAdvisor = () => {
               className="agri-btn-secondary text-xs"
               title="Pre-fill with your registered farm data"
             >
-              <Sprout className="w-3.5 h-3.5 text-emerald-700" />
+              <Sprout className="w-3.5 h-3.5 text-botanical-600" />
               Use My Farm Data
             </button>
           )}
@@ -611,7 +611,7 @@ export const CropAdvisor = () => {
                   Reset Inputs
                 </button>
                 {lastAnalyzedTime && (
-                  <span className="text-xs text-slate-400 flex items-center gap-1">
+                  <span className="text-xs text-ink-subtle flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     Last analyzed: {lastAnalyzedTime}
                   </span>
@@ -629,7 +629,7 @@ export const CropAdvisor = () => {
 
           {/* Right: what is considered */}
           <div className="lg:col-span-1">
-            <div className="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3 h-full">
+            <div className="bg-canvas rounded-xl border border-hairline p-4 space-y-3 h-full">
               <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">What will be considered?</h3>
               {[
                 { icon: MapPin, label: 'Location', desc: 'District climate & rainfall patterns' },
@@ -639,13 +639,13 @@ export const CropAdvisor = () => {
                 { icon: Calendar, label: 'Season', desc: 'Seasonal crop calendar alignment' },
                 { icon: TrendingUp, label: 'Budget', desc: 'Cost feasibility for the plan' },
               ].map(({ icon: Icon, label, desc }) => (
-                <div key={label} className="flex items-start gap-2.5 text-xs text-slate-600">
-                  <div className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                <div key={label} className="flex items-start gap-2.5 text-xs text-ink-muted">
+                  <div className="w-6 h-6 rounded-md bg-botanical-50 text-botanical-600 flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <span className="font-semibold text-slate-800">{label}</span>
-                    <p className="text-slate-500 text-[11px] mt-0.5">{desc}</p>
+                    <span className="font-semibold text-ink">{label}</span>
+                    <p className="text-ink-muted text-[11px] mt-0.5">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -657,9 +657,9 @@ export const CropAdvisor = () => {
       {/* â”€â”€ ANALYZING STATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {isAnalyzing && (
         <div className="agri-card p-8 text-center space-y-3" aria-live="polite" aria-busy="true">
-          <Loader2 className="w-7 h-7 animate-spin text-emerald-700 mx-auto" aria-hidden="true" />
-          <p className="text-sm font-semibold text-slate-800">Analyzing farm conditionsâ€¦</p>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <Loader2 className="w-7 h-7 animate-spin text-botanical-600 mx-auto" aria-hidden="true" />
+          <p className="text-sm font-semibold text-ink">Analyzing farm conditionsâ€¦</p>
+          <p className="text-xs text-ink-muted max-w-sm mx-auto">
             Processing your inputs against crop suitability data.
           </p>
         </div>
@@ -668,11 +668,11 @@ export const CropAdvisor = () => {
       {/* â”€â”€ EMPTY / READY STATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {!isAnalyzing && !isSuccess && (
         <div className="agri-card p-10 text-center space-y-3">
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
+          <div className="w-11 h-11 rounded-xl bg-botanical-50 text-botanical-600 flex items-center justify-center mx-auto">
             <Sprout className="w-5 h-5" />
           </div>
-          <h3 className="text-base font-bold text-slate-900">Enter your farm conditions above</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <h3 className="text-base font-bold text-botanical">Enter your farm conditions above</h3>
+          <p className="text-xs text-ink-muted max-w-sm mx-auto">
             Fill in the fields on the left, then click <strong>Analyze Farm</strong> to generate your crop plan.
           </p>
         </div>
@@ -691,22 +691,22 @@ export const CropAdvisor = () => {
               subtitle={`Analysis for ${form.location} Â· ${form.landSize} acres Â· ${form.season}`}
             />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-1">
-                <p className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider">Recommended Crop</p>
-                <p className="text-xl font-bold text-slate-900">{planData.recommendedCrop}</p>
+              <div className="bg-botanical-50 border border-botanical-200 rounded-xl p-4 space-y-1">
+                <p className="text-[10px] uppercase font-bold text-botanical-600 tracking-wider">Recommended Crop</p>
+                <p className="text-xl font-bold text-botanical">{planData.recommendedCrop}</p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
-                <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Expected Harvest</p>
-                <p className="text-sm font-semibold text-slate-800">{planData.harvestPeriod}</p>
+              <div className="bg-canvas border border-hairline rounded-xl p-4 space-y-1">
+                <p className="text-[10px] uppercase font-bold text-ink-muted tracking-wider">Expected Harvest</p>
+                <p className="text-sm font-semibold text-ink">{planData.harvestPeriod}</p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
-                <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Advisory Risk</p>
+              <div className="bg-canvas border border-hairline rounded-xl p-4 space-y-1">
+                <p className="text-[10px] uppercase font-bold text-ink-muted tracking-wider">Advisory Risk</p>
                 <RiskBadge level={planData.riskLevel} />
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
-                <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Illustrative Cost</p>
-                <p className="text-sm font-semibold text-slate-800">LKR {planData.estimatedCostTotal.toLocaleString()}</p>
-                <p className="text-[10px] text-slate-400">Example estimate</p>
+              <div className="bg-canvas border border-hairline rounded-xl p-4 space-y-1">
+                <p className="text-[10px] uppercase font-bold text-ink-muted tracking-wider">Illustrative Cost</p>
+                <p className="text-sm font-semibold text-ink">LKR {planData.estimatedCostTotal.toLocaleString()}</p>
+                <p className="text-[10px] text-ink-subtle">Example estimate</p>
               </div>
             </div>
           </div>
@@ -716,30 +716,30 @@ export const CropAdvisor = () => {
             <SectionHeader title="Financial Summary" subtitle="Illustrative figures only â€” verify with current local market data." />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
               <div>
-                <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Estimated Cost</p>
-                <p className="text-lg font-bold text-slate-900">LKR {planData.estimatedCostTotal.toLocaleString()}</p>
+                <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Estimated Cost</p>
+                <p className="text-lg font-bold text-botanical">LKR {planData.estimatedCostTotal.toLocaleString()}</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Expected Yield</p>
-                <p className="text-lg font-bold text-slate-900">{planData.baseYield.toFixed(1)} MT</p>
+                <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Expected Yield</p>
+                <p className="text-lg font-bold text-botanical">{planData.baseYield.toFixed(1)} MT</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Price Range</p>
-                <p className="text-lg font-bold text-slate-900">LKR {planData.minPrice}â€“{planData.maxPrice}/kg</p>
+                <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Price Range</p>
+                <p className="text-lg font-bold text-botanical">LKR {planData.minPrice}â€“{planData.maxPrice}/kg</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Estimated Revenue</p>
-                <p className="text-base font-bold text-slate-900">
+                <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Estimated Revenue</p>
+                <p className="text-base font-bold text-botanical">
                   LKR {(planData.minPrice * planData.baseYield * 1000).toLocaleString()}â€“{(planData.maxPrice * planData.baseYield * 1000).toLocaleString()}
                 </p>
               </div>
             </div>
-            <p className="text-xs font-semibold text-slate-600 mb-3">Cost Breakdown</p>
+            <p className="text-xs font-semibold text-ink-muted mb-3">Cost Breakdown</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {planData.costBreakdown.map((item) => (
-                <div key={item.label} className="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1">
-                  <p className="text-[10px] text-slate-500 font-medium">{item.label}</p>
-                  <p className="text-sm font-bold text-slate-900">LKR {item.amount.toLocaleString()}</p>
+                <div key={item.label} className="bg-canvas border border-hairline rounded-lg p-3 space-y-1">
+                  <p className="text-[10px] text-ink-muted font-medium">{item.label}</p>
+                  <p className="text-sm font-bold text-botanical">LKR {item.amount.toLocaleString()}</p>
                 </div>
               ))}
             </div>
@@ -751,57 +751,57 @@ export const CropAdvisor = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-xs min-w-[480px]" role="table" aria-label="Crop comparison table">
                 <thead>
-                  <tr className="border-b border-slate-200 text-left">
-                    <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Crop</th>
-                    <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Suitability</th>
-                    <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Est. Yield</th>
-                    <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Harvest Time</th>
-                    <th scope="col" className="pb-2 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Price Range</th>
+                  <tr className="border-b border-hairline text-left">
+                    <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Crop</th>
+                    <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Suitability</th>
+                    <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Est. Yield</th>
+                    <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Harvest Time</th>
+                    <th scope="col" className="pb-2 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Price Range</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-hairline">
                   {planData.recommendedCrops.map((crop, idx) => (
                     <tr
                       key={crop.name}
                       onClick={() => setSelectedCropIndex(idx)}
                       onKeyDown={(e) => e.key === 'Enter' && setSelectedCropIndex(idx)}
-                      className={`cursor-pointer transition ${selectedCropIndex === idx ? 'bg-emerald-50/50' : 'hover:bg-slate-50'}`}
+                      className={`cursor-pointer transition ${selectedCropIndex === idx ? 'bg-emerald-50/50' : 'hover:bg-canvas'}`}
                       tabIndex={0}
                       aria-selected={selectedCropIndex === idx}
                       role="row"
                     >
                       <td className="py-3 pr-4">
                         <div className="flex items-center gap-2">
-                          {selectedCropIndex === idx && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />}
-                          <span className="font-semibold text-slate-900">{crop.name}</span>
+                          {selectedCropIndex === idx && <span className="w-1.5 h-1.5 rounded-full bg-botanical shrink-0" aria-hidden="true" />}
+                          <span className="font-semibold text-botanical">{crop.name}</span>
                         </div>
                       </td>
                       <td className="py-3 pr-4">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${crop.suitability === 'High' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-800'}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${crop.suitability === 'High' ? 'bg-botanical-50 border-botanical-200 text-botanical-700' : 'bg-amber-50 border-amber-200 text-amber-800'}`}>
                           {crop.suitability}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 text-slate-600">{crop.yieldEst}</td>
-                      <td className="py-3 pr-4 text-slate-600">{crop.harvestTime}</td>
-                      <td className="py-3 text-slate-600">{crop.priceRange}</td>
+                      <td className="py-3 pr-4 text-ink-muted">{crop.yieldEst}</td>
+                      <td className="py-3 pr-4 text-ink-muted">{crop.harvestTime}</td>
+                      <td className="py-3 text-ink-muted">{crop.priceRange}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-[10px] text-slate-400 mt-3">* Figures are illustrative. Actual results depend on field management, weather and market conditions.</p>
+            <p className="text-[10px] text-ink-subtle mt-3">* Figures are illustrative. Actual results depend on field management, weather and market conditions.</p>
           </div>
 
           {/* â”€â”€ RISK & WEATHER ADVISORY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <div className="agri-card p-5 sm:p-6">
             <SectionHeader title="Farm Risk & Weather Advisory" />
             <div className={`rounded-xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start gap-4 ${
-              planData.riskLevel === 'LOW' ? 'bg-emerald-50 border-emerald-200' :
+              planData.riskLevel === 'LOW' ? 'bg-botanical-50 border-botanical-200' :
               planData.riskLevel === 'HIGH' ? 'bg-red-50 border-red-200' :
               'bg-amber-50 border-amber-200'
             }`}>
               <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                planData.riskLevel === 'LOW' ? 'bg-emerald-100 text-emerald-700' :
+                planData.riskLevel === 'LOW' ? 'bg-emerald-100 text-botanical-600' :
                 planData.riskLevel === 'HIGH' ? 'bg-red-100 text-red-700' :
                 'bg-amber-100 text-amber-700'
               }`} aria-hidden="true">
@@ -811,13 +811,13 @@ export const CropAdvisor = () => {
               </div>
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-bold text-slate-900">{planData.advisoryTitle}</p>
+                  <p className="text-sm font-bold text-botanical">{planData.advisoryTitle}</p>
                   <RiskBadge level={planData.riskLevel} />
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed">{planData.advice}</p>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[10px] text-ink-muted">
                   Advisory reflects typical seasonal conditions. Check live forecasts via the{' '}
-                  <Link to="/weather" className="underline hover:text-emerald-700">Weather module</Link>.
+                  <Link to="/weather" className="underline hover:text-botanical-600">Weather module</Link>.
                 </p>
               </div>
             </div>
@@ -827,7 +827,7 @@ export const CropAdvisor = () => {
           <div className="agri-card p-0 overflow-hidden">
 
             {/* Tab Nav */}
-            <div className="border-b border-slate-200 overflow-x-auto">
+            <div className="border-b border-hairline overflow-x-auto">
               <div className="flex min-w-max" role="tablist" aria-label="Farm planning sections">
                 {TABS.map((tab) => {
                   const Icon = tab.icon;
@@ -842,8 +842,8 @@ export const CropAdvisor = () => {
                       onClick={() => setActiveTab(tab.id)}
                       className={`flex items-center gap-1.5 px-4 py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition ${
                         active
-                          ? 'text-emerald-700 border-emerald-600 bg-emerald-50/40'
-                          : 'text-slate-500 border-transparent hover:text-slate-700 hover:bg-slate-50'
+                          ? 'text-botanical-600 border-emerald-600 bg-emerald-50/40'
+                          : 'text-ink-muted border-transparent hover:text-slate-700 hover:bg-canvas'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -867,7 +867,7 @@ export const CropAdvisor = () => {
                     {planData.growthStages.map((stage, idx) => (
                       <div key={idx} className="flex flex-col items-center text-center min-w-[130px] flex-1">
                         <div className="flex items-center w-full">
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${idx === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 border border-slate-300'}`}>
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${idx === 0 ? 'bg-botanical text-white' : 'bg-slate-100 text-ink-muted border border-slate-300'}`}>
                             {idx + 1}
                           </div>
                           {idx < planData.growthStages.length - 1 && (
@@ -875,9 +875,9 @@ export const CropAdvisor = () => {
                           )}
                         </div>
                         <div className="mt-3 px-2 space-y-1">
-                          <p className="text-xs font-semibold text-slate-800">{stage.stage}</p>
-                          <p className="text-[10px] text-emerald-700 font-medium">{stage.days} days</p>
-                          <p className="text-[10px] text-slate-500 leading-relaxed">{stage.desc}</p>
+                          <p className="text-xs font-semibold text-ink">{stage.stage}</p>
+                          <p className="text-[10px] text-botanical-600 font-medium">{stage.days} days</p>
+                          <p className="text-[10px] text-ink-muted leading-relaxed">{stage.desc}</p>
                         </div>
                       </div>
                     ))}
@@ -888,32 +888,32 @@ export const CropAdvisor = () => {
                     {planData.growthStages.map((stage, idx) => (
                       <div key={idx} className="flex gap-3">
                         <div className="flex flex-col items-center">
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${idx === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 border border-slate-300'}`}>
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${idx === 0 ? 'bg-botanical text-white' : 'bg-slate-100 text-ink-muted border border-slate-300'}`}>
                             {idx + 1}
                           </div>
                           {idx < planData.growthStages.length - 1 && <div className="w-0.5 flex-1 bg-slate-200 my-1" />}
                         </div>
                         <div className="pb-5 space-y-0.5">
-                          <p className="text-xs font-semibold text-slate-800">{stage.stage}</p>
-                          <p className="text-[10px] text-emerald-700 font-medium">{stage.days} days</p>
-                          <p className="text-[10px] text-slate-500 leading-relaxed">{stage.desc}</p>
+                          <p className="text-xs font-semibold text-ink">{stage.stage}</p>
+                          <p className="text-[10px] text-botanical-600 font-medium">{stage.days} days</p>
+                          <p className="text-[10px] text-ink-muted leading-relaxed">{stage.desc}</p>
                         </div>
                       </div>
                     ))}
                   </div>
 
                   {/* Crop Rotation */}
-                  <div className="mt-6 pt-5 border-t border-slate-100">
+                  <div className="mt-6 pt-5 border-t border-hairline">
                     <SectionHeader title="Seasonal Crop Rotation" subtitle="Suggested rotation to maintain soil health and reduce disease build-up." />
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {planData.rotationCalendar.map((r, idx) => (
-                        <div key={idx} className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+                        <div key={idx} className="bg-canvas border border-hairline rounded-xl p-4 space-y-1.5">
                           <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center justify-center shrink-0">{idx + 1}</span>
-                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{r.season}</p>
+                            <span className="w-5 h-5 rounded-full bg-emerald-100 text-botanical-700 text-[10px] font-bold flex items-center justify-center shrink-0">{idx + 1}</span>
+                            <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider">{r.season}</p>
                           </div>
-                          <p className="text-sm font-semibold text-slate-900">{r.crop}</p>
-                          <p className="text-[11px] text-slate-500">{r.purpose}</p>
+                          <p className="text-sm font-semibold text-botanical">{r.crop}</p>
+                          <p className="text-[11px] text-ink-muted">{r.purpose}</p>
                         </div>
                       ))}
                     </div>
@@ -930,20 +930,20 @@ export const CropAdvisor = () => {
                   />
                   <div className="space-y-4">
                     {planData.intercroppingPairs.map((pair, idx) => (
-                      <div key={idx} className="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+                      <div key={idx} className="border border-hairline rounded-xl p-4 sm:p-5 space-y-3">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="text-sm font-bold text-slate-900">{planData.recommendedCrop} + {pair.partner}</p>
-                            <p className="text-xs text-slate-500 mt-0.5">{pair.synergy}</p>
+                            <p className="text-sm font-bold text-botanical">{planData.recommendedCrop} + {pair.partner}</p>
+                            <p className="text-xs text-ink-muted mt-0.5">{pair.synergy}</p>
                           </div>
-                          <span className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
+                          <span className="px-2.5 py-1 rounded-md bg-botanical-50 border border-botanical-200 text-botanical-700 text-[11px] font-semibold">
                             Ratio: {pair.ratio}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed">{pair.desc}</p>
-                        <div className="flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-200">
-                          <Info className="w-3 h-3 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
-                          <p className="text-[11px] text-slate-500">
+                        <p className="text-xs text-ink-muted leading-relaxed">{pair.desc}</p>
+                        <div className="flex items-start gap-2 p-3 rounded-lg bg-canvas border border-hairline">
+                          <Info className="w-3 h-3 text-ink-subtle shrink-0 mt-0.5" aria-hidden="true" />
+                          <p className="text-[11px] text-ink-muted">
                             <strong>Reported impact:</strong> {pair.impact}
                           </p>
                         </div>
@@ -965,22 +965,22 @@ export const CropAdvisor = () => {
                   <div className="hidden sm:block overflow-x-auto">
                     <table className="w-full text-xs" role="table" aria-label="Fertigation schedule">
                       <thead>
-                        <tr className="border-b border-slate-200 text-left">
-                          <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Period</th>
-                          <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Stage</th>
-                          <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Fertilizer</th>
-                          <th scope="col" className="pb-2 pr-4 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Method</th>
-                          <th scope="col" className="pb-2 text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Water/Day</th>
+                        <tr className="border-b border-hairline text-left">
+                          <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Period</th>
+                          <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Stage</th>
+                          <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Fertilizer</th>
+                          <th scope="col" className="pb-2 pr-4 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Method</th>
+                          <th scope="col" className="pb-2 text-[10px] text-ink-muted font-semibold uppercase tracking-wider">Water/Day</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-hairline">
                         {planData.fertigationSchedule.map((row, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50 transition">
-                            <td className="py-3 pr-4 font-semibold text-slate-800 whitespace-nowrap">{row.week}</td>
-                            <td className="py-3 pr-4 text-slate-600 whitespace-nowrap">{row.stage}</td>
-                            <td className="py-3 pr-4 text-slate-800 font-medium">{row.fertilizer}</td>
-                            <td className="py-3 pr-4 text-slate-600">{row.method}</td>
-                            <td className="py-3 text-slate-600">{row.waterPerDay || 'â€”'}</td>
+                          <tr key={idx} className="hover:bg-canvas transition">
+                            <td className="py-3 pr-4 font-semibold text-ink whitespace-nowrap">{row.week}</td>
+                            <td className="py-3 pr-4 text-ink-muted whitespace-nowrap">{row.stage}</td>
+                            <td className="py-3 pr-4 text-ink font-medium">{row.fertilizer}</td>
+                            <td className="py-3 pr-4 text-ink-muted">{row.method}</td>
+                            <td className="py-3 text-ink-muted">{row.waterPerDay || 'â€”'}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -990,13 +990,13 @@ export const CropAdvisor = () => {
                   {/* Mobile stacked cards */}
                   <div className="sm:hidden space-y-3">
                     {planData.fertigationSchedule.map((row, idx) => (
-                      <div key={idx} className="border border-slate-200 rounded-xl p-4 space-y-2">
+                      <div key={idx} className="border border-hairline rounded-xl p-4 space-y-2">
                         <div className="flex justify-between items-start">
-                          <p className="text-xs font-bold text-slate-900">{row.week}</p>
-                          <span className="text-[10px] text-slate-500">{row.stage}</span>
+                          <p className="text-xs font-bold text-botanical">{row.week}</p>
+                          <span className="text-[10px] text-ink-muted">{row.stage}</span>
                         </div>
-                        <p className="text-xs font-semibold text-slate-800">{row.fertilizer}</p>
-                        <div className="flex items-center justify-between text-[11px] text-slate-500">
+                        <p className="text-xs font-semibold text-ink">{row.fertilizer}</p>
+                        <div className="flex items-center justify-between text-[11px] text-ink-muted">
                           <span>Method: {row.method}</span>
                           {row.waterPerDay && <span>Water: {row.waterPerDay}</span>}
                         </div>
@@ -1004,8 +1004,8 @@ export const CropAdvisor = () => {
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-start gap-2 p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
-                    <Info className="w-3 h-3 shrink-0 mt-0.5 text-slate-400" aria-hidden="true" />
+                  <div className="mt-4 flex items-start gap-2 p-3 rounded-lg bg-canvas border border-hairline text-[11px] text-ink-muted">
+                    <Info className="w-3 h-3 shrink-0 mt-0.5 text-ink-subtle" aria-hidden="true" />
                     This is an example starting schedule. Do not modify fertilizer types or quantities without agronomic guidance. Always use soil test results and DOA recommendations as the primary reference.
                   </div>
                 </div>
@@ -1024,7 +1024,7 @@ export const CropAdvisor = () => {
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <label htmlFor="price-slider" className="text-xs font-semibold text-slate-700">Price Change</label>
-                        <span className={`text-xs font-bold tabular-nums ${priceVariance > 0 ? 'text-emerald-700' : priceVariance < 0 ? 'text-red-600' : 'text-slate-500'}`}>
+                        <span className={`text-xs font-bold tabular-nums ${priceVariance > 0 ? 'text-botanical-600' : priceVariance < 0 ? 'text-red-600' : 'text-ink-muted'}`}>
                           {priceVariance > 0 ? '+' : ''}{priceVariance}%
                         </span>
                       </div>
@@ -1042,7 +1042,7 @@ export const CropAdvisor = () => {
                         aria-valuenow={priceVariance}
                         aria-valuetext={`${priceVariance > 0 ? '+' : ''}${priceVariance}% price change`}
                       />
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-[10px] text-ink-subtle">
                         <span>âˆ’30%</span><span>0</span><span>+30%</span>
                       </div>
                     </div>
@@ -1051,7 +1051,7 @@ export const CropAdvisor = () => {
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <label htmlFor="yield-slider" className="text-xs font-semibold text-slate-700">Yield Change</label>
-                        <span className={`text-xs font-bold tabular-nums ${yieldVariance > 0 ? 'text-emerald-700' : yieldVariance < 0 ? 'text-red-600' : 'text-slate-500'}`}>
+                        <span className={`text-xs font-bold tabular-nums ${yieldVariance > 0 ? 'text-botanical-600' : yieldVariance < 0 ? 'text-red-600' : 'text-ink-muted'}`}>
                           {yieldVariance > 0 ? '+' : ''}{yieldVariance}%
                         </span>
                       </div>
@@ -1069,40 +1069,40 @@ export const CropAdvisor = () => {
                         aria-valuenow={yieldVariance}
                         aria-valuetext={`${yieldVariance > 0 ? '+' : ''}${yieldVariance}% yield change`}
                       />
-                      <div className="flex justify-between text-[10px] text-slate-400">
+                      <div className="flex justify-between text-[10px] text-ink-subtle">
                         <span>âˆ’30%</span><span>0</span><span>+30%</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Scenario result */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-xl">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 sm:p-5 bg-canvas border border-hairline rounded-xl">
                     <div>
-                      <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Base Case</p>
-                      <p className="text-base font-bold text-slate-900">{planData.baseYield.toFixed(1)} MT</p>
-                      <p className="text-[10px] text-slate-400">yield</p>
+                      <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Base Case</p>
+                      <p className="text-base font-bold text-botanical">{planData.baseYield.toFixed(1)} MT</p>
+                      <p className="text-[10px] text-ink-subtle">yield</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Scenario Yield</p>
-                      <p className={`text-base font-bold ${yieldVariance > 0 ? 'text-emerald-700' : yieldVariance < 0 ? 'text-red-600' : 'text-slate-900'}`}>
+                      <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Scenario Yield</p>
+                      <p className={`text-base font-bold ${yieldVariance > 0 ? 'text-botanical-600' : yieldVariance < 0 ? 'text-red-600' : 'text-botanical'}`}>
                         {scenario.adjYield} MT
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Scenario Price</p>
-                      <p className={`text-sm font-bold ${priceVariance > 0 ? 'text-emerald-700' : priceVariance < 0 ? 'text-red-600' : 'text-slate-900'}`}>
+                      <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Scenario Price</p>
+                      <p className={`text-sm font-bold ${priceVariance > 0 ? 'text-botanical-600' : priceVariance < 0 ? 'text-red-600' : 'text-botanical'}`}>
                         LKR {scenario.adjPriceMin}â€“{scenario.adjPriceMax}/kg
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mb-1">Est. Revenue</p>
-                      <p className={`text-sm font-bold ${(priceVariance + yieldVariance) > 0 ? 'text-emerald-700' : (priceVariance + yieldVariance) < 0 ? 'text-red-600' : 'text-slate-900'}`}>
+                      <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-1">Est. Revenue</p>
+                      <p className={`text-sm font-bold ${(priceVariance + yieldVariance) > 0 ? 'text-botanical-600' : (priceVariance + yieldVariance) < 0 ? 'text-red-600' : 'text-botanical'}`}>
                         LKR {scenario.minRev.toLocaleString()}â€“{scenario.maxRev.toLocaleString()}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-400 mt-3 flex items-center gap-1.5">
+                  <p className="text-[11px] text-ink-subtle mt-3 flex items-center gap-1.5">
                     <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
                     Revenue is recalculated using simple multipliers applied to illustrative base values. This is a scenario tool, not a statistical forecast.
                   </p>
@@ -1124,21 +1124,21 @@ export const CropAdvisor = () => {
                 <Link
                   key={to}
                   to={to}
-                  className="p-3.5 rounded-xl border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/30 transition block space-y-1.5 group"
+                  className="p-3.5 rounded-xl border border-hairline hover:border-emerald-600 hover:bg-emerald-50/30 transition block space-y-1.5 group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-emerald-100 transition" aria-hidden="true">
+                  <div className="w-8 h-8 rounded-lg bg-botanical-50 text-botanical-700 flex items-center justify-center group-hover:bg-emerald-100 transition" aria-hidden="true">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <p className="text-xs font-semibold text-slate-900">{label}</p>
-                  <p className="text-[11px] text-slate-500">{desc}</p>
+                  <p className="text-xs font-semibold text-botanical">{label}</p>
+                  <p className="text-[11px] text-ink-muted">{desc}</p>
                 </Link>
               ))}
             </div>
           </div>
 
           {/* â”€â”€ DISCLAIMER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-          <div className="flex items-start gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 leading-relaxed">
-            <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 p-4 rounded-xl bg-canvas border border-hairline text-xs text-ink-muted leading-relaxed">
+            <Info className="w-4 h-4 text-ink-subtle shrink-0 mt-0.5" aria-hidden="true" />
             <p>
               <strong className="text-slate-700">Decision Support Disclaimer:</strong> Analysis and recommendations are provided as planning aids only. They should be considered alongside Department of Agriculture guidelines, certified agronomist advice, and direct field observations. Do not substitute this tool for professional agricultural consultation.
             </p>
@@ -1158,16 +1158,16 @@ export const CropAdvisor = () => {
         >
           <div className="agri-modal-content max-w-2xl w-full" ref={printRef}>
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-hairline">
               <div>
-                <h2 id="plan-modal-title" className="text-base font-bold text-slate-900">Farm Plan Preview</h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h2 id="plan-modal-title" className="text-base font-bold text-botanical">Farm Plan Preview</h2>
+                <p className="text-xs text-ink-muted mt-0.5">
                   {form.location} Â· {form.landSize} acres Â· {form.season}
                 </p>
               </div>
               <button
                 onClick={() => setShowPlanModal(false)}
-                className="p-1.5 hover:bg-slate-100 rounded-lg transition text-slate-500"
+                className="p-1.5 hover:bg-slate-100 rounded-lg transition text-ink-muted"
                 aria-label="Close farm plan preview"
               >
                 <X className="w-4 h-4" />
@@ -1183,7 +1183,7 @@ export const CropAdvisor = () => {
 
               {/* Summary grid */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Plan Summary</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-3">Plan Summary</h3>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   {[
                     ['Location', form.location],
@@ -1197,9 +1197,9 @@ export const CropAdvisor = () => {
                     ['Advisory Risk', planData.riskLevel],
                     ['Illustrative Cost', `LKR ${planData.estimatedCostTotal.toLocaleString()}`],
                   ].map(([label, value]) => (
-                    <div key={label} className="bg-slate-50 rounded-lg p-2.5 border border-slate-200">
-                      <p className="text-[10px] text-slate-400 font-medium">{label}</p>
-                      <p className="font-semibold text-slate-900 mt-0.5">{value}</p>
+                    <div key={label} className="bg-canvas rounded-lg p-2.5 border border-hairline">
+                      <p className="text-[10px] text-ink-subtle font-medium">{label}</p>
+                      <p className="font-semibold text-botanical mt-0.5">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -1207,15 +1207,15 @@ export const CropAdvisor = () => {
 
               {/* Growth stages */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Growth Stages</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-3">Growth Stages</h3>
                 <div className="space-y-2">
                   {planData.growthStages.map((s, idx) => (
                     <div key={idx} className="flex gap-3 text-xs">
-                      <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[10px]">{idx + 1}</span>
+                      <span className="w-5 h-5 rounded-full bg-emerald-100 text-botanical-700 font-bold flex items-center justify-center shrink-0 text-[10px]">{idx + 1}</span>
                       <div>
-                        <span className="font-semibold text-slate-800">{s.stage}</span>
-                        <span className="text-slate-400 ml-2">({s.days} days)</span>
-                        <p className="text-slate-500 text-[11px] mt-0.5">{s.desc}</p>
+                        <span className="font-semibold text-ink">{s.stage}</span>
+                        <span className="text-ink-subtle ml-2">({s.days} days)</span>
+                        <p className="text-ink-muted text-[11px] mt-0.5">{s.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -1224,13 +1224,13 @@ export const CropAdvisor = () => {
 
               {/* Risk advisory */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Risk Advisory</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">Risk Advisory</h3>
                 <p className="text-xs text-slate-700"><strong>{planData.advisoryTitle}</strong> â€” {planData.advice}</p>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-hairline">
               <button
                 onClick={() => setShowPlanModal(false)}
                 className="agri-btn-secondary"

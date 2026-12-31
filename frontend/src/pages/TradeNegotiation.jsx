@@ -49,13 +49,13 @@ const STATUS_CONFIG = {
   'CONTRACT_CREATED': {
     label: 'Accepted • Contract Created',
     icon: BadgeCheck,
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    badgeClass: 'bg-botanical-50 text-botanical-700 border-botanical-200',
     dotClass: 'bg-emerald-500'
   },
   'Accepted': {
     label: 'Accepted',
     icon: CheckCircle2,
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    badgeClass: 'bg-botanical-50 text-botanical-700 border-botanical-200',
     dotClass: 'bg-emerald-500'
   },
   'Rejected': {
@@ -473,11 +473,11 @@ export const TradeNegotiation = () => {
         <div className="p-3 bg-rose-50 text-rose-700 rounded-2xl inline-block">
           <AlertCircle className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">Unable to load negotiation thread</h2>
-        <p className="text-xs text-slate-600">Please check your connection and try again.</p>
+        <h2 className="text-xl font-bold text-botanical">Unable to load negotiation thread</h2>
+        <p className="text-xs text-ink-muted">Please check your connection and try again.</p>
         <button
           onClick={() => window.location.reload()}
-          className="px-4 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl hover:bg-emerald-700"
+          className="px-4 py-2 bg-botanical text-white text-xs font-semibold rounded-xl hover:bg-botanical"
         >
           Try Again
         </button>
@@ -488,17 +488,17 @@ export const TradeNegotiation = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* ─── 1. HEADER ─────────────────────────────────────────────── */}
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-slate-200">
+      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-hairline">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-hairline">
               Ref: {negotiation.id}
             </span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 font-display">
+            <h1 className="text-2xl font-bold tracking-tight text-botanical font-display">
               Trade Negotiation
             </h1>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-muted">
             Review offers, propose counter-terms, and establish bilateral supply agreements.
           </p>
         </div>
@@ -510,14 +510,14 @@ export const TradeNegotiation = () => {
 
       {/* FEEDBACK BANNERS */}
       {feedbackSuccess && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-between text-xs font-medium">
+        <div className="p-3.5 rounded-xl bg-botanical-50 border border-botanical-200 text-emerald-900 flex items-center justify-between text-xs font-medium">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{feedbackSuccess}</span>
           </div>
           <button
             onClick={() => setFeedbackSuccess(null)}
-            className="p-1 hover:bg-emerald-100 rounded text-slate-600 cursor-pointer"
+            className="p-1 hover:bg-emerald-100 rounded text-ink-muted cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -540,30 +540,30 @@ export const TradeNegotiation = () => {
       )}
 
       {/* ─── 2. NEGOTIATION SUMMARY ────────────────────────────────── */}
-      <section aria-labelledby="summary-heading" className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <h2 id="summary-heading" className="text-xs font-bold uppercase tracking-wider text-slate-400">
+      <section aria-labelledby="summary-heading" className="p-5 bg-white rounded-2xl border border-hairline shadow-xs space-y-4">
+        <h2 id="summary-heading" className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
           Negotiation Summary
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
           {/* Crop */}
           <div className="space-y-0.5">
-            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+            <span className="text-[11px] text-ink-subtle font-medium flex items-center gap-1">
               <Package className="w-3.5 h-3.5 text-emerald-600" /> Commodity
             </span>
-            <p className="font-bold text-slate-900 text-sm">{negotiation.cropName}</p>
+            <p className="font-bold text-botanical text-sm">{negotiation.cropName}</p>
           </div>
 
           {/* Seller */}
           <div className="space-y-0.5">
-            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-              <User className="w-3.5 h-3.5 text-slate-500" /> Seller (Farmer)
+            <span className="text-[11px] text-ink-subtle font-medium flex items-center gap-1">
+              <User className="w-3.5 h-3.5 text-ink-muted" /> Seller (Farmer)
             </span>
-            <p className="font-semibold text-slate-900 truncate" title={negotiation.sellerName}>
+            <p className="font-semibold text-botanical truncate" title={negotiation.sellerName}>
               {negotiation.sellerName}
             </p>
             {currentUserRole === 'FARMER' && (
-              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">
+              <span className="text-[10px] font-bold text-botanical-600 bg-botanical-50 px-1.5 py-0.2 rounded">
                 (You)
               </span>
             )}
@@ -571,10 +571,10 @@ export const TradeNegotiation = () => {
 
           {/* Buyer */}
           <div className="space-y-0.5">
-            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-              <Building2 className="w-3.5 h-3.5 text-slate-500" /> Buyer
+            <span className="text-[11px] text-ink-subtle font-medium flex items-center gap-1">
+              <Building2 className="w-3.5 h-3.5 text-ink-muted" /> Buyer
             </span>
-            <p className="font-semibold text-slate-900 truncate" title={negotiation.buyerName}>
+            <p className="font-semibold text-botanical truncate" title={negotiation.buyerName}>
               {negotiation.buyerName}
             </p>
             {currentUserRole === 'BUYER' && (
@@ -586,20 +586,20 @@ export const TradeNegotiation = () => {
 
           {/* Quantity */}
           <div className="space-y-0.5">
-            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-              <Scale className="w-3.5 h-3.5 text-slate-500" /> Quantity
+            <span className="text-[11px] text-ink-subtle font-medium flex items-center gap-1">
+              <Scale className="w-3.5 h-3.5 text-ink-muted" /> Quantity
             </span>
-            <p className="font-bold text-slate-900 text-sm">
+            <p className="font-bold text-botanical text-sm">
               {latestOffer ? `${latestOffer.quantity.toLocaleString()} ${negotiation.unit}` : '500 kg'}
             </p>
           </div>
 
           {/* Original Listing Price */}
           <div className="space-y-0.5">
-            <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-              <DollarSign className="w-3.5 h-3.5 text-slate-500" /> Original Price
+            <span className="text-[11px] text-ink-subtle font-medium flex items-center gap-1">
+              <DollarSign className="w-3.5 h-3.5 text-ink-muted" /> Original Price
             </span>
-            <p className="font-semibold text-slate-600 text-sm">
+            <p className="font-semibold text-ink-muted text-sm">
               Rs. {negotiation.originalListingPrice} / {negotiation.unit}
             </p>
           </div>
@@ -609,33 +609,33 @@ export const TradeNegotiation = () => {
       {/* ─── 3. CURRENT OFFER (STRONGEST VISUAL ELEMENT) ───────────── */}
       {latestOffer && (
         <section aria-labelledby="current-offer-heading" className="p-6 bg-white rounded-2xl border-2 border-emerald-600/30 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-hairline">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <h2 id="current-offer-heading" className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              <h2 id="current-offer-heading" className="text-xs font-bold uppercase tracking-wider text-botanical-700">
                 Current Active Offer
               </h2>
             </div>
-            <span className="text-xs text-slate-500 font-medium">
-              Offered by: <strong className="text-slate-800">{latestOffer.offeredBy} ({latestOffer.senderName})</strong>
+            <span className="text-xs text-ink-muted font-medium">
+              Offered by: <strong className="text-ink">{latestOffer.offeredBy} ({latestOffer.senderName})</strong>
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
             {/* Price Column */}
             <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-botanical-700">
                 Offered Rate
               </span>
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl sm:text-4xl font-extrabold text-emerald-700 font-display">
+                <span className="text-3xl sm:text-4xl font-extrabold text-botanical-600 font-display">
                   Rs. {latestOffer.price.toLocaleString()}
                 </span>
                 <span className="text-xs font-semibold text-emerald-900">/ {negotiation.unit}</span>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-muted">
                 {latestOffer.price < negotiation.originalListingPrice ? (
-                  <span className="text-emerald-700 font-semibold inline-flex items-center gap-0.5">
+                  <span className="text-botanical-600 font-semibold inline-flex items-center gap-0.5">
                     <TrendingDown className="w-3 h-3" />
                     Rs. {negotiation.originalListingPrice - latestOffer.price} below original listing
                   </span>
@@ -646,37 +646,37 @@ export const TradeNegotiation = () => {
             </div>
 
             {/* Quantity & Total Value */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Contract Volume &amp; Total
               </span>
-              <div className="text-xl font-bold text-slate-900">
+              <div className="text-xl font-bold text-botanical">
                 {latestOffer.quantity.toLocaleString()} {negotiation.unit}
               </div>
               <p className="text-xs font-semibold text-slate-700 pt-0.5">
-                Total Value: <span className="font-extrabold text-slate-900">Rs. {(latestOffer.price * latestOffer.quantity).toLocaleString()}</span>
+                Total Value: <span className="font-extrabold text-botanical">Rs. {(latestOffer.price * latestOffer.quantity).toLocaleString()}</span>
               </p>
             </div>
 
             {/* Turn & Status Prompt */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Turn Status
               </span>
-              <div className="text-sm font-bold text-slate-800">
+              <div className="text-sm font-bold text-ink">
                 {isClosed ? (
-                  <span className="text-slate-500">Negotiation Closed</span>
+                  <span className="text-ink-muted">Negotiation Closed</span>
                 ) : isLatestOfferFromMe ? (
                   <span className="text-amber-800 flex items-center gap-1">
                     <Clock className="w-4 h-4 text-amber-600" /> Waiting for response
                   </span>
                 ) : (
-                  <span className="text-emerald-700 flex items-center gap-1">
+                  <span className="text-botanical-600 flex items-center gap-1">
                     <Info className="w-4 h-4 text-emerald-600" /> Awaiting your decision
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-ink-muted">
                 {isClosed
                   ? 'Agreement concluded.'
                   : isLatestOfferFromMe
@@ -687,8 +687,8 @@ export const TradeNegotiation = () => {
           </div>
 
           {latestOffer.note && (
-            <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-600 border border-slate-100">
-              <strong className="text-slate-800">Terms Note:</strong> {latestOffer.note}
+            <div className="p-3 bg-canvas rounded-xl text-xs text-ink-muted border border-hairline">
+              <strong className="text-ink">Terms Note:</strong> {latestOffer.note}
             </div>
           )}
         </section>
@@ -696,54 +696,54 @@ export const TradeNegotiation = () => {
 
       {/* ─── AGREED TERMS SECTION (DISPLAYED WHEN ACCEPTED) ─────────── */}
       {negotiation.status === 'CONTRACT_CREATED' && (
-        <section className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-4">
+        <section className="p-6 bg-botanical-50 border border-botanical-200 rounded-2xl space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-emerald-200/60">
             <div className="flex items-center gap-2">
-              <BadgeCheck className="w-5 h-5 text-emerald-700" />
+              <BadgeCheck className="w-5 h-5 text-botanical-600" />
               <h2 className="text-base font-bold text-emerald-950 font-display">
                 AGREED TERMS • B2B PURCHASE CONTRACT
               </h2>
             </div>
-            <span className="text-xs font-mono font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-md border border-emerald-200">
+            <span className="text-xs font-mono font-bold text-botanical-700 bg-white px-2.5 py-1 rounded-md border border-botanical-200">
               Contract ID: {negotiation.contractId || '#AGRO-B2B-8924'}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div>
-              <span className="text-emerald-800 font-medium block">Crop</span>
-              <span className="font-bold text-slate-900 text-sm">{negotiation.cropName}</span>
+              <span className="text-botanical-700 font-medium block">Crop</span>
+              <span className="font-bold text-botanical text-sm">{negotiation.cropName}</span>
             </div>
             <div>
-              <span className="text-emerald-800 font-medium block">Agreed Quantity</span>
-              <span className="font-bold text-slate-900 text-sm">
+              <span className="text-botanical-700 font-medium block">Agreed Quantity</span>
+              <span className="font-bold text-botanical text-sm">
                 {latestOffer.quantity.toLocaleString()} {negotiation.unit}
               </span>
             </div>
             <div>
-              <span className="text-emerald-800 font-medium block">Agreed Price</span>
+              <span className="text-botanical-700 font-medium block">Agreed Price</span>
               <span className="font-bold text-emerald-900 text-sm">
                 Rs. {latestOffer.price.toLocaleString()} / {negotiation.unit}
               </span>
             </div>
             <div>
-              <span className="text-emerald-800 font-medium block">Total Contract Value</span>
-              <span className="font-bold text-slate-900 text-sm">
+              <span className="text-botanical-700 font-medium block">Total Contract Value</span>
+              <span className="font-bold text-botanical text-sm">
                 Rs. {(latestOffer.price * latestOffer.quantity).toLocaleString()}
               </span>
             </div>
             <div>
-              <span className="text-emerald-800 font-medium block">Buyer</span>
-              <span className="font-semibold text-slate-900">{negotiation.buyerName}</span>
+              <span className="text-botanical-700 font-medium block">Buyer</span>
+              <span className="font-semibold text-botanical">{negotiation.buyerName}</span>
             </div>
             <div>
-              <span className="text-emerald-800 font-medium block">Seller (Grower)</span>
-              <span className="font-semibold text-slate-900">{negotiation.sellerName}</span>
+              <span className="text-botanical-700 font-medium block">Seller (Grower)</span>
+              <span className="font-semibold text-botanical">{negotiation.sellerName}</span>
             </div>
             <div className="col-span-2 flex items-center justify-end">
               <Link
                 to="/contracts"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition"
               >
                 <span>View in Contract Farming</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -756,12 +756,12 @@ export const TradeNegotiation = () => {
       {/* ─── 4. CONVERSATION / OFFER HISTORY ───────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column: Chronological Offer History */}
-        <section aria-labelledby="history-heading" className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-            <h2 id="history-heading" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+        <section aria-labelledby="history-heading" className="p-5 bg-white rounded-2xl border border-hairline shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-hairline">
+            <h2 id="history-heading" className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Offer History
             </h2>
-            <span className="text-[11px] text-slate-400 font-medium">
+            <span className="text-[11px] text-ink-subtle font-medium">
               {negotiation.offers.length} recorded propositions
             </span>
           </div>
@@ -775,7 +775,7 @@ export const TradeNegotiation = () => {
                 <div key={off.id} className="relative">
                   {idx > 0 && (
                     <div className="flex items-center justify-center py-1">
-                      <span className="text-[10px] text-slate-400 font-semibold px-2 py-0.5 rounded-full bg-slate-100 flex items-center gap-1">
+                      <span className="text-[10px] text-ink-subtle font-semibold px-2 py-0.5 rounded-full bg-slate-100 flex items-center gap-1">
                         ↓ Counter Offer
                       </span>
                     </div>
@@ -784,21 +784,21 @@ export const TradeNegotiation = () => {
                   <div className={`p-3.5 rounded-xl border text-xs space-y-1.5 transition-all ${
                     isCurrent
                       ? 'bg-emerald-50/40 border-emerald-300 ring-1 ring-emerald-400/20'
-                      : 'bg-slate-50 border-slate-200/80 text-slate-600'
+                      : 'bg-canvas border-hairline text-ink-muted'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <span className={`font-bold flex items-center gap-1 ${isBuyerParty ? 'text-sky-800' : 'text-emerald-800'}`}>
+                      <span className={`font-bold flex items-center gap-1 ${isBuyerParty ? 'text-sky-800' : 'text-botanical-700'}`}>
                         {isBuyerParty ? <Building2 className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
                         {off.offeredBy} ({off.senderName})
                       </span>
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-ink-subtle font-medium">
                         {off.timestamp}
                       </span>
                     </div>
 
                     <div className="flex items-baseline justify-between pt-1">
-                      <span className="text-base font-extrabold text-slate-900 font-display">
-                        Rs. {off.price} <span className="text-xs font-normal text-slate-500">/ {negotiation.unit}</span>
+                      <span className="text-base font-extrabold text-botanical font-display">
+                        Rs. {off.price} <span className="text-xs font-normal text-ink-muted">/ {negotiation.unit}</span>
                       </span>
                       <span className="font-semibold text-slate-700">
                         {off.quantity} {negotiation.unit}
@@ -806,14 +806,14 @@ export const TradeNegotiation = () => {
                     </div>
 
                     {off.note && (
-                      <p className="text-[11px] text-slate-500 pt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-ink-muted pt-0.5 leading-relaxed">
                         {off.note}
                       </p>
                     )}
 
                     {isCurrent && (
-                      <div className="pt-1 flex items-center gap-1 text-[10px] font-bold text-emerald-700">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                      <div className="pt-1 flex items-center gap-1 text-[10px] font-bold text-botanical-600">
+                        <span className="w-1.5 h-1.5 rounded-full bg-botanical" />
                         Current active proposition
                       </div>
                     )}
@@ -825,13 +825,13 @@ export const TradeNegotiation = () => {
         </section>
 
         {/* Right Column: Negotiation Messaging */}
-        <section aria-labelledby="messages-heading" className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+        <section aria-labelledby="messages-heading" className="p-5 bg-white rounded-2xl border border-hairline shadow-xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h2 id="messages-heading" className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                <MessageSquare className="w-3.5 h-3.5 text-slate-400" /> Negotiation Discussion
+            <div className="flex items-center justify-between pb-2 border-b border-hairline">
+              <h2 id="messages-heading" className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
+                <MessageSquare className="w-3.5 h-3.5 text-ink-subtle" /> Negotiation Discussion
               </h2>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-[11px] text-ink-subtle font-medium">
                 Direct Party Messaging
               </span>
             </div>
@@ -844,13 +844,13 @@ export const TradeNegotiation = () => {
                     key={msg.id}
                     className={`flex flex-col ${isMyMessage ? 'items-end' : 'items-start'}`}
                   >
-                    <span className="text-[10px] text-slate-400 font-medium px-1">
+                    <span className="text-[10px] text-ink-subtle font-medium px-1">
                       {msg.senderName} • {msg.timestampText}
                     </span>
                     <div className={`p-2.5 rounded-2xl max-w-[85%] leading-relaxed ${
                       isMyMessage
-                        ? 'bg-emerald-600 text-white rounded-br-xs'
-                        : 'bg-slate-100 text-slate-800 rounded-bl-xs'
+                        ? 'bg-botanical text-white rounded-br-xs'
+                        : 'bg-slate-100 text-ink rounded-bl-xs'
                     }`}>
                       {msg.text}
                     </div>
@@ -863,7 +863,7 @@ export const TradeNegotiation = () => {
 
           {/* Chat Input Bar */}
           {!isClosed ? (
-            <form onSubmit={handleSendMessage} className="pt-2 border-t border-slate-100 flex items-center gap-2">
+            <form onSubmit={handleSendMessage} className="pt-2 border-t border-hairline flex items-center gap-2">
               <input
                 type="text"
                 placeholder="Type a message or delivery note..."
@@ -874,14 +874,14 @@ export const TradeNegotiation = () => {
               <button
                 type="submit"
                 disabled={!chatInput.trim()}
-                className="p-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl transition cursor-pointer"
+                className="p-2 bg-botanical hover:bg-botanical disabled:opacity-50 text-white rounded-xl transition cursor-pointer"
                 title="Send note"
               >
                 <Send className="w-4 h-4" />
               </button>
             </form>
           ) : (
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-500">
+            <div className="p-2.5 bg-canvas border border-hairline rounded-xl text-center text-xs text-ink-muted">
               Discussion closed with negotiation completion.
             </div>
           )}
@@ -889,31 +889,31 @@ export const TradeNegotiation = () => {
       </div>
 
       {/* ─── 5. RESPONSE ACTIONS ───────────────────────────────────── */}
-      <section aria-label="Negotiation Actions" className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-4">
+      <section aria-label="Negotiation Actions" className="p-5 bg-white rounded-2xl border border-hairline shadow-xs space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
             Available Response Actions
           </h2>
-          <span className="text-xs font-semibold text-slate-600">
-            Role: <strong className="text-slate-900">{currentUserRole === 'BUYER' ? 'Buyer' : 'Seller (Farmer)'}</strong>
+          <span className="text-xs font-semibold text-ink-muted">
+            Role: <strong className="text-botanical">{currentUserRole === 'BUYER' ? 'Buyer' : 'Seller (Farmer)'}</strong>
           </span>
         </div>
 
         {/* CLOSED STATE */}
         {isClosed ? (
-          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 block">
+          <div className="p-4 bg-canvas rounded-xl border border-hairline text-center space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted block">
               Negotiation Closed
             </span>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-muted">
               This negotiation is finalized with status:{' '}
-              <strong className="text-slate-800">{negotiation.status}</strong>. No further counter-proposals can be submitted.
+              <strong className="text-ink">{negotiation.status}</strong>. No further counter-proposals can be submitted.
             </p>
             {negotiation.status === 'CONTRACT_CREATED' && (
               <div className="pt-2">
                 <Link
                   to="/contracts"
-                  className="inline-flex items-center gap-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition"
+                  className="inline-flex items-center gap-1 px-4 py-2 bg-botanical hover:bg-botanical text-white font-bold text-xs rounded-xl shadow-xs transition"
                 >
                   <span>Go to Contract Farming</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -939,7 +939,7 @@ export const TradeNegotiation = () => {
               id="accept-offer-btn"
               onClick={() => setViewState('CONFIRM_ACCEPT')}
               disabled={submittingAction}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2.5 bg-botanical hover:bg-botanical active:bg-botanical disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
             >
               <Check className="w-4 h-4" />
               <span>Accept Offer (Rs. {latestOffer.price}/kg)</span>
@@ -953,9 +953,9 @@ export const TradeNegotiation = () => {
                 setViewState('COUNTER_FORM');
               }}
               disabled={submittingAction}
-              className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 bg-white hover:bg-canvas text-ink border border-slate-300 font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+              <RefreshCw className="w-3.5 h-3.5 text-ink-muted" />
               <span>Propose Counter Offer</span>
             </button>
 
@@ -975,19 +975,19 @@ export const TradeNegotiation = () => {
       {/* ─── MODAL: COUNTER OFFER FORM ─────────────────────────────── */}
       {viewState === 'COUNTER_FORM' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl border border-hairline space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-hairline">
               <div>
-                <h3 className="text-base font-bold text-slate-900 font-display">
+                <h3 className="text-base font-bold text-botanical font-display">
                   Propose Counter Offer
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-muted">
                   Negotiate price and delivery terms for {negotiation.cropName}.
                 </p>
               </div>
               <button
                 onClick={() => setViewState('DEFAULT')}
-                className="p-1 rounded-lg hover:bg-slate-100 text-slate-400"
+                className="p-1 rounded-lg hover:bg-slate-100 text-ink-subtle"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1027,9 +1027,9 @@ export const TradeNegotiation = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
-                <span className="text-slate-500 font-medium">Total Proposed Valuation:</span>
-                <span className="font-extrabold text-emerald-800 text-sm">
+              <div className="p-3 bg-canvas rounded-xl border border-hairline flex justify-between items-center text-xs">
+                <span className="text-ink-muted font-medium">Total Proposed Valuation:</span>
+                <span className="font-extrabold text-botanical-700 text-sm">
                   Rs. {(Number(counterPrice || 0) * Number(counterQuantity || 0)).toLocaleString()}
                 </span>
               </div>
@@ -1045,18 +1045,18 @@ export const TradeNegotiation = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-hairline">
                 <button
                   type="button"
                   onClick={() => setViewState('DEFAULT')}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold rounded-xl shadow-xs cursor-pointer"
+                  className="px-4 py-2 bg-botanical hover:bg-botanical disabled:opacity-50 text-white font-bold rounded-xl shadow-xs cursor-pointer"
                 >
                   {submittingAction ? 'Submitting...' : 'Submit Counter Offer'}
                 </button>
@@ -1069,17 +1069,17 @@ export const TradeNegotiation = () => {
       {/* ─── MODAL: ACCEPT CONFIRMATION ────────────────────────────── */}
       {viewState === 'CONFIRM_ACCEPT' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 font-display">
+          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-hairline space-y-4 text-xs">
+            <div className="flex items-center justify-between pb-2 border-b border-hairline">
+              <h3 className="text-base font-bold text-botanical font-display">
                 Accept this offer?
               </h3>
-              <button onClick={() => setViewState('DEFAULT')} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setViewState('DEFAULT')} className="text-ink-subtle hover:text-ink-muted">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-1.5 text-slate-800">
+            <div className="p-4 bg-emerald-50/70 border border-botanical-200 rounded-xl space-y-1.5 text-ink">
               <div className="flex justify-between font-medium">
                 <span>Commodity:</span>
                 <span className="font-bold">{negotiation.cropName}</span>
@@ -1088,7 +1088,7 @@ export const TradeNegotiation = () => {
                 <span>Quantity:</span>
                 <span className="font-bold">{latestOffer.quantity} {negotiation.unit}</span>
               </div>
-              <div className="flex justify-between font-bold text-emerald-900 pt-1 border-t border-emerald-200">
+              <div className="flex justify-between font-bold text-emerald-900 pt-1 border-t border-botanical-200">
                 <span>Agreed Price:</span>
                 <span>Rs. {latestOffer.price} / {negotiation.unit}</span>
               </div>
@@ -1098,16 +1098,16 @@ export const TradeNegotiation = () => {
               </div>
             </div>
 
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-ink-muted leading-relaxed">
               Accepting this proposition will conclude active negotiation and automatically generate an AgroLink B2B crop supply contract backed by bank escrow.
             </p>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => setViewState('DEFAULT')}
                 disabled={submittingAction}
-                className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer"
               >
                 Cancel
               </button>
@@ -1115,7 +1115,7 @@ export const TradeNegotiation = () => {
                 type="button"
                 onClick={handleAcceptOffer}
                 disabled={submittingAction}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold rounded-xl shadow-xs transition flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 bg-botanical hover:bg-botanical disabled:opacity-50 text-white font-bold rounded-xl shadow-xs transition flex items-center gap-1 cursor-pointer"
               >
                 {submittingAction ? (
                   <span>Accepting...</span>
@@ -1134,26 +1134,26 @@ export const TradeNegotiation = () => {
       {/* ─── MODAL: REJECT CONFIRMATION ────────────────────────────── */}
       {viewState === 'CONFIRM_REJECT' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 font-display">
+          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-hairline space-y-4 text-xs">
+            <div className="flex items-center justify-between pb-2 border-b border-hairline">
+              <h3 className="text-base font-bold text-botanical font-display">
                 Decline this negotiation?
               </h3>
-              <button onClick={() => setViewState('DEFAULT')} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setViewState('DEFAULT')} className="text-ink-subtle hover:text-ink-muted">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-ink-muted leading-relaxed">
               Are you sure you want to decline this offer? Declining will close this negotiation thread and signal to the other party that an agreement could not be reached.
             </p>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => setViewState('DEFAULT')}
                 disabled={submittingAction}
-                className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 border border-slate-300 text-slate-700 font-semibold rounded-xl hover:bg-canvas cursor-pointer"
               >
                 Keep Open
               </button>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { notificationsAPI } from '../services/api';
 import {
   Sprout, LogOut, User as UserIcon, LayoutDashboard,
@@ -13,6 +14,7 @@ export const Navbar = () => {
     isFarmer, isBuyer, isBusinessBuyer,
     isLogistics, isSupplier, isAdmin,
   } = useAuth();
+  const { lang, setLang, t } = useLanguage();
 
   const [userMenuOpen, setUserMenuOpen]       = useState(false);
   const [notifDrawerOpen, setNotifDrawerOpen] = useState(false);
@@ -116,13 +118,13 @@ export const Navbar = () => {
         {/* ── DESKTOP NAVIGATION ── */}
         <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">
           <Link to="/" className={navLinkClass('/')}>
-            Home
+            {t.nav.home}
           </Link>
 
           {/* Intelligence Dropdown */}
           <div className="relative group py-1">
             <button className="flex items-center gap-1 text-[13px] font-medium text-ink-muted hover:text-botanical px-3 py-1.5 rounded-lg hover:bg-parchment/70 transition-colors cursor-pointer">
-              <span>Intelligence</span>
+              <span>{t.nav.intelligence}</span>
               <ChevronDown className="w-3.5 h-3.5 text-ink-subtle group-hover:text-botanical transition-transform duration-200 group-hover:rotate-180" />
             </button>
             <div className="absolute left-0 mt-1.5 w-64 liquid-glass rounded-xl p-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 space-y-0.5">
@@ -148,13 +150,13 @@ export const Navbar = () => {
           </div>
 
           <Link to="/equipment-rental" className={navLinkClass('/equipment-rental')}>
-            Equipment
+            {t.nav.equipment}
           </Link>
 
           {/* Exchange Dropdown */}
           <div className="relative group py-1">
             <button className="flex items-center gap-1 text-[13px] font-medium text-ink-muted hover:text-botanical px-3 py-1.5 rounded-lg hover:bg-parchment/70 transition-colors cursor-pointer">
-              <span>Exchange</span>
+              <span>{t.nav.exchange}</span>
               <ChevronDown className="w-3.5 h-3.5 text-ink-subtle group-hover:text-botanical transition-transform duration-200 group-hover:rotate-180" />
             </button>
             <div className="absolute left-0 mt-1.5 w-64 liquid-glass rounded-xl p-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 space-y-0.5">
@@ -186,35 +188,61 @@ export const Navbar = () => {
           </div>
 
           <Link to="/community" className={navLinkClass('/community')}>
-            Community
+            {t.nav.community}
           </Link>
 
           <Link to="/gov-intelligence" className={navLinkClass('/gov-intelligence')}>
-            Government
+            {t.nav.government}
           </Link>
 
           {isAuthenticated && (
             <Link to="/dashboard" className={navLinkClass('/dashboard')}>
-              Dashboard
+              {t.nav.dashboard}
             </Link>
           )}
         </nav>
 
         {/* ── RIGHT ACTIONS ── */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          {/* Trilingual Switcher (EN / සිං / தமி) */}
+          <div
+            className="hidden sm:inline-flex items-center rounded-lg border border-hairline bg-white/80 p-0.5 font-mono text-[10px]"
+            role="group"
+            aria-label="Language switcher"
+          >
+            {[
+              { code: 'en', label: 'EN' },
+              { code: 'si', label: 'සිං' },
+              { code: 'ta', label: 'தமி' },
+            ].map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                onClick={() => setLang(opt.code)}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
+                  lang === opt.code
+                    ? 'bg-botanical text-canvas'
+                    : 'text-ink-muted hover:text-botanical'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           {!isAuthenticated ? (
             <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="text-[13px] font-semibold text-ink hover:text-botanical px-3.5 py-2 rounded-lg transition-colors"
+                className="text-[13px] font-semibold text-ink hover:text-botanical px-3 py-2 rounded-lg transition-colors"
               >
-                Sign In
+                {t.nav.signIn}
               </Link>
               <Link
                 to="/register"
                 className="inline-flex items-center gap-1.5 text-[13px] font-semibold bg-botanical hover:bg-botanical-600 text-canvas px-4 py-2 rounded-xl transition-colors"
               >
-                <span>Get Started</span>
+                <span>{t.nav.getStarted}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>

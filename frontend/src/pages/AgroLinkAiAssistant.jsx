@@ -321,22 +321,22 @@ export const AgroLinkAiAssistant = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-4 text-slate-900 animate-fade-in flex flex-col min-h-[calc(100vh-120px)]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-4 text-botanical animate-fade-in flex flex-col min-h-[calc(100vh-120px)]">
       {/* ==================================================================== */}
       {/* 4. HEADER (Compact, non-marketing, clean AgroLink standard)          */}
       {/* ==================================================================== */}
       <div className="agri-card p-4 sm:p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Bot className="w-5 h-5 text-emerald-800" />
+            <h1 className="text-xl sm:text-2xl font-bold text-botanical tracking-tight flex items-center gap-2">
+              <Bot className="w-5 h-5 text-botanical-700" />
               <span>AgroLink AI Assistant</span>
             </h1>
-            <span className="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
+            <span className="inline-block px-2 py-0.5 rounded-full bg-botanical-50 text-botanical-700 text-[11px] font-semibold border border-botanical-200">
               Agronomic Advisor
             </span>
           </div>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Get help understanding your crops, services, and agricultural information.
           </p>
         </div>
@@ -344,11 +344,11 @@ export const AgroLinkAiAssistant = () => {
         {/* Toolbar: Language selector, Voice toggle, Context drawer & New chat */}
         <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
           {/* Tri-Lingual Language Selector */}
-          <div className="flex items-center p-0.5 bg-slate-100 rounded-xl border border-slate-200 text-xs">
+          <div className="flex items-center p-0.5 bg-slate-100 rounded-xl border border-hairline text-xs">
             <button
               onClick={() => setLanguage('EN')}
               className={`px-2.5 py-1 rounded-lg font-semibold transition ${
-                language === 'EN' ? 'bg-white text-emerald-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                language === 'EN' ? 'bg-white text-emerald-900 shadow-xs' : 'text-ink-muted hover:text-botanical'
               }`}
             >
               EN
@@ -356,7 +356,7 @@ export const AgroLinkAiAssistant = () => {
             <button
               onClick={() => setLanguage('SI')}
               className={`px-2.5 py-1 rounded-lg font-semibold transition ${
-                language === 'SI' ? 'bg-white text-emerald-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                language === 'SI' ? 'bg-white text-emerald-900 shadow-xs' : 'text-ink-muted hover:text-botanical'
               }`}
             >
               සිංහල
@@ -364,7 +364,7 @@ export const AgroLinkAiAssistant = () => {
             <button
               onClick={() => setLanguage('TA')}
               className={`px-2.5 py-1 rounded-lg font-semibold transition ${
-                language === 'TA' ? 'bg-white text-emerald-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                language === 'TA' ? 'bg-white text-emerald-900 shadow-xs' : 'text-ink-muted hover:text-botanical'
               }`}
             >
               தமிழ்
@@ -381,12 +381,12 @@ export const AgroLinkAiAssistant = () => {
             }}
             className={`p-2 rounded-xl border text-xs font-semibold transition flex items-center justify-center ${
               ttsEnabled
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+                ? 'bg-botanical-50 text-botanical-700 border-emerald-300'
+                : 'bg-white text-ink-muted border-hairline hover:bg-canvas'
             }`}
             title={ttsEnabled ? 'Mute spoken responses' : 'Enable voice read-out'}
           >
-            {ttsEnabled ? <Volume2 className="w-4 h-4 text-emerald-800" /> : <VolumeX className="w-4 h-4" />}
+            {ttsEnabled ? <Volume2 className="w-4 h-4 text-botanical-700" /> : <VolumeX className="w-4 h-4" />}
           </button>
 
           {/* Farm Context Toggle */}
@@ -394,12 +394,12 @@ export const AgroLinkAiAssistant = () => {
             onClick={() => setShowContextBar(!showContextBar)}
             className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 ${
               showContextBar
-                ? 'bg-slate-100 text-slate-800 border-slate-300'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                ? 'bg-slate-100 text-ink border-slate-300'
+                : 'bg-white text-ink-muted border-hairline hover:bg-canvas'
             }`}
             title="Adjust farm location and crop parameters"
           >
-            <MapPin className="w-3.5 h-3.5 text-emerald-800" />
+            <MapPin className="w-3.5 h-3.5 text-botanical-700" />
             <span className="hidden md:inline">{district}</span>
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showContextBar ? 'rotate-180' : ''}`} />
           </button>
@@ -408,10 +408,10 @@ export const AgroLinkAiAssistant = () => {
           {messages.length > 0 && (
             <button
               onClick={handleNewConversation}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center gap-1 shadow-xs"
+              className="px-2.5 py-1.5 rounded-xl border border-hairline bg-white hover:bg-canvas text-slate-700 text-xs font-semibold transition flex items-center gap-1 shadow-xs"
               title="Start a fresh conversation thread"
             >
-              <Plus className="w-3.5 h-3.5 text-slate-500" />
+              <Plus className="w-3.5 h-3.5 text-ink-muted" />
               <span className="hidden sm:inline">New Thread</span>
             </button>
           )}
@@ -422,26 +422,26 @@ export const AgroLinkAiAssistant = () => {
       {/* 9. FARM CONTEXT BAR (Collapsible Context Panel)                      */}
       {/* ==================================================================== */}
       {showContextBar && (
-        <div className="agri-card p-4 bg-slate-50 border border-slate-200/90 text-xs space-y-3">
+        <div className="agri-card p-4 bg-canvas border border-hairline text-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-slate-800 flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-emerald-800" />
+            <span className="font-bold text-ink flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 text-botanical-700" />
               <span>Current Agronomic Context Parameters</span>
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-ink-muted">
               {user ? `Farmer: ${user.name || user.email}` : 'Guest Session'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
                 District Location
               </label>
               <select
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full p-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                className="w-full p-2 rounded-lg border border-hairline bg-white text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-emerald-700"
               >
                 <option value="Matale">Matale</option>
                 <option value="Nuwara Eliya">Nuwara Eliya</option>
@@ -456,7 +456,7 @@ export const AgroLinkAiAssistant = () => {
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
                 Crop Growth Age (Days)
               </label>
               <input
@@ -465,30 +465,30 @@ export const AgroLinkAiAssistant = () => {
                 max="365"
                 value={plantAgeDays}
                 onChange={(e) => setPlantAgeDays(Number(e.target.value))}
-                className="w-full p-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                className="w-full p-2 rounded-lg border border-hairline bg-white text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-emerald-700"
                 placeholder="e.g. 45"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
                 Leaf Diagnostic Photo URL (Optional)
               </label>
               <input
                 type="url"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
-                className="w-full p-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+                className="w-full p-2 rounded-lg border border-hairline bg-white text-xs text-ink focus:outline-none focus:ring-1 focus:ring-emerald-700"
                 placeholder="https://example.com/leaf.jpg"
               />
             </div>
           </div>
 
           {farmerCrops.length > 0 && (
-            <div className="pt-2 border-t border-slate-200/80 flex items-center gap-2 flex-wrap text-[11px] text-slate-600">
-              <span className="font-semibold text-slate-500">Your Listed Crops:</span>
+            <div className="pt-2 border-t border-hairline flex items-center gap-2 flex-wrap text-[11px] text-ink-muted">
+              <span className="font-semibold text-ink-muted">Your Listed Crops:</span>
               {farmerCrops.map((c, i) => (
-                <span key={i} className="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium">
+                <span key={i} className="px-2 py-0.5 rounded bg-white border border-hairline font-medium">
                   {c.cropName || c.name || 'Crop'} ({c.quantityKg || c.quantity || 0} kg)
                 </span>
               ))}
@@ -504,15 +504,15 @@ export const AgroLinkAiAssistant = () => {
         {/* 5. WELCOME / EMPTY STATE */}
         {messages.length === 0 && (
           <div className="py-6 sm:py-8 space-y-6 text-center">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-100">
+            <div className="w-12 h-12 mx-auto rounded-2xl bg-botanical-50 text-botanical-700 flex items-center justify-center border border-emerald-100">
               <Bot className="w-6 h-6" />
             </div>
 
             <div className="space-y-1 max-w-md mx-auto">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+              <h2 className="text-lg sm:text-xl font-bold text-botanical">
                 How can I help with your farm today?
               </h2>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 Ask about crop disease remedies, market price trends, equipment rentals, or expert consultations in {district}.
               </p>
             </div>
@@ -526,18 +526,18 @@ export const AgroLinkAiAssistant = () => {
                     key={idx}
                     type="button"
                     onClick={() => handleSend(sug.query[language])}
-                    className="p-3.5 rounded-xl border border-slate-200 hover:border-emerald-700 bg-slate-50/60 hover:bg-emerald-50/40 text-slate-800 transition text-left flex flex-col justify-between space-y-1.5 cursor-pointer shadow-2xs"
+                    className="p-3.5 rounded-xl border border-hairline hover:border-emerald-700 bg-slate-50/60 hover:bg-emerald-50/40 text-ink transition text-left flex flex-col justify-between space-y-1.5 cursor-pointer shadow-2xs"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                        <IconComp className="w-3.5 h-3.5 text-emerald-800" />
+                      <span className="font-bold text-botanical flex items-center gap-1.5">
+                        <IconComp className="w-3.5 h-3.5 text-botanical-700" />
                         {sug.label}
                       </span>
-                      <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-ink-subtle uppercase tracking-wider">
                         {sug.category}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed font-normal">
+                    <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed font-normal">
                       "{sug.query[language]}"
                     </p>
                   </button>
@@ -558,7 +558,7 @@ export const AgroLinkAiAssistant = () => {
               className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
                 msg.sender === 'USER'
                   ? 'bg-slate-800 text-white'
-                  : 'bg-emerald-800 text-white'
+                  : 'bg-botanical text-white'
               }`}
             >
               {msg.sender === 'USER' ? '🧑‍🌾' : <Bot className="w-4 h-4" />}
@@ -569,10 +569,10 @@ export const AgroLinkAiAssistant = () => {
               className={`max-w-xl p-3.5 sm:p-4 rounded-2xl text-xs space-y-2 leading-relaxed ${
                 msg.sender === 'USER'
                   ? 'bg-slate-900 text-white rounded-tr-none'
-                  : 'bg-slate-50 text-slate-900 border border-slate-200/90 rounded-tl-none shadow-2xs'
+                  : 'bg-canvas text-botanical border border-hairline rounded-tl-none shadow-2xs'
               }`}
             >
-              <div className="flex justify-between items-center text-[10px] text-slate-400 gap-4 mb-1">
+              <div className="flex justify-between items-center text-[10px] text-ink-subtle gap-4 mb-1">
                 <span className={`font-semibold ${msg.sender === 'USER' ? 'text-slate-300' : 'text-emerald-900'}`}>
                   {msg.sender === 'USER' ? (user?.name || 'You') : 'AgroLink AI'}
                 </span>
@@ -585,10 +585,10 @@ export const AgroLinkAiAssistant = () => {
 
               {/* 8. ACTIONABLE RESPONSES (Only authentic AgroLink routes) */}
               {msg.actionLink && (
-                <div className="pt-2 border-t border-slate-200 mt-2">
+                <div className="pt-2 border-t border-hairline mt-2">
                   <Link
                     to={msg.actionLink.to}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs transition shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-botanical hover:bg-botanical-600 text-white font-semibold text-xs transition shadow-2xs"
                   >
                     {msg.actionLink.icon && <msg.actionLink.icon className="w-3.5 h-3.5" />}
                     <span>{msg.actionLink.label}</span>
@@ -603,11 +603,11 @@ export const AgroLinkAiAssistant = () => {
         {/* 14. AI LOADING STATE (Thinking...) */}
         {composerState === 'MESSAGE_SENDING' && (
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-emerald-800 text-white flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-botanical text-white flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 rounded-tl-none text-xs text-slate-500 flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-800" />
+            <div className="p-3.5 rounded-2xl bg-canvas border border-hairline rounded-tl-none text-xs text-ink-muted flex items-center gap-2">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-botanical-700" />
               <span>Thinking...</span>
             </div>
           </div>
@@ -653,12 +653,12 @@ export const AgroLinkAiAssistant = () => {
             className={`p-2.5 rounded-xl transition flex items-center justify-center cursor-pointer border ${
               isRecording
                 ? 'bg-rose-600 text-white border-rose-600 animate-pulse'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                : 'bg-canvas hover:bg-slate-100 text-ink-muted border-hairline'
             }`}
             title={isRecording ? 'Listening... click to stop' : 'Voice input (Microphone)'}
             aria-label="Voice input"
           >
-            {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-emerald-800" />}
+            {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-botanical-700" />}
           </button>
 
           {/* Leaf Photo URL Quick Toggle */}
@@ -667,13 +667,13 @@ export const AgroLinkAiAssistant = () => {
             onClick={() => setShowContextBar(!showContextBar)}
             className={`p-2.5 rounded-xl transition flex items-center justify-center cursor-pointer border ${
               imageUrl
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                ? 'bg-botanical-50 text-botanical-700 border-emerald-300'
+                : 'bg-canvas hover:bg-slate-100 text-ink-muted border-hairline'
             }`}
             title="Attach crop/leaf photo parameter"
             aria-label="Attach crop photo"
           >
-            <ImageIcon className="w-4 h-4 text-slate-600" />
+            <ImageIcon className="w-4 h-4 text-ink-muted" />
           </button>
 
           {/* Text Input */}
@@ -690,14 +690,14 @@ export const AgroLinkAiAssistant = () => {
                 ? 'உங்கள் விவசாய கேள்வியை இங்கே உள்ளிடவும்...'
                 : 'Ask AgroLink AI about crops, diseases, prices, or equipment...'
             }
-            className="flex-1 p-2.5 text-xs font-normal border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-700 bg-white text-slate-900 disabled:bg-slate-50"
+            className="flex-1 p-2.5 text-xs font-normal border border-hairline rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-700 bg-white text-botanical disabled:bg-canvas"
           />
 
           {/* Send Button */}
           <button
             type="submit"
             disabled={!inputMessage.trim() || composerState === 'MESSAGE_SENDING'}
-            className="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="px-4 py-2.5 bg-botanical hover:bg-botanical-600 text-white font-semibold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             aria-label="Send query"
           >
             <Send className="w-3.5 h-3.5" />
@@ -706,7 +706,7 @@ export const AgroLinkAiAssistant = () => {
         </form>
 
         {/* Cautious AI Guidance Notice */}
-        <div className="flex items-center justify-between text-[11px] text-slate-400 px-1 pt-1">
+        <div className="flex items-center justify-between text-[11px] text-ink-subtle px-1 pt-1">
           <span>
             {language === 'SI'
               ? 'ස්වයංක්‍රීය කෘෂි උපදේශනය. රෝග නිර්ණය සඳහා වෘත්තීය නිලධාරීන්ගේ තහවුරු කිරීම නිර්දේශ කෙරේ.'
@@ -715,7 +715,7 @@ export const AgroLinkAiAssistant = () => {
               : 'AgroLink AI provides guidance based on SL DOA benchmarks. For critical issues, consult certified officers.'}
           </span>
           {isSpeaking && (
-            <span className="text-emerald-800 font-semibold flex items-center gap-1">
+            <span className="text-botanical-700 font-semibold flex items-center gap-1">
               <Volume2 className="w-3 h-3 animate-pulse" /> Reading answer
             </span>
           )}

@@ -179,13 +179,13 @@ export const AddCrop = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 animate-fade-in space-y-6 text-slate-900">
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 animate-fade-in space-y-6 text-botanical">
       
       {/* ── TOP NAVIGATION / CANCEL ── */}
       <div className="flex items-center justify-between">
         <Link
           to="/crops"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-800 transition"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-botanical-700 transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Cancel and back to My Crops</span>
@@ -196,41 +196,41 @@ export const AddCrop = () => {
       {/* SUCCESS STATE                                                        */}
       {/* ==================================================================== */}
       {formState === 'SUCCESS' && (
-        <div className="agri-card p-6 sm:p-8 bg-white border border-emerald-200 shadow-sm space-y-6 animate-fade-in text-center">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto border border-emerald-200">
+        <div className="agri-card p-6 sm:p-8 bg-white border border-botanical-200 shadow-sm space-y-6 animate-fade-in text-center">
+          <div className="w-14 h-14 rounded-2xl bg-botanical-50 text-botanical-600 flex items-center justify-center mx-auto border border-botanical-200">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+            <h2 className="text-xl sm:text-2xl font-bold text-botanical">
               Crop Added Successfully
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-ink-muted max-w-md mx-auto">
               Your harvest record is now registered in the AgroLink farm ledger. You can track growth stages, weather impact, and manage market listings.
             </p>
           </div>
 
           {/* Record Summary Card */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-left text-xs space-y-2 max-w-md mx-auto">
+          <div className="p-4 rounded-xl bg-canvas border border-hairline text-left text-xs space-y-2 max-w-md mx-auto">
             <div className="flex justify-between py-1 border-b border-slate-200/60">
-              <span className="text-slate-500">Crop Name:</span>
-              <strong className="text-slate-900">{createdCropData?.name || name}</strong>
+              <span className="text-ink-muted">Crop Name:</span>
+              <strong className="text-botanical">{createdCropData?.name || name}</strong>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-200/60">
-              <span className="text-slate-500">Category:</span>
-              <span className="font-semibold text-slate-800">{createdCropData?.category || category}</span>
+              <span className="text-ink-muted">Category:</span>
+              <span className="font-semibold text-ink">{createdCropData?.category || category}</span>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-200/60">
-              <span className="text-slate-500">Farm District:</span>
-              <span className="font-semibold text-slate-800">{createdCropData?.location || location}</span>
+              <span className="text-ink-muted">Farm District:</span>
+              <span className="font-semibold text-ink">{createdCropData?.location || location}</span>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-200/60">
-              <span className="text-slate-500">Harvest Volume:</span>
-              <strong className="text-emerald-700">{createdCropData?.quantity || quantity} Kg</strong>
+              <span className="text-ink-muted">Harvest Volume:</span>
+              <strong className="text-botanical-600">{createdCropData?.quantity || quantity} Kg</strong>
             </div>
             <div className="flex justify-between py-1">
-              <span className="text-slate-500">Wholesale Unit Price:</span>
-              <strong className="text-emerald-700">Rs. {createdCropData?.price || price} / Kg</strong>
+              <span className="text-ink-muted">Wholesale Unit Price:</span>
+              <strong className="text-botanical-600">Rs. {createdCropData?.price || price} / Kg</strong>
             </div>
           </div>
 
@@ -238,7 +238,7 @@ export const AddCrop = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               to="/crops"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition shadow-2xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical-600 text-white text-xs font-semibold transition shadow-2xs"
             >
               <Sprout className="w-3.5 h-3.5" />
               <span>View in My Crops</span>
@@ -247,15 +247,15 @@ export const AddCrop = () => {
             <button
               type="button"
               onClick={handleResetForAnother}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-2xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-hairline hover:bg-canvas text-slate-700 text-xs font-semibold transition shadow-2xs"
             >
-              <PlusCircle className="w-3.5 h-3.5 text-slate-500" />
+              <PlusCircle className="w-3.5 h-3.5 text-ink-muted" />
               <span>Add Another Crop</span>
             </button>
 
             <Link
               to="/dashboard"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-ink-muted hover:text-botanical text-xs font-semibold transition"
             >
               <span>Back to Overview</span>
             </Link>
@@ -270,16 +270,16 @@ export const AddCrop = () => {
         <div className="agri-card p-6 sm:p-8 bg-white space-y-6">
           
           {/* Header */}
-          <div className="space-y-1 pb-4 border-b border-slate-100">
+          <div className="space-y-1 pb-4 border-b border-hairline">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100">
+              <div className="w-8 h-8 rounded-xl bg-botanical-50 text-botanical-600 flex items-center justify-center border border-emerald-100">
                 <Sprout className="w-4 h-4" />
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h1 className="text-xl sm:text-2xl font-bold text-botanical">
                 Add a New Crop
               </h1>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-ink-muted leading-relaxed">
               Add a crop to your farm so AgroLink can help you track its progress and provide relevant insights.
             </p>
           </div>
@@ -307,14 +307,14 @@ export const AddCrop = () => {
             {/* 1. CROP INFORMATION GROUP                                     */}
             {/* ────────────────────────────────────────────────────────────── */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 pb-1">
-                <Tag className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="flex items-center gap-2 text-xs font-bold text-botanical pb-1">
+                <Tag className="w-3.5 h-3.5 text-botanical-600" />
                 <span>Crop Information</span>
               </div>
 
               {/* Quick Suggestion Pills */}
               <div className="space-y-1.5">
-                <span className="text-[11px] text-slate-400 font-medium">Quick Suggestions:</span>
+                <span className="text-[11px] text-ink-subtle font-medium">Quick Suggestions:</span>
                 <div className="flex flex-wrap gap-1.5">
                   {COMMON_CROPS.map((c) => (
                     <button
@@ -323,8 +323,8 @@ export const AddCrop = () => {
                       onClick={() => handleSelectQuickCrop(c)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border ${
                         name === c.name
-                          ? 'bg-emerald-800 text-white border-emerald-800 shadow-2xs'
-                          : 'bg-slate-50 text-slate-600 border-slate-200/80 hover:bg-slate-100 hover:text-slate-900'
+                          ? 'bg-botanical text-white border-emerald-800 shadow-2xs'
+                          : 'bg-canvas text-ink-muted border-hairline hover:bg-slate-100 hover:text-botanical'
                       }`}
                     >
                       {c.name}
@@ -335,7 +335,7 @@ export const AddCrop = () => {
 
               {/* Crop Name */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Crop Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -351,7 +351,7 @@ export const AddCrop = () => {
                   className={`w-full px-3.5 py-2.5 text-xs rounded-xl border font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 transition ${
                     validationErrors.name
                       ? 'border-rose-300 bg-rose-50/30'
-                      : 'border-slate-200 bg-white'
+                      : 'border-hairline bg-white'
                   }`}
                 />
                 {validationErrors.name && (
@@ -361,7 +361,7 @@ export const AddCrop = () => {
 
               {/* Category */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Produce Category <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -375,7 +375,7 @@ export const AddCrop = () => {
                   className={`w-full px-3.5 py-2.5 text-xs rounded-xl border font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white transition cursor-pointer ${
                     validationErrors.category
                       ? 'border-rose-300 bg-rose-50/30'
-                      : 'border-slate-200'
+                      : 'border-hairline'
                   }`}
                 >
                   <option value="">Select Category...</option>
@@ -394,15 +394,15 @@ export const AddCrop = () => {
             {/* ────────────────────────────────────────────────────────────── */}
             {/* 2. FARM & LOCATION GROUP                                      */}
             {/* ────────────────────────────────────────────────────────────── */}
-            <div className="space-y-3 pt-4 border-t border-slate-100">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 pb-1">
-                <MapPin className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="space-y-3 pt-4 border-t border-hairline">
+              <div className="flex items-center gap-2 text-xs font-bold text-botanical pb-1">
+                <MapPin className="w-3.5 h-3.5 text-botanical-600" />
                 <span>Farm &amp; Location Details</span>
               </div>
 
               {/* District */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Agricultural District 🇱🇰 <span className="text-rose-500">*</span>
                 </label>
                 <select
@@ -416,7 +416,7 @@ export const AddCrop = () => {
                   className={`w-full px-3.5 py-2.5 text-xs rounded-xl border font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white transition cursor-pointer ${
                     validationErrors.location
                       ? 'border-rose-300 bg-rose-50/30'
-                      : 'border-slate-200'
+                      : 'border-hairline'
                   }`}
                 >
                   <option value="">Select District 📍</option>
@@ -433,15 +433,15 @@ export const AddCrop = () => {
 
               {/* Description / Farm Notes */}
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                  Farm &amp; Harvest Notes <span className="text-slate-400 font-normal">(Optional)</span>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                  Farm &amp; Harvest Notes <span className="text-ink-subtle font-normal">(Optional)</span>
                 </label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={2}
                   placeholder="Harvest description, freshness details, organic certification, or field block..."
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white transition resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-hairline font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white transition resize-none"
                 />
               </div>
             </div>
@@ -449,16 +449,16 @@ export const AddCrop = () => {
             {/* ────────────────────────────────────────────────────────────── */}
             {/* 3. HARVEST VOLUME & PRICING GROUP                             */}
             {/* ────────────────────────────────────────────────────────────── */}
-            <div className="space-y-3 pt-4 border-t border-slate-100">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 pb-1">
-                <DollarSign className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="space-y-3 pt-4 border-t border-hairline">
+              <div className="flex items-center gap-2 text-xs font-bold text-botanical pb-1">
+                <DollarSign className="w-3.5 h-3.5 text-botanical-600" />
                 <span>Volume &amp; Target Pricing</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Quantity */}
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                     Stock Quantity (Kg) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -476,7 +476,7 @@ export const AddCrop = () => {
                     className={`w-full px-3.5 py-2.5 text-xs rounded-xl border font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 transition ${
                       validationErrors.quantity
                         ? 'border-rose-300 bg-rose-50/30'
-                        : 'border-slate-200 bg-white'
+                        : 'border-hairline bg-white'
                     }`}
                   />
                   {validationErrors.quantity && (
@@ -486,7 +486,7 @@ export const AddCrop = () => {
 
                 {/* Price */}
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                     Target Price (Rs./Kg) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -504,7 +504,7 @@ export const AddCrop = () => {
                     className={`w-full px-3.5 py-2.5 text-xs rounded-xl border font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 transition ${
                       validationErrors.price
                         ? 'border-rose-300 bg-rose-50/30'
-                        : 'border-slate-200 bg-white'
+                        : 'border-hairline bg-white'
                     }`}
                   />
                   {validationErrors.price && (
@@ -517,14 +517,14 @@ export const AddCrop = () => {
             {/* ────────────────────────────────────────────────────────────── */}
             {/* 4. PRODUCE PHOTO (OPTIONAL)                                   */}
             {/* ────────────────────────────────────────────────────────────── */}
-            <div className="space-y-3 pt-4 border-t border-slate-100">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 pb-1">
-                <ImageIcon className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="space-y-3 pt-4 border-t border-hairline">
+              <div className="flex items-center gap-2 text-xs font-bold text-botanical pb-1">
+                <ImageIcon className="w-3.5 h-3.5 text-botanical-600" />
                 <span>Produce Photo (Optional)</span>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Image URL
                 </label>
                 <input
@@ -532,23 +532,23 @@ export const AddCrop = () => {
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://example.com/crops/harvest-photo.jpg"
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white transition"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-hairline font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white transition"
                 />
               </div>
 
               {/* Thumbnail preview if URL entered */}
               {imageUrl && (
-                <div className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="flex items-center gap-3 p-2.5 rounded-xl bg-canvas border border-hairline">
                   <img
                     src={imageUrl}
                     alt="Produce Preview"
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}
-                    className="w-12 h-12 object-cover rounded-lg border border-slate-200"
+                    className="w-12 h-12 object-cover rounded-lg border border-hairline"
                   />
-                  <div className="text-[11px] text-slate-600">
-                    <span className="font-semibold block text-slate-900">Image Preview Loaded</span>
+                  <div className="text-[11px] text-ink-muted">
+                    <span className="font-semibold block text-botanical">Image Preview Loaded</span>
                     <span>Buyers will be able to inspect this crop visual on the marketplace.</span>
                   </div>
                 </div>
@@ -558,11 +558,11 @@ export const AddCrop = () => {
             {/* ────────────────────────────────────────────────────────────── */}
             {/* SUBMIT BUTTONS                                                */}
             {/* ────────────────────────────────────────────────────────────── */}
-            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
+            <div className="pt-4 border-t border-hairline flex flex-col sm:flex-row items-center gap-3">
               <button
                 type="submit"
                 disabled={formState === 'SUBMITTING'}
-                className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs transition shadow-2xs flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-botanical hover:bg-botanical-600 text-white font-semibold text-xs transition shadow-2xs flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
               >
                 {formState === 'SUBMITTING' ? (
                   <>
@@ -579,7 +579,7 @@ export const AddCrop = () => {
 
               <Link
                 to="/crops"
-                className="w-full sm:w-auto py-3 px-5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs text-center transition shadow-2xs"
+                className="w-full sm:w-auto py-3 px-5 rounded-xl border border-hairline hover:bg-canvas text-slate-700 font-semibold text-xs text-center transition shadow-2xs"
               >
                 Cancel
               </Link>

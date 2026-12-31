@@ -329,7 +329,7 @@ export const SupplierMarketplace = () => {
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-botanical-50 text-botanical-600 border border-botanical-200">
         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
         <span>In Stock ({quantity} available)</span>
       </span>
@@ -433,10 +433,10 @@ export const SupplierMarketplace = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16 font-sans">
+    <div className="min-h-screen bg-canvas text-botanical pb-16 font-sans">
       
       {/* 1. TOP ANNOUNCEMENT / TRUST STRIP */}
-      <div className="bg-emerald-800 text-emerald-50 px-4 py-2.5 text-xs font-medium border-b border-emerald-900/30">
+      <div className="bg-botanical text-emerald-50 px-4 py-2.5 text-xs font-medium border-b border-emerald-900/30">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 font-semibold text-emerald-200">
@@ -463,17 +463,17 @@ export const SupplierMarketplace = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
         {/* 2. HEADER BANNER */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold tracking-wide uppercase">
-                <Layers className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-botanical-50 text-botanical-700 border border-botanical-200 text-xs font-semibold tracking-wide uppercase">
+                <Layers className="w-3.5 h-3.5 text-botanical-600" aria-hidden="true" />
                 Agricultural Input Suppliers
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-botanical tracking-tight">
                 Farm Input &amp; Equipment Marketplace
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 Procure government-certified hybrid seeds, organic fertilizers, precision knapsack sprayers, micro-drip kits, and farm machinery directly from verified manufacturers.
               </p>
             </div>
@@ -484,7 +484,7 @@ export const SupplierMarketplace = () => {
                 <button
                   type="button"
                   onClick={() => setShowAddItemModal(true)}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white text-sm font-semibold shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
                 >
                   <PlusCircle className="w-4 h-4" aria-hidden="true" />
                   <span>List New Supply</span>
@@ -492,7 +492,7 @@ export const SupplierMarketplace = () => {
               )}
 
               {/* View Switcher Tabs */}
-              <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist">
+              <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-hairline" role="tablist">
                 <button
                   type="button"
                   role="tab"
@@ -500,8 +500,8 @@ export const SupplierMarketplace = () => {
                   onClick={() => setActiveTab('catalog')}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                     activeTab === 'catalog'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-botanical shadow-sm'
+                      : 'text-ink-muted hover:text-botanical'
                   }`}
                 >
                   Browse Supplies ({items.length})
@@ -513,8 +513,8 @@ export const SupplierMarketplace = () => {
                   onClick={() => setActiveTab('orders')}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                     activeTab === 'orders'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-botanical shadow-sm'
+                      : 'text-ink-muted hover:text-botanical'
                   }`}
                 >
                   Order History ({orders.length})
@@ -524,14 +524,14 @@ export const SupplierMarketplace = () => {
           </div>
 
           {/* Trust Guarantees Grid */}
-          <div className="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+          <div className="mt-6 pt-6 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">
+              <div className="p-2 rounded-lg bg-botanical-50 text-botanical-600 border border-emerald-100 shrink-0">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <span className="font-semibold text-slate-900 block">Verified Partners</span>
-                <span className="text-slate-500">CIC, Baurs, Hayleys, Jacto</span>
+                <span className="font-semibold text-botanical block">Verified Partners</span>
+                <span className="text-ink-muted">CIC, Baurs, Hayleys, Jacto</span>
               </div>
             </div>
 
@@ -540,8 +540,8 @@ export const SupplierMarketplace = () => {
                 <Sprout className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <span className="font-semibold text-slate-900 block">Quality Certified</span>
-                <span className="text-slate-500">Department of Agriculture certified</span>
+                <span className="font-semibold text-botanical block">Quality Certified</span>
+                <span className="text-ink-muted">Department of Agriculture certified</span>
               </div>
             </div>
 
@@ -550,8 +550,8 @@ export const SupplierMarketplace = () => {
                 <Truck className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <span className="font-semibold text-slate-900 block">Direct Delivery</span>
-                <span className="text-slate-500">2-3 days farmgate dispatch</span>
+                <span className="font-semibold text-botanical block">Direct Delivery</span>
+                <span className="text-ink-muted">2-3 days farmgate dispatch</span>
               </div>
             </div>
 
@@ -560,8 +560,8 @@ export const SupplierMarketplace = () => {
                 <Percent className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <span className="font-semibold text-slate-900 block">Bulk Savings</span>
-                <span className="text-slate-500">5% to 15% tier discounts</span>
+                <span className="font-semibold text-botanical block">Bulk Savings</span>
+                <span className="text-ink-muted">5% to 15% tier discounts</span>
               </div>
             </div>
           </div>
@@ -572,7 +572,7 @@ export const SupplierMarketplace = () => {
           <div
             className={`p-4 rounded-xl border text-sm font-medium flex items-center justify-between shadow-sm ${
               msg.type === 'success'
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                ? 'bg-botanical-50 border-botanical-200 text-emerald-900'
                 : 'bg-rose-50 border-rose-200 text-rose-900'
             }`}
             role="alert"
@@ -588,7 +588,7 @@ export const SupplierMarketplace = () => {
             <button
               type="button"
               onClick={() => setMsg(null)}
-              className="p-1 rounded-md text-slate-400 hover:text-slate-700"
+              className="p-1 rounded-md text-ink-subtle hover:text-slate-700"
               aria-label="Dismiss message"
             >
               <X className="w-4 h-4" />
@@ -603,21 +603,21 @@ export const SupplierMarketplace = () => {
           <div className="space-y-6">
 
             {/* SEARCH & FILTERS TOOLBAR */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl border border-hairline p-4 sm:p-5 shadow-sm space-y-4">
               
               {/* Top Row: Search Input + Sort Dropdown + Mobile Filter Toggle */}
               <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                 
                 {/* Search Field with Keyboard Shortcut */}
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   <input
                     ref={searchInputRef}
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search inputs by name, brand, or specification (e.g. CIC seeds, fertilizer, sprayer)..."
-                    className="w-full pl-10 pr-16 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition"
+                    className="w-full pl-10 pr-16 py-2.5 rounded-xl border border-hairline bg-slate-50/50 text-sm font-medium text-botanical placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition"
                     aria-label="Search agricultural supplies"
                   />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -625,13 +625,13 @@ export const SupplierMarketplace = () => {
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
-                        className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 transition"
+                        className="p-1 rounded-full text-ink-subtle hover:text-ink-muted hover:bg-slate-200/50 transition"
                         aria-label="Clear search text"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
                     ) : (
-                      <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-400 bg-slate-100 border border-slate-200 rounded">
+                      <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-ink-subtle bg-slate-100 border border-hairline rounded">
                         /
                       </kbd>
                     )}
@@ -641,11 +641,11 @@ export const SupplierMarketplace = () => {
                 {/* Sort By Dropdown */}
                 <div className="flex items-center gap-2">
                   <div className="relative inline-flex items-center">
-                    <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" aria-hidden="true" />
+                    <ArrowUpDown className="w-3.5 h-3.5 text-ink-subtle absolute left-3 pointer-events-none" aria-hidden="true" />
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent appearance-none cursor-pointer hover:bg-slate-100 transition"
+                      className="pl-8 pr-8 py-2.5 rounded-xl bg-canvas border border-hairline text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent appearance-none cursor-pointer hover:bg-slate-100 transition"
                       aria-label="Sort product catalog"
                     >
                       <option value="POPULAR">Featured Products</option>
@@ -654,30 +654,30 @@ export const SupplierMarketplace = () => {
                       <option value="NAME_ASC">Name: A to Z</option>
                       <option value="STOCK_HIGH">Highest Stock</option>
                     </select>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 pointer-events-none" aria-hidden="true" />
+                    <ChevronDown className="w-3.5 h-3.5 text-ink-subtle absolute right-2.5 pointer-events-none" aria-hidden="true" />
                   </div>
 
                   {/* Mobile Filters Toggle Button */}
                   <button
                     type="button"
                     onClick={() => setShowMobileFilters(!showMobileFilters)}
-                    className="md:hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="md:hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-hairline bg-canvas text-xs font-semibold text-slate-700 hover:bg-slate-100"
                     aria-expanded={showMobileFilters}
                   >
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-botanical-600" aria-hidden="true" />
                     <span>Filters</span>
                     {hasActiveFilters && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                      <span className="w-2 h-2 rounded-full bg-botanical"></span>
                     )}
                   </button>
                 </div>
               </div>
 
               {/* Category Pills Row */}
-              <div className="pt-2 border-t border-slate-100">
+              <div className="pt-2 border-t border-hairline">
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" role="tablist">
-                  <span className="text-xs font-semibold text-slate-500 mr-1 shrink-0 flex items-center gap-1">
-                    <Filter className="w-3 h-3 text-slate-400" aria-hidden="true" /> Categories:
+                  <span className="text-xs font-semibold text-ink-muted mr-1 shrink-0 flex items-center gap-1">
+                    <Filter className="w-3 h-3 text-ink-subtle" aria-hidden="true" /> Categories:
                   </span>
                   {categories.map((cat) => {
                     const isActive = selectedCategory === cat;
@@ -688,8 +688,8 @@ export const SupplierMarketplace = () => {
                         onClick={() => setSelectedCategory(cat)}
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${
                           isActive
-                            ? 'bg-emerald-700 text-white shadow-sm'
-                            : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 hover:text-slate-900'
+                            ? 'bg-botanical text-white shadow-sm'
+                            : 'bg-canvas text-slate-700 border border-hairline hover:bg-slate-100 hover:text-botanical'
                         }`}
                       >
                         {cat === 'ALL' ? 'All Supplies' : cat}
@@ -700,18 +700,18 @@ export const SupplierMarketplace = () => {
               </div>
 
               {/* Secondary Filter Row (Desktop & Expanded Mobile) */}
-              <div className={`pt-2 border-t border-slate-100 flex-wrap items-center justify-between gap-3 text-xs ${showMobileFilters ? 'flex' : 'hidden md:flex'}`}>
+              <div className={`pt-2 border-t border-hairline flex-wrap items-center justify-between gap-3 text-xs ${showMobileFilters ? 'flex' : 'hidden md:flex'}`}>
                 <div className="flex flex-wrap items-center gap-3">
                   
                   {/* Stock Availability Filter */}
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-slate-500">Availability:</span>
-                    <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                    <span className="font-semibold text-ink-muted">Availability:</span>
+                    <div className="inline-flex rounded-lg border border-hairline p-0.5 bg-canvas">
                       <button
                         type="button"
                         onClick={() => setAvailabilityFilter('ALL')}
                         className={`px-2.5 py-1 rounded-md font-medium text-xs transition ${
-                          availabilityFilter === 'ALL' ? 'bg-white shadow-sm text-slate-900 font-semibold' : 'text-slate-600 hover:text-slate-900'
+                          availabilityFilter === 'ALL' ? 'bg-white shadow-sm text-botanical font-semibold' : 'text-ink-muted hover:text-botanical'
                         }`}
                       >
                         All
@@ -720,7 +720,7 @@ export const SupplierMarketplace = () => {
                         type="button"
                         onClick={() => setAvailabilityFilter('IN_STOCK')}
                         className={`px-2.5 py-1 rounded-md font-medium text-xs transition ${
-                          availabilityFilter === 'IN_STOCK' ? 'bg-white shadow-sm text-emerald-800 font-semibold' : 'text-slate-600 hover:text-slate-900'
+                          availabilityFilter === 'IN_STOCK' ? 'bg-white shadow-sm text-botanical-700 font-semibold' : 'text-ink-muted hover:text-botanical'
                         }`}
                       >
                         In Stock
@@ -729,7 +729,7 @@ export const SupplierMarketplace = () => {
                         type="button"
                         onClick={() => setAvailabilityFilter('LOW_STOCK')}
                         className={`px-2.5 py-1 rounded-md font-medium text-xs transition ${
-                          availabilityFilter === 'LOW_STOCK' ? 'bg-white shadow-sm text-amber-800 font-semibold' : 'text-slate-600 hover:text-slate-900'
+                          availabilityFilter === 'LOW_STOCK' ? 'bg-white shadow-sm text-amber-800 font-semibold' : 'text-ink-muted hover:text-botanical'
                         }`}
                       >
                         Low Stock (≤20)
@@ -740,19 +740,19 @@ export const SupplierMarketplace = () => {
                   {/* Supplier Dropdown Filter */}
                   {uniqueSuppliers.length > 0 && (
                     <div className="flex items-center gap-1.5">
-                      <span className="font-semibold text-slate-500">Supplier:</span>
+                      <span className="font-semibold text-ink-muted">Supplier:</span>
                       <div className="relative inline-flex items-center">
                         <select
                           value={selectedSupplier}
                           onChange={(e) => setSelectedSupplier(e.target.value)}
-                          className="pl-2.5 pr-7 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+                          className="pl-2.5 pr-7 py-1 rounded-lg bg-canvas border border-hairline text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
                         >
                           <option value="ALL">All Suppliers ({uniqueSuppliers.length})</option>
                           {uniqueSuppliers.map((sup) => (
                             <option key={sup} value={sup}>{sup}</option>
                           ))}
                         </select>
-                        <ChevronDown className="w-3 h-3 text-slate-400 absolute right-2 pointer-events-none" />
+                        <ChevronDown className="w-3 h-3 text-ink-subtle absolute right-2 pointer-events-none" />
                       </div>
                     </div>
                   )}
@@ -760,15 +760,15 @@ export const SupplierMarketplace = () => {
 
                 {/* Reset Filters & Count */}
                 <div className="flex items-center gap-3 ml-auto">
-                  <span className="text-slate-500 font-medium">
-                    Showing <strong className="text-slate-900">{filteredAndSortedItems.length}</strong> items
+                  <span className="text-ink-muted font-medium">
+                    Showing <strong className="text-botanical">{filteredAndSortedItems.length}</strong> items
                   </span>
 
                   {hasActiveFilters && (
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 font-semibold hover:underline"
+                      className="inline-flex items-center gap-1 text-botanical-600 hover:text-botanical-700 font-semibold hover:underline"
                     >
                       <RefreshCw className="w-3 h-3" /> Reset Filters
                     </button>
@@ -782,14 +782,14 @@ export const SupplierMarketplace = () => {
               /* Loading Skeletons */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3, 4, 5, 6].map((sk) => (
-                  <div key={sk} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm animate-pulse">
+                  <div key={sk} className="bg-white rounded-2xl border border-hairline overflow-hidden shadow-sm animate-pulse">
                     <div className="h-44 bg-slate-200" />
                     <div className="p-5 space-y-3">
                       <div className="h-3.5 bg-slate-200 rounded w-1/3" />
                       <div className="h-5 bg-slate-200 rounded w-3/4" />
                       <div className="h-3 bg-slate-200 rounded w-full" />
                       <div className="h-3 bg-slate-200 rounded w-2/3" />
-                      <div className="pt-4 border-t border-slate-100 flex justify-between items-center">
+                      <div className="pt-4 border-t border-hairline flex justify-between items-center">
                         <div className="h-6 bg-slate-200 rounded w-24" />
                         <div className="h-8 bg-slate-200 rounded w-24" />
                       </div>
@@ -799,13 +799,13 @@ export const SupplierMarketplace = () => {
               </div>
             ) : filteredAndSortedItems.length === 0 ? (
               /* Empty Results State */
-              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm max-w-md mx-auto space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+              <div className="bg-white rounded-2xl border border-hairline p-12 text-center shadow-sm max-w-md mx-auto space-y-4">
+                <div className="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-ink-subtle">
                   <Package className="w-7 h-7" aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-slate-900">No Supply Products Found</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="text-base font-bold text-botanical">No Supply Products Found</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     No products matched your search {searchQuery ? `"${searchQuery}"` : ''} under {selectedCategory === 'ALL' ? 'all categories' : selectedCategory}. Try clearing keywords or resetting active filters.
                   </p>
                 </div>
@@ -827,7 +827,7 @@ export const SupplierMarketplace = () => {
                   return (
                     <div
                       key={item.id}
-                      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                      className="bg-white rounded-2xl border border-hairline overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
                     >
                       {/* Top Media & Tags */}
                       <div>
@@ -857,7 +857,7 @@ export const SupplierMarketplace = () => {
                         {/* Card Body */}
                         <div className="p-5 space-y-3">
                           {/* Brand & Supplier metadata */}
-                          <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+                          <div className="flex items-center justify-between text-xs text-ink-muted font-medium">
                             <span className="truncate max-w-[65%]">
                               {item.brand ? `${item.brand} • ` : ''}{item.supplierName || 'Verified Agribusiness'}
                             </span>
@@ -867,12 +867,12 @@ export const SupplierMarketplace = () => {
                           </div>
 
                           {/* Product Title */}
-                          <h3 className="text-base font-bold text-slate-900 leading-snug line-clamp-1 hover:text-emerald-700 cursor-pointer" onClick={() => setSelectedItemDetails(item)}>
+                          <h3 className="text-base font-bold text-botanical leading-snug line-clamp-1 hover:text-botanical-600 cursor-pointer" onClick={() => setSelectedItemDetails(item)}>
                             {item.name}
                           </h3>
 
                           {/* Short Description */}
-                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
                             {item.description || 'Verified agricultural input ready for direct dispatch.'}
                           </p>
 
@@ -887,10 +887,10 @@ export const SupplierMarketplace = () => {
                               <button
                                 type="button"
                                 onClick={() => setExpandedCardId(isExpanded ? null : item.id)}
-                                className="w-full py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-between border border-slate-200 transition"
+                                className="w-full py-1.5 px-2.5 rounded-lg bg-canvas hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-between border border-hairline transition"
                                 aria-expanded={isExpanded}
                               >
-                                <span className="flex items-center gap-1.5 text-emerald-800">
+                                <span className="flex items-center gap-1.5 text-botanical-700">
                                   <FileText className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                                   <span>Usage &amp; Dosage Guide</span>
                                 </span>
@@ -911,8 +911,8 @@ export const SupplierMarketplace = () => {
                                     </div>
                                     <p className="text-slate-700 leading-relaxed">{item.dosageGuide}</p>
                                     {item.activeComposition && (
-                                      <div className="pt-1 border-t border-emerald-200/60 text-[11px] text-slate-600">
-                                        <strong className="text-slate-800">Composition: </strong>
+                                      <div className="pt-1 border-t border-emerald-200/60 text-[11px] text-ink-muted">
+                                        <strong className="text-ink">Composition: </strong>
                                         {item.activeComposition}
                                       </div>
                                     )}
@@ -926,12 +926,12 @@ export const SupplierMarketplace = () => {
 
                       {/* Card Footer: Unit Price & Actions */}
                       <div className="p-5 pt-0">
-                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-hairline flex items-center justify-between gap-2">
                           <div>
-                            <span className="text-[10px] font-semibold uppercase text-slate-400 block tracking-wider">
+                            <span className="text-[10px] font-semibold uppercase text-ink-subtle block tracking-wider">
                               Unit Price
                             </span>
-                            <span className="text-lg sm:text-xl font-extrabold text-slate-900">
+                            <span className="text-lg sm:text-xl font-extrabold text-botanical">
                               Rs. {item.price.toLocaleString()}
                             </span>
                           </div>
@@ -941,7 +941,7 @@ export const SupplierMarketplace = () => {
                             <button
                               type="button"
                               onClick={() => setSelectedItemDetails(item)}
-                              className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+                              className="px-3 py-2 rounded-xl border border-hairline bg-white hover:bg-canvas text-slate-700 text-xs font-semibold transition"
                               title="View full specifications"
                             >
                               Details
@@ -954,8 +954,8 @@ export const SupplierMarketplace = () => {
                               disabled={isOutOfStock}
                               className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
                                 isOutOfStock
-                                  ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                                  : 'bg-emerald-700 hover:bg-emerald-800 text-white focus:ring-2 focus:ring-emerald-600'
+                                  ? 'bg-slate-100 text-ink-subtle border border-hairline cursor-not-allowed'
+                                  : 'bg-botanical hover:bg-botanical text-white focus:ring-2 focus:ring-emerald-600'
                               }`}
                             >
                               <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
@@ -976,25 +976,25 @@ export const SupplierMarketplace = () => {
             TAB 2: ORDER HISTORY
         ========================================================================= */}
         {activeTab === 'orders' && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div className="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-hairline">
               <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-xl font-extrabold text-botanical">
                   {isSupplier ? 'Supplier Incoming Sales Orders' : 'My Farm Supply Orders'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
                   Track procurement records, verified item quantities, and delivery statuses.
                 </p>
               </div>
 
               <div className="inline-flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                <span className="px-3 py-1 rounded-full bg-botanical-50 text-botanical-700 border border-botanical-200 text-xs font-semibold">
                   {orders.length} Orders Logged
                 </span>
                 <button
                   type="button"
                   onClick={fetchData}
-                  className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
+                  className="p-1.5 rounded-lg border border-hairline text-ink-muted hover:bg-canvas"
                   title="Refresh Orders"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -1004,19 +1004,19 @@ export const SupplierMarketplace = () => {
 
             {orders.length === 0 ? (
               <div className="py-12 text-center max-w-sm mx-auto space-y-3">
-                <div className="w-12 h-12 rounded-full bg-slate-100 mx-auto flex items-center justify-center text-slate-400">
+                <div className="w-12 h-12 rounded-full bg-slate-100 mx-auto flex items-center justify-center text-ink-subtle">
                   <ShoppingBasket className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-slate-800">No Supply Orders Recorded</h3>
-                  <p className="text-xs text-slate-500">
+                  <h3 className="text-sm font-bold text-ink">No Supply Orders Recorded</h3>
+                  <p className="text-xs text-ink-muted">
                     You haven't placed or received any input supply orders yet. Browse the catalog to place an order.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveTab('catalog')}
-                  className="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition"
+                  className="px-4 py-2 rounded-xl bg-botanical text-white text-xs font-semibold hover:bg-botanical transition"
                 >
                   Browse Catalog
                 </button>
@@ -1024,7 +1024,7 @@ export const SupplierMarketplace = () => {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-500 uppercase font-semibold tracking-wider text-[10px] border-b border-slate-200">
+                  <thead className="bg-canvas text-ink-muted uppercase font-semibold tracking-wider text-[10px] border-b border-hairline">
                     <tr>
                       <th className="p-3.5">Order Ref</th>
                       <th className="p-3.5">Product Name</th>
@@ -1035,13 +1035,13 @@ export const SupplierMarketplace = () => {
                       <th className="p-3.5">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                  <tbody className="divide-y divide-hairline font-medium text-slate-700">
                     {orders.map((ord) => (
                       <tr key={ord.id} className="hover:bg-slate-50/80 transition">
-                        <td className="p-3.5 font-mono font-bold text-slate-900">
+                        <td className="p-3.5 font-mono font-bold text-botanical">
                           #SUP-{ord.id}
                         </td>
-                        <td className="p-3.5 font-semibold text-slate-900">
+                        <td className="p-3.5 font-semibold text-botanical">
                           {ord.supplierItemName || `Item #${ord.supplierItemId}`}
                         </td>
                         <td className="p-3.5">
@@ -1049,19 +1049,19 @@ export const SupplierMarketplace = () => {
                             {ord.category || 'General'}
                           </span>
                         </td>
-                        <td className="p-3.5 font-semibold text-slate-900">
+                        <td className="p-3.5 font-semibold text-botanical">
                           {ord.quantity} Units
                         </td>
-                        <td className="p-3.5 font-bold text-emerald-700">
+                        <td className="p-3.5 font-bold text-botanical-600">
                           Rs. {ord.totalPrice?.toLocaleString() || '0'}
                         </td>
-                        <td className="p-3.5 text-slate-500 text-[11px]">
+                        <td className="p-3.5 text-ink-muted text-[11px]">
                           {isSupplier
                             ? ord.farmerName || ord.farmerEmail || 'Registered Farmer'
                             : ord.supplierEmail || 'Verified Agribusiness'}
                         </td>
                         <td className="p-3.5">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-botanical-50 text-botanical-700 border border-botanical-200">
                             <Check className="w-3 h-3 text-emerald-600" />
                             {ord.status || 'CONFIRMED'}
                           </span>
@@ -1081,16 +1081,16 @@ export const SupplierMarketplace = () => {
       ========================================================================= */}
       {selectedItemDetails && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full border border-hairline overflow-hidden max-h-[90vh] flex flex-col">
             
             {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+            <div className="p-4 sm:p-5 border-b border-hairline flex items-center justify-between bg-slate-50/60">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold text-xs">
+                <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-botanical-700 font-semibold text-xs">
                   {selectedItemDetails.category}
                 </span>
                 {selectedItemDetails.badge && (
-                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-xs border border-slate-200">
+                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-xs border border-hairline">
                     {selectedItemDetails.badge}
                   </span>
                 )}
@@ -1098,7 +1098,7 @@ export const SupplierMarketplace = () => {
               <button
                 type="button"
                 onClick={() => setSelectedItemDetails(null)}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition"
+                className="p-1 rounded-full text-ink-subtle hover:text-ink-muted hover:bg-slate-200/60 transition"
                 aria-label="Close details dialog"
               >
                 <X className="w-5 h-5" />
@@ -1118,20 +1118,20 @@ export const SupplierMarketplace = () => {
 
                 <div className="w-full sm:w-1/2 space-y-3">
                   <div>
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
                       {selectedItemDetails.brand || 'Certified Agribusiness'}
                     </span>
-                    <h2 className="text-xl font-bold text-slate-900 mt-0.5">
+                    <h2 className="text-xl font-bold text-botanical mt-0.5">
                       {selectedItemDetails.name}
                     </h2>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-ink-muted mt-1">
                       Supplier: <strong className="text-slate-700">{selectedItemDetails.supplierName || 'Verified Partner'}</strong>
                     </p>
                   </div>
 
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-                    <span className="text-[10px] font-semibold uppercase text-slate-400 block">Unit Price</span>
-                    <span className="text-2xl font-extrabold text-slate-900">
+                  <div className="p-3 bg-canvas rounded-xl border border-hairline space-y-1">
+                    <span className="text-[10px] font-semibold uppercase text-ink-subtle block">Unit Price</span>
+                    <span className="text-2xl font-extrabold text-botanical">
                       Rs. {selectedItemDetails.price.toLocaleString()}
                     </span>
                   </div>
@@ -1144,7 +1144,7 @@ export const SupplierMarketplace = () => {
 
               {/* Description */}
               <div className="space-y-1.5">
-                <h4 className="text-xs font-bold uppercase text-slate-500 tracking-wider">Product Overview</h4>
+                <h4 className="text-xs font-bold uppercase text-ink-muted tracking-wider">Product Overview</h4>
                 <p className="text-xs text-slate-700 leading-relaxed">
                   {selectedItemDetails.description || 'Verified agricultural input ready for direct dispatch.'}
                 </p>
@@ -1152,15 +1152,15 @@ export const SupplierMarketplace = () => {
 
               {/* Technical Usage Guide */}
               {selectedItemDetails.dosageGuide && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs space-y-2">
+                <div className="p-4 rounded-xl bg-botanical-50 border border-botanical-200 text-xs space-y-2">
                   <h4 className="font-bold text-emerald-900 flex items-center gap-1.5">
-                    <Sprout className="w-4 h-4 text-emerald-700" />
+                    <Sprout className="w-4 h-4 text-botanical-600" />
                     Recommended Application / Dosage Guide
                   </h4>
                   <p className="text-slate-700 leading-relaxed">{selectedItemDetails.dosageGuide}</p>
                   {selectedItemDetails.activeComposition && (
-                    <div className="pt-2 border-t border-emerald-200/70 text-slate-600">
-                      <strong className="text-slate-800">Composition / Strain: </strong>
+                    <div className="pt-2 border-t border-emerald-200/70 text-ink-muted">
+                      <strong className="text-ink">Composition / Strain: </strong>
                       {selectedItemDetails.activeComposition}
                     </div>
                   )}
@@ -1168,34 +1168,34 @@ export const SupplierMarketplace = () => {
               )}
 
               {/* Wholesale Bulk Tier Table */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                <h4 className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <Tag className="w-4 h-4 text-emerald-700" />
+              <div className="p-4 rounded-xl bg-canvas border border-hairline space-y-2 text-xs">
+                <h4 className="font-bold text-botanical flex items-center gap-1.5">
+                  <Tag className="w-4 h-4 text-botanical-600" />
                   Wholesale Bulk Tier Pricing
                 </h4>
                 <div className="grid grid-cols-3 gap-2 text-center pt-1">
-                  <div className="p-2 rounded-lg bg-white border border-slate-200">
-                    <span className="text-[10px] text-slate-500 block font-medium">5+ Units</span>
-                    <span className="font-bold text-slate-900">5% Discount</span>
+                  <div className="p-2 rounded-lg bg-white border border-hairline">
+                    <span className="text-[10px] text-ink-muted block font-medium">5+ Units</span>
+                    <span className="font-bold text-botanical">5% Discount</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-slate-200">
-                    <span className="text-[10px] text-slate-500 block font-medium">10+ Units</span>
-                    <span className="font-bold text-slate-900">10% Discount</span>
+                  <div className="p-2 rounded-lg bg-white border border-hairline">
+                    <span className="text-[10px] text-ink-muted block font-medium">10+ Units</span>
+                    <span className="font-bold text-botanical">10% Discount</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-slate-200">
-                    <span className="text-[10px] text-slate-500 block font-medium">25+ Units</span>
-                    <span className="font-bold text-slate-900">15% Discount</span>
+                  <div className="p-2 rounded-lg bg-white border border-hairline">
+                    <span className="text-[10px] text-ink-muted block font-medium">25+ Units</span>
+                    <span className="font-bold text-botanical">15% Discount</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 sm:p-5 border-t border-slate-100 flex items-center justify-end gap-3 bg-slate-50/60">
+            <div className="p-4 sm:p-5 border-t border-hairline flex items-center justify-end gap-3 bg-slate-50/60">
               <button
                 type="button"
                 onClick={() => setSelectedItemDetails(null)}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
+                className="px-4 py-2.5 rounded-xl border border-hairline text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
               >
                 Close
               </button>
@@ -1209,8 +1209,8 @@ export const SupplierMarketplace = () => {
                 disabled={(selectedItemDetails.quantity || 0) <= 0}
                 className={`px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
                   (selectedItemDetails.quantity || 0) <= 0
-                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
-                    : 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                    ? 'bg-slate-100 text-ink-subtle cursor-not-allowed border border-hairline'
+                    : 'bg-botanical hover:bg-botanical text-white'
                 }`}
               >
                 <ShoppingBag className="w-4 h-4" />
@@ -1230,25 +1230,25 @@ export const SupplierMarketplace = () => {
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-            <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full border border-hairline overflow-hidden max-h-[90vh] flex flex-col">
               
               {/* Modal Header */}
-              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+              <div className="p-4 sm:p-5 border-b border-hairline flex items-center justify-between bg-slate-50/60">
                 <div className="space-y-0.5">
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <ShoppingBag className="w-4 h-4 text-emerald-700" />
+                  <h3 className="text-base font-bold text-botanical flex items-center gap-2">
+                    <ShoppingBag className="w-4 h-4 text-botanical-600" />
                     {orderStep === 'configure' && 'Configure Supply Order'}
                     {orderStep === 'review' && 'Review & Confirm Procurement'}
                     {orderStep === 'confirmed' && 'Order Successfully Placed!'}
                   </h3>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-ink-muted">
                     Step {orderStep === 'configure' ? '1 of 2' : orderStep === 'review' ? '2 of 2' : 'Complete'}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPurchasingItem(null)}
-                  className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition"
+                  className="p-1 rounded-full text-ink-subtle hover:text-ink-muted hover:bg-slate-200/60 transition"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -1262,22 +1262,22 @@ export const SupplierMarketplace = () => {
                 {orderStep === 'configure' && (
                   <div className="space-y-5">
                     {/* Item Snapshot */}
-                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <div className="p-4 bg-canvas rounded-xl border border-hairline space-y-2 text-xs">
                       <div className="flex justify-between items-start">
                         <div>
-                          <h4 className="font-bold text-slate-900 text-sm">{purchasingItem.name}</h4>
-                          <p className="text-slate-500 mt-0.5">
+                          <h4 className="font-bold text-botanical text-sm">{purchasingItem.name}</h4>
+                          <p className="text-ink-muted mt-0.5">
                             {purchasingItem.brand} • {purchasingItem.supplierName}
                           </p>
                         </div>
-                        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 text-[10px]">
+                        <span className="px-2 py-0.5 rounded bg-botanical-50 text-botanical-700 font-semibold border border-botanical-200 text-[10px]">
                           {purchasingItem.category}
                         </span>
                       </div>
 
                       <div className="pt-2 border-t border-slate-200/70 flex justify-between items-center">
-                        <span className="text-slate-500 font-medium">Standard Unit Price:</span>
-                        <strong className="text-slate-900 font-bold">
+                        <span className="text-ink-muted font-medium">Standard Unit Price:</span>
+                        <strong className="text-botanical font-bold">
                           Rs. {purchasingItem.price.toLocaleString()}
                         </strong>
                       </div>
@@ -1289,8 +1289,8 @@ export const SupplierMarketplace = () => {
                         <label htmlFor="order-quantity-input" className="font-bold text-slate-700">
                           Order Quantity:
                         </label>
-                        <span className="text-slate-500">
-                          Max Available: <strong className="text-slate-900">{maxStock} units</strong>
+                        <span className="text-ink-muted">
+                          Max Available: <strong className="text-botanical">{maxStock} units</strong>
                         </span>
                       </div>
 
@@ -1298,7 +1298,7 @@ export const SupplierMarketplace = () => {
                         <button
                           type="button"
                           onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                          className="w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-base flex items-center justify-center transition"
+                          className="w-10 h-10 rounded-xl border border-hairline bg-canvas hover:bg-slate-100 text-slate-700 font-bold text-base flex items-center justify-center transition"
                           aria-label="Decrease quantity"
                         >
                           -
@@ -1319,13 +1319,13 @@ export const SupplierMarketplace = () => {
                               setQuantity(1);
                             }
                           }}
-                          className="flex-1 py-2 px-3 rounded-xl border border-slate-200 text-center font-bold text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                          className="flex-1 py-2 px-3 rounded-xl border border-hairline text-center font-bold text-botanical text-base focus:outline-none focus:ring-2 focus:ring-emerald-600"
                         />
                         <button
                           type="button"
                           onClick={() => setQuantity(Math.min(maxStock, quantity + 1))}
                           disabled={quantity >= maxStock}
-                          className="w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-base flex items-center justify-center transition disabled:opacity-40"
+                          className="w-10 h-10 rounded-xl border border-hairline bg-canvas hover:bg-slate-100 text-slate-700 font-bold text-base flex items-center justify-center transition disabled:opacity-40"
                           aria-label="Increase quantity"
                         >
                           +
@@ -1344,10 +1344,10 @@ export const SupplierMarketplace = () => {
                               onClick={() => setQuantity(tierQty)}
                               className={`py-1.5 rounded-lg border font-semibold text-center transition ${
                                 quantity === tierQty
-                                  ? 'bg-emerald-700 text-white border-emerald-700'
+                                  ? 'bg-botanical text-white border-emerald-700'
                                   : isEligible
-                                  ? 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                                  : 'bg-slate-100 text-slate-300 border-slate-100 cursor-not-allowed'
+                                  ? 'bg-canvas text-slate-700 border-hairline hover:bg-slate-100'
+                                  : 'bg-slate-100 text-slate-300 border-hairline cursor-not-allowed'
                               }`}
                             >
                               {tierQty} {tierQty === 1 ? 'Unit' : `Units (${tierQty === 5 ? '-5%' : tierQty === 10 ? '-10%' : '-15%'})`}
@@ -1367,25 +1367,25 @@ export const SupplierMarketplace = () => {
                         value={deliveryNotes}
                         onChange={(e) => setDeliveryNotes(e.target.value)}
                         placeholder="e.g. Green Valley Farm, Polonnaruwa North. Access via Canal Rd."
-                        className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                        className="w-full p-2.5 rounded-xl border border-hairline text-xs text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                     </div>
 
                     {/* Transparent Price Summary */}
-                    <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-xs">
-                      <div className="flex justify-between text-slate-600">
+                    <div className="p-3.5 bg-canvas rounded-xl border border-hairline space-y-1.5 text-xs">
+                      <div className="flex justify-between text-ink-muted">
                         <span>Unit Subtotal ({quantity} × Rs. {purchasingItem.price.toLocaleString()}):</span>
                         <span>Rs. {bulkCalc.rawTotal.toLocaleString()}</span>
                       </div>
                       {bulkCalc.discountPct > 0 && (
-                        <div className="flex justify-between text-emerald-700 font-semibold">
+                        <div className="flex justify-between text-botanical-600 font-semibold">
                           <span>{bulkCalc.tierName}:</span>
                           <span>- Rs. {bulkCalc.discountAmount.toLocaleString()}</span>
                         </div>
                       )}
-                      <div className="pt-2 border-t border-slate-200/80 flex justify-between items-baseline font-bold text-slate-900">
+                      <div className="pt-2 border-t border-hairline flex justify-between items-baseline font-bold text-botanical">
                         <span className="text-sm">Order Estimate:</span>
-                        <span className="text-xl text-emerald-700">
+                        <span className="text-xl text-botanical-600">
                           Rs. {bulkCalc.finalTotal.toLocaleString()}
                         </span>
                       </div>
@@ -1396,23 +1396,23 @@ export const SupplierMarketplace = () => {
                 {/* STEP 2: REVIEW & CONFIRM */}
                 {orderStep === 'review' && (
                   <div className="space-y-4 text-xs">
-                    <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-2">
+                    <div className="p-4 bg-emerald-50/70 border border-botanical-200 rounded-xl space-y-2">
                       <h4 className="font-bold text-emerald-900 text-sm">Review Order Details</h4>
-                      <p className="text-slate-600">
+                      <p className="text-ink-muted">
                         Please verify your procurement quantities before confirming dispatch with {purchasingItem.supplierName}.
                       </p>
                     </div>
 
-                    <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl p-4 bg-white space-y-3">
+                    <div className="divide-y divide-hairline border border-hairline rounded-xl p-4 bg-white space-y-3">
                       <div className="pb-2 flex justify-between items-start">
                         <div>
-                          <span className="font-bold text-slate-900 text-sm block">{purchasingItem.name}</span>
-                          <span className="text-slate-500">{purchasingItem.brand}</span>
+                          <span className="font-bold text-botanical text-sm block">{purchasingItem.name}</span>
+                          <span className="text-ink-muted">{purchasingItem.brand}</span>
                         </div>
-                        <span className="font-bold text-slate-900">{quantity} units</span>
+                        <span className="font-bold text-botanical">{quantity} units</span>
                       </div>
 
-                      <div className="pt-3 space-y-1 text-slate-600">
+                      <div className="pt-3 space-y-1 text-ink-muted">
                         <div className="flex justify-between">
                           <span>Unit Price:</span>
                           <span>Rs. {purchasingItem.price.toLocaleString()}</span>
@@ -1422,13 +1422,13 @@ export const SupplierMarketplace = () => {
                           <span>{quantity} Units</span>
                         </div>
                         {bulkCalc.discountPct > 0 && (
-                          <div className="flex justify-between text-emerald-700 font-semibold">
+                          <div className="flex justify-between text-botanical-600 font-semibold">
                             <span>Bulk Savings ({bulkCalc.discountPct}%):</span>
                             <span>- Rs. {bulkCalc.discountAmount.toLocaleString()}</span>
                           </div>
                         )}
                         {deliveryNotes && (
-                          <div className="pt-1 text-slate-500">
+                          <div className="pt-1 text-ink-muted">
                             <span className="font-semibold text-slate-700">Delivery Notes: </span>
                             {deliveryNotes}
                           </div>
@@ -1436,15 +1436,15 @@ export const SupplierMarketplace = () => {
                       </div>
 
                       <div className="pt-3 flex justify-between items-baseline">
-                        <span className="font-bold text-slate-900 text-sm">Total Payable:</span>
-                        <span className="text-2xl font-extrabold text-emerald-700">
+                        <span className="font-bold text-botanical text-sm">Total Payable:</span>
+                        <span className="text-2xl font-extrabold text-botanical-600">
                           Rs. {bulkCalc.finalTotal.toLocaleString()}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 flex items-center gap-2">
-                      <Info className="w-4 h-4 text-slate-400 shrink-0" />
+                    <div className="p-3 bg-canvas rounded-xl border border-hairline text-[11px] text-ink-muted flex items-center gap-2">
+                      <Info className="w-4 h-4 text-ink-subtle shrink-0" />
                       <span>Direct supplier billing. Payment and dispatch logistics handled upon order acknowledgement.</span>
                     </div>
                   </div>
@@ -1453,34 +1453,34 @@ export const SupplierMarketplace = () => {
                 {/* STEP 3: ORDER CONFIRMED RECEIPT */}
                 {orderStep === 'confirmed' && (
                   <div className="text-center py-4 space-y-4">
-                    <div className="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                    <div className="w-14 h-14 bg-emerald-100 text-botanical-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
 
                     <div className="space-y-1">
-                      <h3 className="text-lg font-extrabold text-slate-900">Procurement Order Confirmed!</h3>
-                      <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                      <h3 className="text-lg font-extrabold text-botanical">Procurement Order Confirmed!</h3>
+                      <p className="text-xs text-ink-muted max-w-sm mx-auto">
                         Your supply order has been recorded and transmitted to <strong>{purchasingItem.supplierName}</strong>.
                       </p>
                     </div>
 
                     {/* Order Reference Box */}
-                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-left max-w-sm mx-auto space-y-2">
+                    <div className="p-4 bg-canvas rounded-xl border border-hairline text-xs text-left max-w-sm mx-auto space-y-2">
                       <div className="flex justify-between font-mono">
-                        <span className="text-slate-500">Order Ref:</span>
-                        <strong className="text-slate-900">#SUP-{completedOrder?.id || Date.now().toString().slice(-4)}</strong>
+                        <span className="text-ink-muted">Order Ref:</span>
+                        <strong className="text-botanical">#SUP-{completedOrder?.id || Date.now().toString().slice(-4)}</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Item:</span>
-                        <strong className="text-slate-900">{purchasingItem.name}</strong>
+                        <span className="text-ink-muted">Item:</span>
+                        <strong className="text-botanical">{purchasingItem.name}</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Units:</span>
-                        <strong className="text-slate-900">{quantity} units</strong>
+                        <span className="text-ink-muted">Units:</span>
+                        <strong className="text-botanical">{quantity} units</strong>
                       </div>
-                      <div className="flex justify-between border-t border-slate-200 pt-1">
-                        <span className="text-slate-500 font-semibold">Total Amount:</span>
-                        <strong className="text-emerald-700 font-bold">
+                      <div className="flex justify-between border-t border-hairline pt-1">
+                        <span className="text-ink-muted font-semibold">Total Amount:</span>
+                        <strong className="text-botanical-600 font-bold">
                           Rs. {completedOrder?.totalPrice?.toLocaleString() || bulkCalc.finalTotal.toLocaleString()}
                         </strong>
                       </div>
@@ -1490,20 +1490,20 @@ export const SupplierMarketplace = () => {
               </div>
 
               {/* Modal Footer Controls */}
-              <div className="p-4 sm:p-5 border-t border-slate-100 flex items-center justify-between gap-3 bg-slate-50/60">
+              <div className="p-4 sm:p-5 border-t border-hairline flex items-center justify-between gap-3 bg-slate-50/60">
                 {orderStep === 'configure' && (
                   <>
                     <button
                       type="button"
                       onClick={() => setPurchasingItem(null)}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
+                      className="px-4 py-2.5 rounded-xl border border-hairline text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={() => setOrderStep('review')}
-                      className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1.5 transition"
+                      className="px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold flex items-center gap-1.5 transition"
                     >
                       <span>Review Order</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1517,7 +1517,7 @@ export const SupplierMarketplace = () => {
                       type="button"
                       onClick={() => setOrderStep('configure')}
                       disabled={processingPurchase}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
+                      className="px-4 py-2.5 rounded-xl border border-hairline text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
                     >
                       Back
                     </button>
@@ -1525,7 +1525,7 @@ export const SupplierMarketplace = () => {
                       type="button"
                       onClick={handlePurchase}
                       disabled={processingPurchase}
-                      className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
                     >
                       {processingPurchase ? (
                         <>
@@ -1550,7 +1550,7 @@ export const SupplierMarketplace = () => {
                         setPurchasingItem(null);
                         setActiveTab('orders');
                       }}
-                      className="w-1/2 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
+                      className="w-1/2 py-2.5 rounded-xl border border-hairline text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
                     >
                       View in Order History
                     </button>
@@ -1560,7 +1560,7 @@ export const SupplierMarketplace = () => {
                         setPurchasingItem(null);
                         setActiveTab('catalog');
                       }}
-                      className="w-1/2 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition"
+                      className="w-1/2 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold transition"
                     >
                       Continue Shopping
                     </button>
@@ -1577,23 +1577,23 @@ export const SupplierMarketplace = () => {
       ========================================================================= */}
       {showAddItemModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full border border-hairline overflow-hidden max-h-[90vh] flex flex-col">
             
             {/* Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+            <div className="p-4 sm:p-5 border-b border-hairline flex items-center justify-between bg-slate-50/60">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                <div className="p-1.5 rounded-lg bg-botanical-50 text-botanical-600 border border-emerald-100">
                   <Package className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">List New Agricultural Supply</h3>
-                  <p className="text-xs text-slate-500">Publish inputs directly to verified farmers</p>
+                  <h3 className="text-base font-bold text-botanical">List New Agricultural Supply</h3>
+                  <p className="text-xs text-ink-muted">Publish inputs directly to verified farmers</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddItemModal(false)}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition"
+                className="p-1 rounded-full text-ink-subtle hover:text-ink-muted hover:bg-slate-200/60 transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1610,7 +1610,7 @@ export const SupplierMarketplace = () => {
                     value={newItem.name}
                     onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
                     placeholder="e.g. CIC Hybrid Paddy Seeds (BG-352)"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1619,7 +1619,7 @@ export const SupplierMarketplace = () => {
                   <select
                     value={newItem.category}
                     onChange={(e) => setNewItem({ ...newItem, category: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold cursor-pointer"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold cursor-pointer"
                   >
                     <option value="Seeds">🌱 Seeds</option>
                     <option value="Fertilizer">🧪 Fertilizer</option>
@@ -1637,7 +1637,7 @@ export const SupplierMarketplace = () => {
                     value={newItem.brand}
                     onChange={(e) => setNewItem({ ...newItem, brand: e.target.value })}
                     placeholder="e.g. CIC Agri Businesses"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1649,7 +1649,7 @@ export const SupplierMarketplace = () => {
                     min="1"
                     value={newItem.price}
                     onChange={(e) => setNewItem({ ...newItem, price: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical font-bold text-botanical-600 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1661,7 +1661,7 @@ export const SupplierMarketplace = () => {
                     min="1"
                     value={newItem.quantity}
                     onChange={(e) => setNewItem({ ...newItem, quantity: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1672,7 +1672,7 @@ export const SupplierMarketplace = () => {
                     value={newItem.badge}
                     onChange={(e) => setNewItem({ ...newItem, badge: e.target.value })}
                     placeholder="e.g. 🌱 DOA Certified"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1683,7 +1683,7 @@ export const SupplierMarketplace = () => {
                     value={newItem.imageUrl}
                     onChange={(e) => setNewItem({ ...newItem, imageUrl: e.target.value })}
                     placeholder="https://images.unsplash.com/..."
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1694,7 +1694,7 @@ export const SupplierMarketplace = () => {
                     value={newItem.activeComposition}
                     onChange={(e) => setNewItem({ ...newItem, activeComposition: e.target.value })}
                     placeholder="e.g. NPK 12:12:17 + Organic Compost Matter (35%)"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1705,7 +1705,7 @@ export const SupplierMarketplace = () => {
                     value={newItem.dosageGuide}
                     onChange={(e) => setNewItem({ ...newItem, dosageGuide: e.target.value })}
                     placeholder="e.g. Dilute 50ml per 16L knapsack sprayer water. Pre-harvest interval (PHI): 3 days."
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
 
@@ -1716,24 +1716,24 @@ export const SupplierMarketplace = () => {
                     value={newItem.description}
                     onChange={(e) => setNewItem({ ...newItem, description: e.target.value })}
                     placeholder="Provide detailed information regarding packaging, efficacy, and usage."
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl border border-hairline text-botanical focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Form Footer */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-hairline flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setShowAddItemModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
+                  className="px-4 py-2.5 rounded-xl border border-hairline text-slate-700 text-xs font-semibold hover:bg-slate-100 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={processingPurchase}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical text-white text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
                 >
                   {processingPurchase ? (
                     <>
