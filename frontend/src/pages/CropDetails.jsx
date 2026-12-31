@@ -326,25 +326,25 @@ export const CropDetails = () => {
     : 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16 font-sans">
+    <div className="min-h-screen bg-canvas text-ink pb-16 font-sans">
       
-      {/* 1. TOP ANNOUNCEMENT & TRUST STRIP */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-emerald-100 px-4 py-2.5 text-xs font-semibold border-b border-emerald-950/40 shadow-xs">
+      {/* 1. TOP VERIFICATION RAIL */}
+      <div className="bg-botanical text-canvas/90 px-4 py-2.5 text-xs border-b border-botanical-700">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-bold text-white tracking-wide">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-              AGROLINK VERIFIED PRODUCE EXCHANGE
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-canvas">
+              <ShieldCheck className="w-3.5 h-3.5 text-ochre-500" aria-hidden="true" />
+              AgroLink Verified Exchange
             </span>
-            <span className="hidden sm:inline text-emerald-400/50">•</span>
-            <span className="hidden sm:inline text-emerald-200 font-medium">
-              100% Escrow Protection • Origin Passport Guarantee
+            <span className="hidden sm:inline text-white/25">&middot;</span>
+            <span className="hidden sm:inline text-canvas/70 text-xs">
+              Escrow Protection &amp; Origin Passport Guarantee
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-emerald-200 text-xs font-medium">
+          <div className="flex items-center gap-4 text-canvas/75 text-xs">
             <span className="inline-flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" /> Direct Farmgate Dispatch &amp; Cold-Chain Logged
+              <Truck className="w-3.5 h-3.5 text-botanical-300" aria-hidden="true" /> Direct Farmgate Dispatch
             </span>
           </div>
         </div>
@@ -353,21 +353,20 @@ export const CropDetails = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
 
         {/* 2. BREADCRUMB & BACK NAVIGATION */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-slate-500 font-medium">
-            <Link to="/crops" className="hover:text-emerald-800 transition flex items-center gap-1 font-semibold text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs pb-4 border-b border-hairline">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-ink-muted font-medium">
+            <Link to="/crops" className="hover:text-botanical transition flex items-center gap-1 font-semibold text-ink">
               <ArrowLeft className="w-3.5 h-3.5" /> Produce Catalog
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-400">{crop.category || 'Produce'}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-900 font-bold truncate max-w-[200px]">{crop.name}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-ink-subtle" />
+            <span className="text-ink-subtle">{crop.category || 'Produce'}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-ink-subtle" />
+            <span className="text-botanical font-semibold truncate max-w-[220px]">{crop.name}</span>
           </nav>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-200 text-xs shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Verified Farm Harvest</span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-botanical-50 text-botanical-700 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] border border-botanical-200">
+            <span className="w-1.5 h-1.5 rounded-full bg-botanical-500" />
+            <span>Verified Harvest Lot</span>
           </span>
         </div>
 

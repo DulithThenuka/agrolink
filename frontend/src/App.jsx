@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { Footer } from './components/Footer';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
@@ -81,17 +82,18 @@ function AppContent() {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
 
+  const isAuthPage = ['/login', '/register'].includes(location.pathname);
   const isPublicPage = ['/', '/login', '/register'].includes(location.pathname);
   const showSidebar = isAuthenticated && !isPublicPage;
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 font-sans antialiased text-slate-800">
-      <Navbar />
+    <div className="flex flex-col min-h-screen bg-canvas font-sans antialiased text-ink">
+      {!isAuthPage && <Navbar />}
 
       <div className="flex flex-1 w-full">
         {showSidebar && <Sidebar />}
 
-        <main className={`flex-1 overflow-x-hidden min-h-[calc(100vh-140px)] ${!showSidebar ? 'w-full' : ''}`}>
+        <main className={`flex-1 overflow-x-hidden ${!isAuthPage ? 'min-h-[calc(100vh-140px)]' : 'min-h-screen'} ${!showSidebar ? 'w-full' : ''}`}>
           <Routes>
             {/* ─── PUBLIC ROUTES ──────────────────────────────── */}
             <Route path="/" element={<Home />} />
@@ -209,6 +211,7 @@ function AppContent() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/expert" element={<Navigate to="/experts" replace />} />
 
             {/* ─── LOGISTICS & TRANSPORT HUB ──────────────────── */}
             <Route
@@ -225,18 +228,20 @@ function AppContent() {
         </main>
       </div>
 
-      <Footer />
+      {!isAuthPage && <Footer />}
     </div>
   );
 }
 
 export function App() {
   return (
-    <AuthProvider>
-      <Router>
-        <AppContent />
-      </Router>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
 

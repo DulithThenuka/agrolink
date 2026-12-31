@@ -2,101 +2,214 @@
 @tailwind components;
 @tailwind utilities;
 
-/* shadow-xs and shadow-2xs — Tailwind v3 compatibility aliases for v4's shadow-xs/shadow-2xs */
+/* ========================================================
+   AGROLINK DESIGN TOKENS (Spectral Pigment + Hairline + Liquid Glass)
+   ======================================================== */
+:root {
+  --bg-canvas: #F7F5F0;
+  --bg-parchment: #EFECE4;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #181A17;
+  --ink-muted: #575B54;
+  --ink-subtle: #7D8279;
+  --botanical: #14291E;
+  --botanical-accent: #1E4D36;
+  --terracotta: #B85D2B;
+  --ochre: #B68428;
+  --hairline: rgba(20, 41, 30, 0.12);
+  --hairline-strong: rgba(20, 41, 30, 0.22);
+}
+
+/* Tailwind v3 compatibility aliases */
 @layer utilities {
   .shadow-xs {
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 2px 0 rgba(20, 41, 30, 0.05);
   }
   .shadow-2xs {
-    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.04);
+    box-shadow: 0 1px 1px 0 rgba(20, 41, 30, 0.04);
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 @layer base {
-  body {
-    @apply bg-[#FBFBFA] text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-emerald-700 selection:text-white;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Consistent typography defaults */
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-slate-900 tracking-tight font-bold;
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    @apply font-sans antialiased overflow-x-hidden selection:bg-botanical selection:text-canvas;
+  }
+
+  h1, h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    color: var(--botanical);
+    letter-spacing: -0.025em;
+  }
+
+  h3, h4, h5, h6 {
+    color: var(--ink-primary);
+    letter-spacing: -0.015em;
   }
 }
 
 /* ========================================================
-   AGROLINK DESIGN SYSTEM UTILITIES
+   HAIRLINE ARCHITECTURE (inspired by lucasmarkes/hairline)
    ======================================================== */
+.hairline-border {
+  border: 1px solid var(--hairline);
+}
 
-/* Surface & Card Standards */
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--hairline);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--hairline);
+}
+
+/* Looseleaf field-notebook subtle ruled paper surface */
+.looseleaf-surface {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(rgba(20, 41, 30, 0.055) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.looseleaf-ledger {
+  background-color: #FDFCF9;
+  background-image: linear-gradient(to bottom, rgba(20, 41, 30, 0.045) 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+
+/* ========================================================
+   LIQUID GLASS OPTICS (inspired by bilalgursen/liquid-glass)
+   Reserved for floating navigation, hero HUDs, and modals
+   ======================================================== */
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(247, 245, 240, 0.78) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 32px -10px rgba(20, 41, 30, 0.14),
+    0 1px 0 0 rgba(20, 41, 30, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 41, 30, 0.82) 0%,
+    rgba(13, 28, 20, 0.9) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 16px 36px -12px rgba(8, 18, 12, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ========================================================
+   AGROLINK SURFACE & COMPONENT STANDARDS
+   ======================================================== */
 .agri-card {
-  background-color: #ffffff;
-  border: 1px solid #E2E8F0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
   border-radius: 1rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px rgba(20, 41, 30, 0.03);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .agri-card:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 10px 26px -14px rgba(20, 41, 30, 0.14);
 }
 
 .agri-card-interactive {
-  background-color: #ffffff;
-  border: 1px solid #E2E8F0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
   border-radius: 1rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px rgba(20, 41, 30, 0.03);
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .agri-card-interactive:hover {
-  border-color: #10b981;
-  box-shadow: 0 6px 12px -2px rgba(16, 185, 129, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  transform: translateY(-1px);
+  border-color: rgba(30, 77, 54, 0.38);
+  box-shadow: 0 14px 30px -14px rgba(20, 41, 30, 0.18);
+  transform: translateY(-2px);
 }
 
 /* Standard Buttons */
 .agri-btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2;
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-botanical hover:bg-botanical-600 text-canvas font-semibold text-xs sm:text-sm transition-all duration-200 shadow-xs disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-botanical-500 focus:ring-offset-2 focus:ring-offset-canvas;
 }
 
 .agri-btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-slate-300;
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-parchment/70 text-ink font-semibold text-xs sm:text-sm border border-hairline hover:border-hairline-strong transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-botanical-300;
+}
+
+.agri-btn-accent {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-700 text-white font-semibold text-xs sm:text-sm transition-all duration-200 shadow-xs disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-terracotta focus:ring-offset-2;
 }
 
 .agri-btn-danger {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2;
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-semibold text-xs sm:text-sm transition-colors shadow-xs disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2;
 }
 
 /* Standard Inputs & Controls */
 .agri-input {
-  @apply w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition;
+  @apply w-full px-3.5 py-2.5 rounded-xl border border-hairline text-sm bg-white text-ink placeholder-ink-subtle focus:outline-none focus:ring-2 focus:ring-botanical-500/20 focus:border-botanical-600 transition;
 }
 
-/* Standard Semantic Status Badges */
+/* Semantic Status Badges (Natural Pigment Tones) */
 .status-success {
-  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200;
 }
 
 .status-pending {
-  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ochre-50 text-ochre-700 border border-ochre-100;
 }
 
 .status-info {
-  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-900 border border-sky-200;
 }
 
 .status-danger {
-  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-terracotta-50 text-terracotta-700 border border-terracotta-200;
 }
 
 /* Modal Surface Standard */
 .agri-modal-backdrop {
-  @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto;
+  @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-botanical-900/55 backdrop-blur-md overflow-y-auto;
 }
 
 .agri-modal-content {
-  @apply bg-white rounded-2xl shadow-xl border border-slate-200 w-full overflow-hidden my-auto;
+  @apply bg-white rounded-2xl shadow-2xl border border-hairline w-full overflow-hidden my-auto;
+}
+
+/* Editorial Eyebrow / Telemetry Label */
+.eyebrow-mono {
+  @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-botanical-600;
 }
 
 /* Subtle, Restrained Animations */
@@ -109,6 +222,17 @@
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes tegakiDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.tegaki-stroke {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: tegakiDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
 /* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
@@ -116,16 +240,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(20, 41, 30, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: rgba(20, 41, 30, 0.36);
 }
 
 /* Accessibility */
@@ -138,9 +262,7 @@
   }
 }
 
-/* ========================================================
-   PRINT STYLES — hides navigation when printing farm plans
-   ======================================================== */
+/* Print Styles */
 @media print {
   header, nav, aside, footer, .no-print {
     display: none !important;

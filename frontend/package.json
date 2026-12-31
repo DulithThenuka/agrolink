@@ -13,12 +13,14 @@
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "axios": "^1.7.7",
+    "css-doodle": "^0.78.0",
     "framer-motion": "^11.11.11",
     "gsap": "^3.15.0",
     "lucide-react": "^0.454.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.27.0",
+    "spectral.js": "^3.0.0",
     "three": "^0.160.1"
   },
   "devDependencies": {

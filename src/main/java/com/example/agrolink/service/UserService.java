@@ -239,8 +239,9 @@ public class UserService {
     private Role resolveRole(
             User user) {
 
-        return user.getRole() == null
-                ? Role.BUYER
-                : user.getRole();
+        if (user.getRole() == null || user.getRole() == Role.ADMIN) {
+            return Role.BUYER;
+        }
+        return user.getRole();
     }
 }

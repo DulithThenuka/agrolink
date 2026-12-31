@@ -609,7 +609,7 @@ export const CommunityPlatform = () => {
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{escalationMsg}</span>
             </div>
-            <Link to="/expert" className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition">
+            <Link to="/experts" className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition">
               View Expert Queue →
             </Link>
           </motion.div>
@@ -1167,7 +1167,7 @@ export const CommunityPlatform = () => {
                   Connect with certified Department of Agriculture agronomists and soil chemists for precision lab diagnostics.
                 </p>
                 <Link
-                  to="/expert"
+                  to="/experts"
                   className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5"
                 >
                   <span>Consult Verified Officers →</span>

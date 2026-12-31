@@ -202,48 +202,46 @@ export const Dashboard = () => {
     }
 
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
-        <Package className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-parchment text-ink-muted border border-hairline">
+        <Package className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
         <span>{status}</span>
       </span>
     );
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 animate-fade-in text-slate-900">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 animate-fade-in text-ink">
       
       {/* ==================================================================== */}
       {/* 1. ROLE-AWARE HEADER                                                 */}
       {/* ==================================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              {isAdmin ? 'Platform Overview' : 'Buyer Dashboard'}
-            </h1>
-            <span className="text-base" title={isAdmin ? 'Governance Mode' : 'Purchasing Mode'}>
-              {isAdmin ? '🏛️' : '🛒'}
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-hairline">
+        <div className="space-y-1.5">
+          <p className="eyebrow-mono">
+            {isAdmin ? 'Governance & Telemetry' : 'Buyer Workspace'}
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-botanical">
+            {isAdmin ? 'Platform Overview' : 'Buyer Dashboard'}
+          </h1>
+          <p className="text-xs sm:text-sm text-ink-muted">
             {isAdmin
-              ? 'Monitor platform activity, users, crops, and transactions.'
-              : 'Monitor your purchases, deliveries, and activity across AgroLink.'}
+              ? 'Monitor platform activity, users, harvests, and escrow transactions.'
+              : 'Monitor your produce purchases, deliveries, and escrow activity across AgroLink.'}
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 self-start sm:self-auto">
-          <div className="px-3.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 flex items-center gap-2 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-            <span>Welcome, {user?.name || (user?.email ? user.email.split('@')[0] : 'Member')}</span>
+          <div className="px-3.5 py-2 bg-white border border-hairline rounded-xl text-xs font-medium text-ink flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-botanical-500"></span>
+            <span>{user?.name || (user?.email ? user.email.split('@')[0] : 'Member')}</span>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-hairline bg-white hover:bg-parchment text-ink text-xs font-semibold transition cursor-pointer"
           >
-            <LogOut className="w-3.5 h-3.5 text-slate-500" />
+            <LogOut className="w-3.5 h-3.5 text-ink-subtle" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -414,10 +412,10 @@ export const Dashboard = () => {
             <>
               <Link
                 to="/gov-intelligence"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-2xs"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-botanical hover:bg-botanical-600 text-canvas text-xs font-semibold transition"
               >
-                <Landmark className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Government Intelligence 🇱🇰</span>
+                <Landmark className="w-3.5 h-3.5 text-ochre-500" />
+                <span>Government Intelligence</span>
               </Link>
 
               <Link
@@ -456,7 +454,7 @@ export const Dashboard = () => {
             <>
               <Link
                 to="/crops"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition shadow-2xs"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-botanical hover:bg-botanical-600 text-canvas text-xs font-semibold transition"
               >
                 <Sprout className="w-3.5 h-3.5" />
                 <span>Browse Crop Marketplace</span>
@@ -581,19 +579,17 @@ export const Dashboard = () => {
                         <button
                           type="button"
                           onClick={() => setSelectedBuyer({ id: order.buyerId, name: order.buyerName, email: order.buyerEmail })}
-                          className="text-emerald-800 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-botanical font-semibold hover:text-terracotta hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>{order.buyerName || order.buyerEmail || 'Buyer'}</span>
-                          <span className="text-[11px] text-amber-500">⭐</span>
                         </button>
                       ) : (
                         <button
                           type="button"
                           onClick={() => setSelectedFarmer({ id: order.farmerId, name: order.farmerName || 'Local Producer' })}
-                          className="text-emerald-800 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-botanical font-semibold hover:text-terracotta hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>{order.farmerName || 'Local Farmer'}</span>
-                          <span className="text-[11px]">🌾</span>
                         </button>
                       )}
                     </td>

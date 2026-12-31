@@ -637,61 +637,57 @@ export const Orders = () => {
   }, [statusTab, typeFilter, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
+    <div className="min-h-screen bg-canvas text-ink pb-16">
       
-      {/* ─── PAGE HEADER ─── */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* ─── PAGE HEADER (Liquid Glass + Hairline) ─── */}
+      <header className="bg-canvas/90 backdrop-blur-md border-b border-hairline sticky top-[61px] z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
-                <ShoppingBag className="w-6 h-6" />
+            <div className="space-y-1">
+              <div className="flex items-center gap-2.5">
+                <p className="eyebrow-mono">Fulfillment &amp; Escrow Ledger</p>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-botanical-50 text-botanical-700 border border-botanical-200 tabular-nums">
+                  {filteredItems.length} Records
+                </span>
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-                    Orders &amp; Bookings
-                  </h1>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    {filteredItems.length} Records
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 font-medium">
-                  Track your purchases, services, and bookings in one place.
-                </p>
-              </div>
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold text-botanical tracking-tight">
+                Orders &amp; Bookings
+              </h1>
+              <p className="text-xs text-ink-muted">
+                Track your harvest purchases, input orders, and machinery bookings in one ledger.
+              </p>
             </div>
 
             <div className="flex items-center gap-2">
               <Link
                 to="/crops"
-                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                className="agri-btn-primary text-xs px-3.5 py-2"
               >
                 <Sprout className="w-3.5 h-3.5" />
                 <span>Browse Crops</span>
               </Link>
               <Link
                 to="/supplier-marketplace"
-                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
+                className="agri-btn-secondary text-xs px-3.5 py-2"
               >
-                <Package className="w-3.5 h-3.5" />
-                <span>Browse Supplies</span>
+                <Package className="w-3.5 h-3.5 text-ink-subtle" />
+                <span>Supplies</span>
               </Link>
               <button
                 onClick={loadOrdersAndBookings}
                 disabled={loading}
-                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 transition text-xs font-medium cursor-pointer"
+                className="p-2 bg-white hover:bg-parchment text-ink-muted hover:text-botanical rounded-xl border border-hairline transition cursor-pointer"
                 title="Refresh Orders"
               >
-                <RotateCcw className={`w-4 h-4 ${loading ? 'animate-spin text-emerald-600' : ''}`} />
+                <RotateCcw className={`w-4 h-4 ${loading ? 'animate-spin text-botanical' : ''}`} />
               </button>
             </div>
 
           </div>
 
           {/* ─── STATUS TABS ─── */}
-          <div className="flex items-center gap-1.5 mt-4 pt-3 border-t border-slate-100 overflow-x-auto text-xs font-semibold">
+          <div className="flex items-center gap-1.5 mt-4 pt-3.5 border-t border-hairline overflow-x-auto text-xs font-semibold">
             {STATUS_TABS.map((tab) => {
               const count =
                 tab.key === 'ALL'
@@ -704,16 +700,16 @@ export const Orders = () => {
                   onClick={() => setStatusTab(tab.key)}
                   className={`px-3.5 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                     statusTab === tab.key
-                      ? 'bg-emerald-800 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-botanical text-canvas'
+                      : 'bg-white text-ink-muted border border-hairline hover:bg-parchment/70 hover:text-botanical'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
                       statusTab === tab.key
-                        ? 'bg-emerald-900/60 text-emerald-100'
-                        : 'bg-slate-200 text-slate-600'
+                        ? 'bg-white/15 text-canvas'
+                        : 'bg-parchment text-ink-subtle'
                     }`}
                   >
                     {count}

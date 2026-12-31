@@ -417,45 +417,41 @@ export const CropsList = () => {
   const displayedCrops = activeView === 'my_listings' ? myCrops : crops;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 pb-16 font-sans">
+    <div className="min-h-screen bg-canvas text-ink pb-16 font-sans">
       
       {/* MAIN CONTAINER */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
-        {/* 1. COMPACT MARKETPLACE HEADER */}
-        <div className="relative bg-gradient-to-br from-white via-emerald-50/20 to-slate-50/60 rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50/90 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-200/80 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <Package className="w-3.5 h-3.5 text-emerald-700" />
+        {/* 1. EDITORIAL MARKETPLACE HEADER (Hairline + Looseleaf) */}
+        <div className="looseleaf-surface rounded-2xl border border-hairline-strong p-6 sm:p-8 shadow-hairline">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-botanical-50 text-botanical-700 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] border border-botanical-200">
+                  <span className="w-1.5 h-1.5 rounded-full bg-botanical-500" />
                   Produce Directory
                 </span>
                 {canSell && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-parchment text-ink-muted font-mono text-[10px] font-semibold uppercase tracking-[0.12em] border border-hairline">
                     Producer Mode
                   </span>
                 )}
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Crop <span className="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-900 bg-clip-text text-transparent">Marketplace</span>
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-botanical tracking-tight">
+                Crop Marketplace
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl">
-                Source verified farm harvests directly from certified growers across Sri Lanka's 25 agrarian districts with end-to-end batch traceability.
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed max-w-2xl">
+                Source verified farm harvests directly from certified growers across Sri Lanka&rsquo;s 25 agrarian districts with end-to-end batch traceability.
               </p>
             </div>
 
             {/* Actions: Post Harvest Listing & Forward Contracts */}
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0 relative z-10">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               {canSell && (
                 <button
                   type="button"
                   onClick={() => setShowPostModal(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-xs hover:shadow-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+                  className="agri-btn-primary text-xs sm:text-sm px-4 py-2.5 cursor-pointer"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Post Harvest Listing</span>
@@ -464,24 +460,24 @@ export const CropsList = () => {
 
               <Link
                 to="/contracts"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs sm:text-sm font-semibold border border-slate-200 shadow-2xs transition"
+                className="agri-btn-secondary text-xs sm:text-sm px-4 py-2.5"
               >
                 <span>Forward Contracts</span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                <ArrowRight className="w-3.5 h-3.5 text-ink-subtle" />
               </Link>
 
               {/* Farmer View Switcher (All Produce vs My Listings) */}
               {canSell && (
-                <div className="inline-flex rounded-xl bg-slate-100/90 p-1 border border-slate-200 shadow-2xs" role="tablist">
+                <div className="inline-flex rounded-xl bg-parchment/90 p-1 border border-hairline" role="tablist">
                   <button
                     type="button"
                     role="tab"
                     aria-selected={activeView === 'all'}
                     onClick={() => setActiveView('all')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                       activeView === 'all'
-                        ? 'bg-white text-slate-900 shadow-xs font-bold'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-botanical shadow-xs'
+                        : 'text-ink-muted hover:text-botanical'
                     }`}
                   >
                     All Harvests ({crops.length})
@@ -491,10 +487,10 @@ export const CropsList = () => {
                     role="tab"
                     aria-selected={activeView === 'my_listings'}
                     onClick={() => setActiveView('my_listings')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                       activeView === 'my_listings'
-                        ? 'bg-white text-emerald-800 font-bold shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-botanical shadow-xs'
+                        : 'text-ink-muted hover:text-botanical'
                     }`}
                   >
                     My Listings ({myCrops.length})
